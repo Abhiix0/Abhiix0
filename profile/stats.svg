@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">Abhiix0&#39;s GitHub Stats, Rank: A-</title>
-        <desc id="descId">Total Stars Earned: 43, Total Commits  (last year) : 1754, Total PRs: 134, Total Issues: 28, Contributed to (last year): 16</desc>
+        <desc id="descId">Total Stars Earned: 43, Total Commits  (last year) : 1763, Total PRs: 134, Total Issues: 28, Contributed to (last year): 16</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 76.484023229811;
+        stroke-dashoffset: 76.47604727198174;
       }
     }
   
