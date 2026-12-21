@@ -1,0 +1,212 @@
+[
+  {
+    "file": "Pirate Navigator Across a Cobalt Horizon.png",
+    "width": 2172,
+    "height": 724,
+    "bytes": 3469000,
+    "sha256": "8b51e0a0d5d26815284a7dab2b30fb46fd582c28a4daa81d3ce97677d17d16c4",
+    "alpha": false,
+    "exports": [
+      {
+        "file": "optimized/hero.webp",
+        "width": 1800,
+        "height": 600,
+        "bytes": 462224,
+        "sha256": "8ed41f50ba3019c421936c30f1e73fa7821b82e61117a5d7d6a3285f676c69ab",
+        "id": "hero",
+        "alpha": false,
+        "quality": 90
+      }
+    ]
+  },
+  {
+    "file": "Pirate Navigator at Golden Sunset.png",
+    "width": 2172,
+    "height": 724,
+    "bytes": 3059721,
+    "sha256": "5bca246e5ff4104c5b1186262a5e090cd403db7d7716426eca62f3cca5381aac",
+    "alpha": false,
+    "exports": [
+      {
+        "file": "optimized/sunset.webp",
+        "width": 1800,
+        "height": 600,
+        "bytes": 373562,
+        "sha256": "1a4f3e6d8fa352b1fda7fe18e160caefd530602b614846085724083c33989c65",
+        "id": "sunset",
+        "alpha": false,
+        "quality": 90
+      }
+    ]
+  },
+  {
+    "file": "Wanted Poster Portrait.png",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 4743126,
+    "sha256": "4181a56d1b1754f8203351821bcf17c2866bf1e12421e311d73cfa1de871e87c",
+    "alpha": false,
+    "exports": [
+      {
+        "file": "optimized/portrait.webp",
+        "width": 630,
+        "height": 840,
+        "bytes": 320804,
+        "sha256": "71a898054802bb89f056431fe5be308e2121016e18b82b70f48c6f5b3c266a0a",
+        "id": "portrait",
+        "alpha": false,
+        "quality": 89
+      }
+    ]
+  },
+  {
+    "file": "Navigator Ship Sprite.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2266215,
+    "sha256": "cdea61201886797723607ec2b12bbda8c8623e2e5394051334a3dab2eb0c0209",
+    "alpha": true,
+    "exports": [
+      {
+        "file": "optimized/ship.webp",
+        "width": 900,
+        "height": 600,
+        "bytes": 172022,
+        "sha256": "7b46370224b5a60b17ba80e8231aa8c613092126919ae5cb5d5464b75025b419",
+        "id": "ship",
+        "alpha": true,
+        "quality": 89
+      }
+    ]
+  },
+  {
+    "file": "Grand Line Ocean Background.png",
+    "width": 2172,
+    "height": 724,
+    "bytes": 2189263,
+    "sha256": "37c8b659e58dc112929925e5088905ff8b9c1f588296ef516f1a1098c123c158",
+    "alpha": false,
+    "exports": [
+      {
+        "file": "optimized/ocean.webp",
+        "width": 1500,
+        "height": 500,
+        "bytes": 159064,
+        "sha256": "003005bac48b14c6d097b0833649115d8e8c63baa6da150eed459c1f2724a7db",
+        "id": "ocean",
+        "alpha": false,
+        "quality": 88
+      }
+    ]
+  },
+  {
+    "file": "Aged Nautical Parchment.png",
+    "width": 2172,
+    "height": 724,
+    "bytes": 2905849,
+    "sha256": "029a1169ae010738f398ff6fc0fa91b145b7ba9fde48f24d815f7ee26e255cd8",
+    "alpha": true,
+    "exports": [
+      {
+        "file": "optimized/parchment.webp",
+        "width": 1500,
+        "height": 500,
+        "bytes": 170512,
+        "sha256": "bfb06f60f9934222fb80b6d203036cb9d4e16a009ede8c0a5876b8eb0d0a5d3d",
+        "id": "parchment",
+        "alpha": true,
+        "quality": 87
+      }
+    ]
+  },
+  {
+    "file": "Grand Line Island Vignettes.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 3139772,
+    "sha256": "699c0aff76c4c6cf413b2b09cff944e6a52a74b45ec7b63462d3c013f77b9629",
+    "alpha": true,
+    "exports": [
+      {
+        "file": "optimized/east-blue.webp",
+        "width": 513,
+        "height": 445,
+        "bytes": 125718,
+        "sha256": "3d2807fdbec7824c94b9e22c2d85133a1cc1cf59c41462e657320babbc7745ca",
+        "id": "east-blue",
+        "alpha": true,
+        "quality": 90,
+        "crop": [
+          0,
+          36,
+          513,
+          481
+        ]
+      },
+      {
+        "file": "optimized/water-7.webp",
+        "width": 513,
+        "height": 452,
+        "bytes": 118466,
+        "sha256": "ed476e6493eeb5302ed0f5dc34db5b88d58cd11b4c66aa44acfe197337a6b5ea",
+        "id": "water-7",
+        "alpha": true,
+        "quality": 90,
+        "crop": [
+          513,
+          31,
+          1026,
+          483
+        ]
+      },
+      {
+        "file": "optimized/enies-lobby.webp",
+        "width": 485,
+        "height": 460,
+        "bytes": 114528,
+        "sha256": "efabfa43fa2f1b74262f91a24f3a4d8a161eab3c78199b30a3ec1d1056a6abdc",
+        "id": "enies-lobby",
+        "alpha": true,
+        "quality": 90,
+        "crop": [
+          1026,
+          2,
+          1536,
+          486
+        ]
+      },
+      {
+        "file": "optimized/egghead.webp",
+        "width": 560,
+        "height": 448,
+        "bytes": 130468,
+        "sha256": "542640ffe06ccd5e1f07048fe70c6e1187e9de94e2396405cfa0fa961dcde59d",
+        "id": "egghead",
+        "alpha": true,
+        "quality": 90,
+        "crop": [
+          98,
+          495,
+          729,
+          1000
+        ]
+      },
+      {
+        "file": "optimized/wano.webp",
+        "width": 560,
+        "height": 415,
+        "bytes": 144954,
+        "sha256": "a9f273a4139662ad72a22106fb24934a91746a8da38c10261987792f64327a2f",
+        "id": "wano",
+        "alpha": true,
+        "quality": 90,
+        "crop": [
+          788,
+          511,
+          1453,
+          1004
+        ]
+      }
+    ]
+  }
+]
