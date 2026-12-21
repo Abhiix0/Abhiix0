@@ -7,6 +7,7 @@
     "node": "24.x"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "render:p01": "node scripts/render-p01.mjs"
   }
 }

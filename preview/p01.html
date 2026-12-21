@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Grand Line of Code — P01 visual review</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; background: #101925; color: #fff0ce; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100% - 32px, 860px); margin: 24px auto 36px; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 700; }
+    h1 { font-size: clamp(1.35rem, 4vw, 1.7rem); margin: 0 0 12px; }
+    h2 { font-size: 1.22rem; margin: 18px 0 7px; }
+    img { display: block; width: 100%; height: auto; }
+    .signs, .islands { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .islands { gap: 6px; }
+    .islands > :last-child:nth-child(odd) { grid-column: 1 / -1; width: calc((100% - 6px) / 2); justify-self: center; }
+    a:focus-visible { outline: 2px solid #e5af39; outline-offset: -2px; }
+    @media (max-width: 480px) {
+      main { width: calc(100% - 20px); margin: 14px auto 22px; }
+      .islands { grid-template-columns: 1fr; }
+      .islands > :last-child:nth-child(odd) { grid-column: auto; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>P01 visual review</h1>
+    <img src="../assets/grand-line/static/p01/hero.svg" alt="The Grand Line of Code" width="1000" height="354">
+    <img src="../assets/grand-line/static/p01/wanted.svg" alt="Wanted poster for Abhinav Sai. Bounty pending GitHub data." width="1000" height="407">
+    <section aria-labelledby="nav-heading">
+      <h2 id="nav-heading">Navigation signs</h2>
+      <nav class="signs" aria-labelledby="nav-heading">
+        <a href="https://abhiix0.dev"><img src="../assets/grand-line/links/portfolio.svg" alt="Portfolio" width="500" height="146"></a>
+        <a href="https://github.com/Abhiix0?tab=repositories"><img src="../assets/grand-line/links/repositories.svg" alt="Repositories" width="500" height="146"></a>
+        <a href="https://www.linkedin.com/in/abhinav-sai-g-942bb5333"><img src="../assets/grand-line/links/linkedin.svg" alt="LinkedIn" width="500" height="146"></a>
+        <a href="mailto:abhinavsai039@gmail.com"><img src="../assets/grand-line/links/email.svg" alt="Email" width="500" height="146"></a>
+      </nav>
+    </section>
+    <section aria-labelledby="islands-heading">
+      <h2 id="islands-heading">Island studies</h2>
+      <div class="islands">
+        <img src="../assets/grand-line/static/p01/islands/east-blue.svg" alt="East Blue — Languages" width="500" height="344">
+        <img src="../assets/grand-line/static/p01/islands/water-7.svg" alt="Water 7 — Frontend" width="500" height="344">
+        <img src="../assets/grand-line/static/p01/islands/enies-lobby.svg" alt="Enies Lobby — Backend" width="500" height="344">
+        <img src="../assets/grand-line/static/p01/islands/egghead.svg" alt="Egghead — AI and Data" width="500" height="344">
+        <img src="../assets/grand-line/static/p01/islands/wano.svg" alt="Wano — Tools and Infrastructure" width="500" height="344">
+      </div>
+    </section>
+    <section aria-labelledby="ship-heading">
+      <h2 id="ship-heading">Ship and ocean layers</h2>
+      <img src="../assets/grand-line/static/p01/ship-and-ocean.svg" alt="The navigator’s ship over the ocean." width="1000" height="354">
+    </section>
+    <img src="../assets/grand-line/static/p01/footer.svg" alt="The journey continues. The treasure is still out there." width="1000" height="354">
+  </main>
+</body>
+</html>
