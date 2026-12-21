@@ -60,11 +60,7 @@ export function validateProfile(profile) {
 
   requireObject(profile.links, 'profile.links');
 
-  // Null explicitly records that the owner has not supplied a portfolio URL.
-  if (profile.links.portfolio !== null) {
-    requireHttpsUrl(profile.links.portfolio, 'profile.links.portfolio');
-  }
-
+  requireHttpsUrl(profile.links.portfolio, 'profile.links.portfolio');
   requireHttpsUrl(profile.links.repositories, 'profile.links.repositories');
   requireHttpsUrl(profile.links.linkedin, 'profile.links.linkedin');
   requireText(profile.links.email, 'profile.links.email');

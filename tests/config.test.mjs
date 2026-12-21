@@ -14,6 +14,7 @@ test('loads the checked-in profile and accepts a supplied HTTPS portfolio', asyn
   const profile = await loadProfile();
   assert.equal(profile.githubUsername, 'Abhiix0');
   assert.equal(profile.displayName, 'Abhinav Sai');
+  assert.equal(profile.links.portfolio, 'https://abhiix0.dev');
   assert.equal(profile.bountyMultiplier, 1_000_000);
   assert.deepEqual(profile.technologyCategories.map(({ island }) => island), [
     'East Blue', 'Water 7', 'Enies Lobby', 'Egghead', 'Wano',
@@ -51,7 +52,7 @@ test('rejects invalid link protocols, relative URLs and non-address email values
   const profile = await loadProfile();
 
   for (const field of ['portfolio', 'repositories', 'linkedin']) {
-    for (const value of ['http://example.com', 'javascript:void(0)', 'file:///tmp/a', '//example.com', '/relative']) {
+    for (const value of [null, 'http://example.com', 'javascript:void(0)', 'file:///tmp/a', '//example.com', '/relative']) {
       const invalid = structuredClone(profile);
       invalid.links[field] = value;
       assert.throws(() => validateProfile(invalid), /absolute HTTPS URL/);

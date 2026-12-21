@@ -11,7 +11,13 @@ P00 started from the clean local `Revamp` branch at `6bf40d9` (Banner revamp wit
 | `.github/workflows/snake.yml` and the `output` branch | Scheduled daily at 00:00 UTC and manually dispatchable. Uses `actions/checkout@v4`, `Platane/snk@v3` and `peaceiris/actions-gh-pages@v4` with `secrets.GITHUB_TOKEN`. Publishes light and dark snake assets to `output`. | Keep both through cutover. Check for consumers and whether Pages relies on the branch. Keep the branch through the rollback window. |
 | `scripts/update_status.py` and `data/current_project.txt` | Dormant Python updater reads GitHub public events via `requests` and the current-project text file. The README no longer has its status markers. Its workflow was removed in `90809dd`. | Keep both in P00. Retire together in P05 after checking for external callers. |
 
-The current README publishes the contact email and LinkedIn URL. README history contains a commented portfolio example with a placeholder address. The real portfolio destination is pending owner confirmation. The repositories destination is GitHub's repository tab for the configured handle.
+The current README publishes the contact email and LinkedIn URL. README history contains a commented portfolio example with a placeholder address. The public GitHub profile lists [abhiix0.dev](https://abhiix0.dev), which returned HTTP 200 with a developer portfolio page. The repositories destination is GitHub's repository tab for the configured handle.
+
+## Published profile checks
+
+The public profile returned HTTP 200. Both snake variants and 15 other remote images returned HTTP 200. The existing third-party contribution streak image returned HTTP 500. Its reference stays in place until cutover.
+
+GitHub reported successful scheduled runs for [Generate Snake #247](https://github.com/Abhiix0/Abhiix0/actions/runs/50731665798) and [Update GitHub Profile Stats #38](https://github.com/Abhiix0/Abhiix0/actions/runs/50721663363).
 
 ## Cutover and rollback
 
