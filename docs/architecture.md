@@ -21,7 +21,7 @@ Create the planned directories when they receive their first real files. SVGs pu
 
 All profile fields are required. `githubUsername`, `displayName`, `headline`, `tagline` and `biography` are nonempty strings. `links.portfolio`, `links.repositories` and `links.linkedin` are absolute HTTPS URLs without credentials. `links.email` is a plain email address for a future `mailto:` link. `bountyMultiplier` is a positive safe integer, initially 1,000,000. `technologyCategories` is an ordered list with at least one category. Each category has an `id`, `island`, `domain` and nonempty `technologies` list of `{ id, name }` objects. IDs use lowercase letters or digits with optional hyphen separators. Category IDs are unique among categories. Technology IDs are unique across all islands.
 
-Load and validate the config before rendering. Escape curated and GitHub-sourced text at the SVG or README output boundary. The configured repository tab is derived from the known GitHub identity. The portfolio comes from the published GitHub website field, and the email and LinkedIn destinations come from the legacy README.
+Load and validate the config before rendering. Escape curated and GitHub-sourced text at the SVG or README output boundary. The configured repository link opens the public repository tab for the GitHub identity. The portfolio comes from the published GitHub website field, and the email and LinkedIn destinations come from the legacy README.
 
 ## GitHub snapshot contract
 

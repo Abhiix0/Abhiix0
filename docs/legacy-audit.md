@@ -1,6 +1,6 @@
 # Legacy profile audit
 
-P00 started from the clean local `Revamp` branch at `6bf40d9` (Banner revamp with new theme). Local `main` and the local `origin/main` ref pointed to the same commit. The preceding history contains recurring generated stats updates, including `ae8eda2` on November 24, 2026. The local `origin/output` ref at `bcd2f30` contains both snake variants and `.nojekyll`.
+P00 started from the clean local `Revamp` branch at `6bf40d9` (Banner revamp with new theme). Local `main` and the initial `origin/main` ref pointed to the same commit. A fetch found the published `main` at `e3aa8e6`, with changes to the README and the two generated stats cards. P00 merged those upstream commits into its development branch to preserve the published composition. The fetched `origin/output` at `13a2df5` contains both snake variants and `.nojekyll`.
 
 | Item | Baseline and dependencies | Migration |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ The current README publishes the contact email and LinkedIn URL. README history 
 
 ## Published profile checks
 
-The public profile returned HTTP 200. Both snake variants and all other remote images except the existing third-party contribution streak image returned HTTP 200. The streak image returned HTTP 500. Its reference stays in place until cutover.
+The public profile returned HTTP 200 and displays The Arsenal, The Training Arc and The Crossover from the upstream README. Of the 18 remote image URLs in that README, 17 returned HTTP 200 with image content, including both snake variants. The third-party contribution streak image returned HTTP 500. Its reference stays in place until cutover.
 
 GitHub reported successful scheduled runs for [Generate Snake #247](https://github.com/Abhiix0/Abhiix0/actions/runs/50731665798) and [Update GitHub Profile Stats #38](https://github.com/Abhiix0/Abhiix0/actions/runs/50721663363).
 
