@@ -11,8 +11,10 @@
 | Crimson | `#C72D32` | Flags, seals and accents |
 | Gold | `#E5AF39` | Frames, highlights and bounty emphasis |
 | Dark ink | `#241D18` | Lettering, outlines and illustration shadows |
+| Turquoise | `#39BFBE` | Chart contours, secondary labels and ocean glints |
+| Dark navy | `#102437` | Chart depth, hero and footer contrast, and section framing |
 
-Use dark ink for small text over parchment and maintain contrast over illustrated backgrounds. Set the title and section labels in bold adventure lettering. Use restrained serif or sans-serif text for biography, labels and figures. Keep body copy and data labels live in Markdown or SVG text where practical. Supply a local font fallback or use lettering from the provided original artwork. Use tabular figures where supported and check at narrow widths.
+Use dark ink for small text over parchment and maintain contrast over illustrated backgrounds. The hero and footer use Impact with heavy local sans-serif fallbacks. Parchment headings, wooden signs and island titles use Georgia with local serif fallbacks. Segoe UI and local sans-serif fallbacks carry the biography, labels and future metrics. Keep copy and data labels live in Markdown or SVG text where practical. Use tabular figures for metrics where supported and check at narrow widths.
 
 ## Composition and dimensions
 
@@ -28,8 +30,12 @@ Use a master canvas width of **1000 SVG units**. Give each full-width section a 
 | 6 | Captain's Log | Frame contribution activity, repository counts, stars and language byte distribution as ship records. | Reveal the language distribution while keeping final values available in the resting composition. |
 | 7 | Footer — The Journey Continues | Close at the ocean horizon with sunset colors. | Gentle ocean and sunset atmosphere. |
 
+## P01 prototype layers
+
+Keep source illustration, typography, decorative framing and pending data in separate named SVG groups. Use the same rope border on action panels, the same wood grain and hardware across all four signs, and a common chart grid, compass and dotted route behind the island vignettes. The ship and sea have individual groups in the sailing study. See the [local visual review and export details](visual-preview.md).
+
 ## Artwork and motion delivery
 
 Use the separately supplied original navigator, ship, islands and environmental artwork. Preserve source art and review its export quality at full width and mobile scale. Keep illustration treatments consistent across scenes. Use readable alternative text for each section and a descriptive accessible name for every navigation link. Keep meaningful text and data available independent of decorative motion.
 
-Use SVG/CSS for motion inside standalone image assets. Embed necessary image and style resources. SVGs must run with executable JavaScript and external runtime resources absent. Every animated section needs a complete static alternative. Define the resting image as the base presentation and enable animation only under `prefers-reduced-motion: no-preference`; retain the static alternative for clients that suppress SVG styles or motion. Verify image sizing, standalone SVG rendering and the reduced-motion behavior in GitHub in later phases. P00 supplies the spec only.
+Use SVG/CSS for motion inside standalone image assets. Embed necessary image and style resources. SVGs must run with executable JavaScript and external runtime resources absent. Every animated section needs a complete static alternative. Define the resting image as the base presentation and enable animation only under `prefers-reduced-motion: no-preference`; retain the static alternative for clients that suppress SVG styles or motion. The P01 preview verifies the static SVGs in a local browser. Verify image sizing, standalone SVG rendering and reduced-motion behavior in GitHub in later phases.

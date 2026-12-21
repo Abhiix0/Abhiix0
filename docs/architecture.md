@@ -9,13 +9,15 @@ The repository is the public GitHub profile for `Abhiix0` and will contain the s
 | `data/github.json` | Versioned GitHub snapshot. P00 records a pending state. Future successful runs publish real GitHub data here. |
 | `src/config.mjs` | Module-relative JSON loaders and validators for the profile and pending snapshot. |
 | `tests/config.test.mjs` | Native Node tests for the loaders and validation rules. |
-| `assets/grand-line/artwork/` | Planned location for approved source artwork and export inputs. |
-| `assets/grand-line/links/` | Planned location for README navigation tile SVGs. Markdown or GitHub-supported HTML supplies each destination. |
-| `assets/grand-line/static/` | Planned location for published static compositions and explicit motion-free alternatives. Place animated counterparts under `assets/grand-line/` when introduced. |
-| `src/renderers/` | Planned directory for section renderers. Add modules as their sections are implemented. |
+| `tests/p01.test.mjs` | Native Node tests for artwork integrity, SVG metadata and deterministic output. |
+| `assets/grand-line/artwork/` | The seven supplied PNG originals, optimized WebP derivatives and an export inventory. |
+| `assets/grand-line/links/` | The four standalone wooden navigation signs. The surrounding HTML or Markdown supplies each destination. |
+| `assets/grand-line/static/p01/` | Generated hero, poster, island studies, ship and ocean study, and footer for visual review. Future published compositions and motion-free alternatives live under `static/`. |
+| `src/renderers/` | Native ES modules for theme tokens, SVG documents, photo embedding, decorative primitives and prototype composition. |
+| `preview/p01.html` | Local visual review page that displays the generated SVG files. |
 | `.github/workflows/` | Existing legacy workflows in P00. P05 adds scheduled and manually triggered regeneration. |
 
-Create the planned directories when they receive their first real files. SVGs published in the README must contain their own visual resources. Use original supplied art, embedded visual resources where needed, and SVG/CSS for motion. Keep profile links in the README around the image so a browser can open them in GitHub's image presentation. See the [design system](design-system.md).
+Create the planned directories when they receive their first real files. SVGs published in the README must contain their own visual resources. Use original supplied art, embedded visual resources where needed, and SVG/CSS for motion. Keep profile links in the README around the image so a browser can open them in GitHub's image presentation. See the [design system](design-system.md) and [P01 visual review](visual-preview.md).
 
 ## Curated configuration
 
