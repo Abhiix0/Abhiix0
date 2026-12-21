@@ -1,0 +1,151 @@
+{
+  "githubUsername": "Abhiix0",
+  "displayName": "Abhinav Sai",
+  "headline": "The Grand Line of Code",
+  "tagline": "Builder first.",
+  "biography": "I build web applications, APIs, and data tools. I'm open to backend and data collaborations.",
+  "links": {
+    "portfolio": null,
+    "repositories": "https://github.com/Abhiix0?tab=repositories",
+    "linkedin": "https://www.linkedin.com/in/abhinav-sai-g-942bb5333",
+    "email": "abhinavsai039@gmail.com"
+  },
+  "bountyMultiplier": 1000000,
+  "technologyCategories": [
+    {
+      "id": "east-blue",
+      "island": "East Blue",
+      "domain": "Languages",
+      "technologies": [
+        {
+          "id": "python",
+          "name": "Python"
+        },
+        {
+          "id": "java",
+          "name": "Java"
+        },
+        {
+          "id": "javascript",
+          "name": "JavaScript"
+        },
+        {
+          "id": "typescript",
+          "name": "TypeScript"
+        },
+        {
+          "id": "sql",
+          "name": "SQL"
+        }
+      ]
+    },
+    {
+      "id": "water-7",
+      "island": "Water 7",
+      "domain": "Frontend",
+      "technologies": [
+        {
+          "id": "react",
+          "name": "React"
+        },
+        {
+          "id": "next-js",
+          "name": "Next.js"
+        }
+      ]
+    },
+    {
+      "id": "enies-lobby",
+      "island": "Enies Lobby",
+      "domain": "Backend",
+      "technologies": [
+        {
+          "id": "node-js",
+          "name": "Node.js"
+        },
+        {
+          "id": "express",
+          "name": "Express"
+        },
+        {
+          "id": "fastapi",
+          "name": "FastAPI"
+        },
+        {
+          "id": "postgresql",
+          "name": "PostgreSQL"
+        },
+        {
+          "id": "mysql",
+          "name": "MySQL"
+        },
+        {
+          "id": "mongodb",
+          "name": "MongoDB"
+        }
+      ]
+    },
+    {
+      "id": "egghead",
+      "island": "Egghead",
+      "domain": "AI and Data",
+      "technologies": [
+        {
+          "id": "pandas",
+          "name": "Pandas"
+        },
+        {
+          "id": "numpy",
+          "name": "NumPy"
+        }
+      ]
+    },
+    {
+      "id": "wano",
+      "island": "Wano",
+      "domain": "Tools and Infrastructure",
+      "technologies": [
+        {
+          "id": "git",
+          "name": "Git"
+        },
+        {
+          "id": "github",
+          "name": "GitHub"
+        },
+        {
+          "id": "docker",
+          "name": "Docker"
+        },
+        {
+          "id": "linux",
+          "name": "Linux"
+        },
+        {
+          "id": "vs-code",
+          "name": "VS Code"
+        },
+        {
+          "id": "pytest",
+          "name": "Pytest"
+        },
+        {
+          "id": "ruff",
+          "name": "Ruff"
+        },
+        {
+          "id": "uv",
+          "name": "uv"
+        },
+        {
+          "id": "postman",
+          "name": "Postman"
+        },
+        {
+          "id": "n8n",
+          "name": "n8n"
+        }
+      ]
+    }
+  ]
+}
