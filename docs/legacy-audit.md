@@ -15,7 +15,7 @@ The current README publishes the contact email and LinkedIn URL. README history 
 
 ## Published profile checks
 
-The public profile returned HTTP 200. Both snake variants and 15 other remote images returned HTTP 200. The existing third-party contribution streak image returned HTTP 500. Its reference stays in place until cutover.
+The public profile returned HTTP 200. Both snake variants and all other remote images except the existing third-party contribution streak image returned HTTP 200. The streak image returned HTTP 500. Its reference stays in place until cutover.
 
 GitHub reported successful scheduled runs for [Generate Snake #247](https://github.com/Abhiix0/Abhiix0/actions/runs/50731665798) and [Update GitHub Profile Stats #38](https://github.com/Abhiix0/Abhiix0/actions/runs/50721663363).
 
