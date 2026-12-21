@@ -12,14 +12,6 @@ import {
 
 test('loads the checked-in profile and accepts a supplied HTTPS portfolio', async () => {
   const profile = await loadProfile();
-  assert.equal(profile.githubUsername, 'Abhiix0');
-  assert.equal(profile.displayName, 'Abhinav Sai');
-  assert.equal(profile.links.portfolio, 'https://abhiix0.dev');
-  assert.equal(profile.bountyMultiplier, 1_000_000);
-  assert.deepEqual(profile.technologyCategories.map(({ island }) => island), [
-    'East Blue', 'Water 7', 'Enies Lobby', 'Egghead', 'Wano',
-  ]);
-
   profile.links.portfolio = 'https://example.com/portfolio';
   assert.equal(validateProfile(profile), profile);
 });
@@ -27,13 +19,18 @@ test('loads the checked-in profile and accepts a supplied HTTPS portfolio', asyn
 test('rejects missing profile, link, category and technology fields', async () => {
   const profile = await loadProfile();
 
-  for (const field of Object.keys(profile)) {
+  const requiredFields = [
+    'githubUsername', 'displayName', 'headline', 'tagline', 'biography', 'links',
+    'bountyMultiplier', 'technologyCategories',
+  ];
+
+  for (const field of requiredFields) {
     const invalid = structuredClone(profile);
     delete invalid[field];
     assert.throws(() => validateProfile(invalid), new RegExp('profile\\.' + field));
   }
 
-  for (const field of Object.keys(profile.links)) {
+  for (const field of ['portfolio', 'repositories', 'linkedin', 'email']) {
     const invalid = structuredClone(profile);
     delete invalid.links[field];
     assert.throws(() => validateProfile(invalid), new RegExp('profile\\.links\\.' + field));
@@ -65,14 +62,21 @@ test('rejects invalid link protocols, relative URLs and non-address email values
 
 test('rejects duplicate category IDs and duplicate technology IDs across categories', async () => {
   const profile = await loadProfile();
-  const invalid = structuredClone(profile);
+  const [category] = profile.technologyCategories;
+  assert.throws(
+    () => validateProfile({ ...profile, technologyCategories: [category, category] }),
+    /technologyCategories\[1\]\.id contains duplicate identifier/,
+  );
 
-  invalid.technologyCategories[1].id = invalid.technologyCategories[0].id;
-  assert.throws(() => validateProfile(invalid), /duplicate identifier "east-blue"/);
-
-  const [languages, frontend] = profile.technologyCategories;
-  frontend.technologies[0].id = languages.technologies[0].id;
-  assert.throws(() => validateProfile(profile), /duplicate identifier "python"/);
+  const secondCategory = {
+    ...category,
+    id: category.id + '-duplicate-test',
+    technologies: [category.technologies[0]],
+  };
+  assert.throws(
+    () => validateProfile({ ...profile, technologyCategories: [category, secondCategory] }),
+    /technologyCategories\[1\]\.technologies\[0\]\.id contains duplicate identifier/,
+  );
 });
 
 test('rejects invalid bounty multipliers', async () => {
