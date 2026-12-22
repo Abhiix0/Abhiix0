@@ -66,11 +66,12 @@ function legend() {
 }
 
 function reporting(view) {
+  const total = view ? formatNumber(view.totalContributions) : 'Unavailable';
   return `<path d="M82 432h836" stroke="${c.wood}" stroke-opacity=".5"/>
     ${svgText('Total contributions', { ...body, x: 82, y: 466, 'font-size': 25 })}
     ${svgText('Reporting period', { ...body, x: 443, y: 466, 'font-size': 25 })}
-    ${svgText(view ? formatNumber(view.totalContributions) : 'Unavailable', {
-      x: 82, y: 502, 'font-family': fonts.heading, fill: c.seal, 'font-size': 32, 'font-weight': 800,
+    ${svgText(total, {
+      x: 82, y: 502, 'font-family': fonts.heading, fill: c.seal, 'font-size': view ? Math.min(32, 390 / total.length) : 32, 'font-weight': 800,
     })}
     ${svgText(view ? periodText(view.period) : 'Unavailable', {
       ...body, x: 443, y: 501, fill: c.seal, 'font-size': 28,
@@ -82,7 +83,7 @@ export function renderContributionLog(artwork, view) {
     id: 'contribution-log',
     title: 'Contribution Log',
     description: view
-      ? `${formatNumber(view.totalContributions)} GitHub contributions, ${periodText(view.period)}. The UTC calendar uses crimson intensity levels and Sunday-first weeks.`
+      ? `${formatNumber(view.totalContributions)} GitHub contributions, ${periodText(view.period)}. The Sunday-first UTC calendar uses crimson levels for 0, 1 to 3, 4 to 7, 8 to 11, and 12 or more contributions.`
       : 'The GitHub contribution calendar, total and reporting period are pending. The navigator’s ship sails below the log.',
     height,
     defs: ropeDefinition + inkDefinition + gridBackground() + linearGradient('voyage-blend', [

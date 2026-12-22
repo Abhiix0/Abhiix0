@@ -87,7 +87,9 @@ export function renderHero(profile, artwork) {
 }
 
 export function renderWanted(profile, artwork, bounty = null) {
-  const bountyText = bounty === null ? 'BOUNTY PENDING' : 'BOUNTY ' + bounty.toLocaleString('en-US');
+  const bountyText = bounty === null ? 'BOUNTY PENDING' : 'BOUNTY ฿ ' + bounty.toLocaleString('en-US');
+  const bountyWidth = bounty === null ? 389 : 510;
+  const bountyCenter = bounty === null ? 541 : 602;
   const bountyDescription = bounty === null
     ? 'Bounty pending GitHub data.'
     : 'Fictional bounty ' + bounty.toLocaleString('en-US') + '.';
@@ -131,10 +133,14 @@ export function renderWanted(profile, artwork, bounty = null) {
           'font-size': Math.min(31, lineHeight - 3), 'font-weight': 600,
         })),
       ].join('')),
-      layer('bounty', ribbon(347, 307, 389) + svgText(bountyText, {
-        x: 541, y: 335, fill: c.cream, 'font-family': fonts.body, 'text-anchor': 'middle',
-        'font-size': bounty === null ? 29 : Math.min(29, 550 / bountyText.length), 'font-weight': 800, 'letter-spacing': 2,
-      })),
+      layer('bounty', ribbon(347, 307, bountyWidth) + svgText(bountyText, {
+        x: bountyCenter, y: 335, fill: c.cream, 'font-family': fonts.body, 'text-anchor': 'middle',
+        'font-size': bounty === null ? 29 : Math.min(29, 495 / bountyText.length),
+        'font-weight': 800, 'letter-spacing': bounty === null ? 2 : 1,
+      }) + (bounty === null ? '' : svgText('FICTIONAL PROFILE SCORE', {
+        x: bountyCenter, y: 353, fill: c.seal, 'font-family': fonts.body, 'text-anchor': 'middle',
+        'font-size': 14, 'font-weight': 800, 'letter-spacing': 1.2,
+      }))),
     ],
   });
 }
