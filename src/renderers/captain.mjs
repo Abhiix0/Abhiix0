@@ -1,4 +1,4 @@
-import { formatNumber } from '../snapshot-view.mjs';
+import { formatNumber, formatUtcDate, roundedLanguageShares } from '../snapshot-view.mjs';
 import { frameRopes, logHeading, logPaper } from './log-style.mjs';
 import { compassRose, inkDefinition, ropeDefinition } from './primitives.mjs';
 import { escapeXml, layer, svgDocument, svgPattern, svgText } from './svg.mjs';
@@ -33,11 +33,11 @@ function metricLedger(view) {
     fill="none" stroke="${c.wood}" stroke-width="1.4" stroke-opacity=".48"/>` + labels;
 }
 
-function percent(fraction) {
-  return (fraction * 100).toFixed(1).replace(/\.0$/, '') + '%';
+function percent(tenths) {
+  return (tenths / 10).toFixed(1).replace(/\.0$/, '') + '%';
 }
 
-function languageLedger(view) {
+function languageLedger(view, shares) {
   const heading = svgText('Language distribution', {
     ...centered, x: 500, y: 391, fill: c.seal,
     'font-family': fonts.heading, 'font-size': 41, 'font-weight': 800,
@@ -56,21 +56,22 @@ function languageLedger(view) {
   }
 
   let start = 0;
-  const barSegments = view.languages.map(({ name, fraction }, index) => {
+  const barSegments = view.languages.map(({ name, fraction, color }, index) => {
     const left = bar.x + start * bar.width;
     start += fraction;
     const right = index === view.languages.length - 1 ? bar.x + bar.width : bar.x + start * bar.width;
     return `<rect data-language="${escapeXml(name)}" x="${left.toFixed(3)}" y="${bar.y}" width="${(right - left).toFixed(3)}"
-      height="${bar.height}" fill="${byteColors[index]}"/>`;
+      height="${bar.height}" fill="${color ?? byteColors[index]}"/>`;
   }).join('');
   const legend = view.languages.map(({ name, fraction }, index) => {
     const x = index % 2 === 0 ? 87 : 519;
     const y = 539 + Math.floor(index / 2) * 51;
     const label = [...name];
     const display = label.length > 22 ? label.slice(0, 21).join('') + '…' : name;
-    return `<circle cx="${x + 10}" cy="${y - 8}" r="9" fill="${byteColors[index]}"/>
-      ${svgText(display, { ...body, x: x + 32, y, 'font-size': 28, 'font-weight': 650 })}
-      ${svgText(percent(fraction), {
+    const units = [...display].reduce((sum, glyph) => sum + (/[MW\p{Script=Han}]/u.test(glyph) ? 1 : .7), 0);
+    return `<circle cx="${x + 10}" cy="${y - 8}" r="9" fill="${color ?? byteColors[index]}" stroke="${c.ink}" stroke-width="1"/>
+      ${svgText(display, { ...body, x: x + 32, y, 'font-size': Math.min(28, 256 / units), 'font-weight': 650 })}
+      ${svgText(percent(shares[index]), {
         ...body, x: x + 383, y, 'font-size': 26, 'font-weight': 750, 'text-anchor': 'end',
       })}`;
   }).join('');
@@ -80,17 +81,19 @@ function languageLedger(view) {
 }
 
 export function renderCaptainLog(artwork, view) {
+  const shares = view ? roundedLanguageShares(view.languages) : [];
+  const refreshed = view?.fetchedAt ? 'Refreshed ' + formatUtcDate(view.fetchedAt.slice(0, 10)) + ' UTC' : null;
   const description = view
     ? metrics.map(({ key, label }) => label + ': ' + formatNumber(view[key])).join('. ') +
       (view.languages.length > 0
-        ? '. Repository language bytes: ' + view.languages.map(({ name, fraction }) => name + ' ' + percent(fraction)).join(', ') + '.'
+        ? '. Repository language bytes: ' + view.languages.map(({ name }, index) => name + ' ' + percent(shares[index])).join(', ') + '.'
         : '. No repository language bytes detected.')
     : 'Annual contributions, active contribution days, longest streak, original public repositories, repository stars and language distribution are unavailable until GitHub data is integrated.';
 
   return svgDocument({
     id: 'captains-log',
     title: "Captain's Log",
-    description,
+    description: refreshed ? description + ' ' + refreshed + '.' : description,
     height,
     defs: ropeDefinition + inkDefinition + svgPattern('empty-language-bar', 12, 12, `
       <path d="M0 0H12V12H0Z" fill="${c.parchment}"/>
@@ -100,8 +103,12 @@ export function renderCaptainLog(artwork, view) {
       layer('frame', `<rect width="1000" height="${height}" fill="${c.deep}"/>${frameRopes(height)}`),
       layer('paper', logPaper(artwork.parchment, 88, 604)),
       layer('metrics', metricLedger(view)),
-      layer('language-distribution', languageLedger(view)),
-      layer('heading', logHeading("Captain's Log", 31) + compassRose(500, 672, .62)),
+      layer('language-distribution', languageLedger(view, shares)),
+      layer('heading', logHeading("Captain's Log", 31) + (refreshed
+        ? compassRose(138, 674, .48) + svgText(refreshed, {
+          ...body, ...centered, x: 500, y: 682, 'font-size': 25, 'font-weight': 700,
+        })
+        : compassRose(500, 672, .62))),
     ],
   });
 }
