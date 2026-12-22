@@ -8,6 +8,7 @@
   },
   "scripts": {
     "test": "node --test",
-    "render:p01": "node scripts/render-p01.mjs"
+    "render:p01": "node scripts/render-p01.mjs",
+    "render:p02": "node scripts/render-p02.mjs"
   }
 }

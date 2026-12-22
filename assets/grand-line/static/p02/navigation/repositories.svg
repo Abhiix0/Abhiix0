@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="146" viewBox="0 0 500 146" role="img" aria-labelledby="nav-repositories-title" aria-describedby="nav-repositories-description" xml:lang="en">
+  <title id="nav-repositories-title">Repositories</title>
+  <desc id="nav-repositories-description">Repositories navigation sign on a wooden plank.</desc>
+  <defs><linearGradient id="wood" x2="0%" y2="100%"><stop offset="0%" stop-color="#633725" stop-opacity="1"/><stop offset="34%" stop-color="#A8693C" stop-opacity="1"/><stop offset="68%" stop-color="#633725" stop-opacity="1"/><stop offset="100%" stop-color="#241D18" stop-opacity="1"/></linearGradient><pattern id="wood-grain" width="168" height="38" patternUnits="userSpaceOnUse">
+    <path d="M0 8c32 1 39 9 73 8s56-12 95-8M0 28c38-7 38-1 74 0s45 6 94 0M20 12c15-4 41-3 48 2s-13 8-30 6"
+      fill="none" stroke="#241D18" stroke-width="1.25" stroke-opacity=".45"/>
+    <path d="M0 24c54-3 90 8 168-2" fill="none" stroke="#FFF0CE" stroke-opacity=".14"/>
+  </pattern></defs>
+  <g data-layer="deck">
+        <path d="M0 0H500V146H0Z" fill="#081623"/>
+        <path d="M0 8h500M0 137h500" stroke="#E5AF39" stroke-opacity=".23"/>
+      </g>
+  <g data-layer="wood"><g aria-hidden="true">
+    <path d="M15 37 41 20 121 24 182 18 332 21 451 17 487 31 478 52 487 70 479 86 489 112 457 127 342 123 271 129 139 125 56 130 13 116 22 95 13 81 21 61Z" fill="#081623" stroke="#081623" stroke-width="12" transform="translate(0 4)" opacity=".56"/>
+    <path d="M15 37 41 20 121 24 182 18 332 21 451 17 487 31 478 52 487 70 479 86 489 112 457 127 342 123 271 129 139 125 56 130 13 116 22 95 13 81 21 61Z" fill="url(#wood)" stroke="#241D18" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M15 37 41 20 121 24 182 18 332 21 451 17 487 31 478 52 487 70 479 86 489 112 457 127 342 123 271 129 139 125 56 130 13 116 22 95 13 81 21 61Z" fill="url(#wood-grain)" stroke="#E5AF39" stroke-opacity=".7" stroke-width="1.5"/>
+    <path d="M23 54c104-3 144-9 226-6 107 4 159-7 231-3M23 101c89-11 155-2 252-3s149-7 204-5" fill="none" stroke="#241D18" stroke-width="2" opacity=".75"/>
+    <path d="M48 31c133 5 267-1 401-4M61 120c117-6 294 4 398-4" fill="none" stroke="#E9D4A5" stroke-opacity=".55" stroke-width="2"/>
+    <path d="M110 47v57" stroke="#E5AF39" stroke-opacity=".55"/>
+    <g fill="#E5AF39" stroke="#241D18" stroke-width="2">
+      <circle cx="40" cy="76" r="6"/><circle cx="461" cy="73" r="6"/>
+    </g>
+  </g><g aria-hidden="true"><path d="M61 64h13l5 5h13v19H61Zm0 0v-6h17l5 6h10v5" fill="none" stroke="#E5AF39" stroke-width="3" stroke-linejoin="round"/></g></g>
+  <g data-layer="typography"><text x="131" y="94" fill="#FFF0CE" font-family="Georgia, &apos;Times New Roman&apos;, serif" font-weight="800" font-size="45" stroke="#241D18" stroke-width="1.5" paint-order="stroke fill">Repositories</text></g>
+</svg>
