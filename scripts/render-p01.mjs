@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { loadPendingSnapshot, loadProfile } from '../src/config.mjs';
+import { loadProfile } from '../src/config.mjs';
+import { emptySnapshot } from '../src/github-snapshot.mjs';
 import { loadArtwork } from '../src/renderers/artwork.mjs';
 import { navigation, renderPrototypes } from '../src/renderers/p01.mjs';
 import { escapeXml } from '../src/renderers/svg.mjs';
@@ -81,7 +82,7 @@ function previewHtml(profile, assets) {
 }
 
 const [profile, artwork, snapshot] = await Promise.all([
-  loadProfile(), loadArtwork(), loadPendingSnapshot(),
+  loadProfile(), loadArtwork(), emptySnapshot,
 ]);
 const assets = renderPrototypes(profile, artwork, snapshot);
 for (const [path, svg] of assets) {

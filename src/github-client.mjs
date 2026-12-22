@@ -42,10 +42,11 @@ function graphErrors(payload) {
   return Array.isArray(payload?.errors) ? payload.errors : [];
 }
 
-function looksRateLimited(response, errors) {
+function looksRateLimited(response, payload, errors) {
   return response.status === 429 ||
     ((response.status === 403 || errors.length > 0) &&
       (response.headers.get('x-ratelimit-remaining') === '0' || response.headers.has('retry-after'))) ||
+    /rate limit|abuse detection/i.test(payload?.message ?? '') ||
     errors.some((error) => /rate.limit|abuse/i.test(error?.type ?? error?.extensions?.code ?? '') ||
       /rate limit|abuse detection/i.test(error?.message ?? ''));
 }
@@ -86,15 +87,13 @@ export function createGithubClient({
           await response.body?.cancel();
         }
       } catch {
-        if (!signal.aborted && response) {
-          throw new Error('GitHub response could not be read.');
-        }
-        failure = new Error(signal.aborted ? 'GitHub GraphQL request timed out.' : 'GitHub GraphQL network request failed.');
+        const message = response ? 'GitHub GraphQL response could not be read.' : 'GitHub GraphQL network request failed.';
+        failure = new Error(signal.aborted ? 'GitHub GraphQL request timed out.' : message);
       }
 
       if (!failure) {
         const errors = graphErrors(payload);
-        if (looksRateLimited(response, errors)) {
+        if (looksRateLimited(response, payload, errors)) {
           delay = Math.max(delay, rateWait(response.headers, clock()));
           failure = new Error(`GitHub GraphQL rate limit reached. Retry in at least ${Math.ceil(delay / 1_000)} seconds.`);
         } else if (temporary.has(response.status)) {
@@ -105,7 +104,7 @@ export function createGithubClient({
         } else if (!response.ok) {
           throw new Error(`GitHub GraphQL request failed (HTTP ${response.status}).`);
         } else if (errors.length) {
-          if (errors.some(({ type, extensions } = {}) => /FORBIDDEN|UNAUTHORIZED|INSUFFICIENT_SCOPES/.test(type ?? extensions?.code ?? ''))) {
+          if (errors.some((error) => /FORBIDDEN|UNAUTHORIZED|INSUFFICIENT_SCOPES/.test(error?.type ?? error?.extensions?.code ?? ''))) {
             throw new Error('GitHub GraphQL access denied. Verify the token permissions for the requested public data.');
           }
           throw new Error('GitHub returned GraphQL errors. The response was discarded.');

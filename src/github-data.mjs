@@ -20,7 +20,7 @@ const reposQuery = `query GrandLineRepositories($login: String!, $cursor: String
       isFork: false, orderBy: {field: CREATED_AT, direction: ASC}) {
       totalCount pageInfo { hasNextPage endCursor }
       nodes {
-        ${eligibility} name isArchived stargazerCount
+        ${eligibility} name isArchived isEmpty stargazerCount
         languages(first: 20) { ${languageFields} }
       }
     }
@@ -80,7 +80,11 @@ async function pages(first, next, key, label, hasSizes = false) {
 
 async function repositoryLanguages(request, repo, login) {
   const page = repo.languages;
-  const edges = await pages(page, async (cursor) => {
+  if (page === null && repo.isEmpty === true) return [];
+  const first = page?.edges === null && page.totalCount === 0 && page.totalSize === 0
+    ? { ...page, edges: [] }
+    : page;
+  const edges = await pages(first, async (cursor) => {
     const { node } = await request(languagesQuery, { id: repo.id, cursor });
     verifyEligible(node, login);
     expect(node.id === repo.id, 'returned a different repository during language pagination');

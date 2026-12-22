@@ -63,7 +63,7 @@ function languageLedger(view, shares) {
     return `<rect data-language="${escapeXml(name)}" x="${left.toFixed(3)}" y="${bar.y}" width="${(right - left).toFixed(3)}"
       height="${bar.height}" fill="${color ?? byteColors[index]}"/>`;
   }).join('');
-  const legend = view.languages.map(({ name, fraction }, index) => {
+  const legend = view.languages.map(({ name, color }, index) => {
     const x = index % 2 === 0 ? 87 : 519;
     const y = 539 + Math.floor(index / 2) * 51;
     const label = [...name];
