@@ -25,7 +25,7 @@ function metricLedger(view) {
       ...body, ...centered, x, y, 'font-size': 25, 'font-weight': 700,
     }) + svgText(value, {
       ...centered, x, y: y + 53, fill: c.seal, 'font-family': fonts.heading,
-      'font-size': view ? Math.min(53, 315 / value.length) : 36, 'font-weight': 800,
+      'font-size': view ? Math.min(53, (y === 270 ? 500 : 420) / value.length) : 36, 'font-weight': 800,
     });
   }).join('');
 
@@ -105,8 +105,8 @@ export function renderCaptainLog(artwork, view) {
       layer('metrics', metricLedger(view)),
       layer('language-distribution', languageLedger(view, shares)),
       layer('heading', logHeading("Captain's Log", 31) + (refreshed
-        ? compassRose(138, 674, .48) + svgText(refreshed, {
-          ...body, ...centered, x: 500, y: 682, 'font-size': 25, 'font-weight': 700,
+        ? compassRose(138, 661, .48) + svgText(refreshed, {
+          ...body, ...centered, x: 500, y: 666, 'font-size': 24, 'font-weight': 700,
         })
         : compassRose(500, 672, .62))),
     ],

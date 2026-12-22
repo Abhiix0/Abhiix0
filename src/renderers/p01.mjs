@@ -134,11 +134,11 @@ export function renderWanted(profile, artwork, bounty = null) {
         })),
       ].join('')),
       layer('bounty', ribbon(347, 307, bountyWidth) + svgText(bountyText, {
-        x: bountyCenter, y: 335, fill: c.cream, 'font-family': fonts.body, 'text-anchor': 'middle',
-        'font-size': bounty === null ? 29 : Math.min(29, 495 / bountyText.length),
+        x: bountyCenter, y: bounty === null ? 335 : 330, fill: c.cream, 'font-family': fonts.body, 'text-anchor': 'middle',
+        'font-size': bounty === null ? 29 : Math.min(29, 620 / bountyText.length),
         'font-weight': 800, 'letter-spacing': bounty === null ? 2 : 1,
       }) + (bounty === null ? '' : svgText('FICTIONAL PROFILE SCORE', {
-        x: bountyCenter, y: 353, fill: c.seal, 'font-family': fonts.body, 'text-anchor': 'middle',
+        x: bountyCenter, y: 343, fill: c.cream, 'font-family': fonts.body, 'text-anchor': 'middle',
         'font-size': 14, 'font-weight': 800, 'letter-spacing': 1.2,
       }))),
     ],

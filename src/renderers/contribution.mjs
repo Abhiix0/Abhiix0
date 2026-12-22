@@ -98,7 +98,7 @@ export function renderContributionLog(artwork, view) {
       layer('legend', legend()),
       layer('reporting', reporting(view)),
       layer('route', navigationPath('M137 689C279 633 449 699 668 681') + compassRose(154, 606, 1.21)),
-      layer('ship', sailingShip(artwork.ship, 621, 489, 320, 213)),
+      layer('ship', sailingShip(artwork.ship, view ? 650 : 621, view ? 497 : 489, 320, 213)),
       layer('framing', frameRopes(height) + logHeading('Contribution Log', 31)),
     ],
   });
