@@ -1,6 +1,6 @@
 # P03 GitHub data integration
 
-The generated candidate reads [`data/github.json`](../data/github.json). The snapshot is currently pending. The local environment exposed neither token variable nor a GitHub CLI executable, so this phase’s populated visual review used a labeled synthetic fixture in a temporary directory. Live account values, independent GitHub cross-checks, and real-data screenshots await a successful authenticated refresh.
+The generated candidate reads [`data/github.json`](../data/github.json). The live snapshot for `Abhiix0` was refreshed at `2026-12-22T08:33:18.826Z` and verified against GitHub. The generated candidate and browser preview use that same snapshot.
 
 ## Local commands
 
@@ -11,7 +11,7 @@ The generated candidate reads [`data/github.json`](../data/github.json). The sna
 | `npm.cmd run check:generated` | Compare the twelve generated outputs with an offline render of the current inputs. |
 | `npm.cmd run data:recover` | Restore the previous generation after an interrupted publication. Run after the original process has stopped. |
 
-The refresh uses `GITHUB_TOKEN`, then `GH_TOKEN`, then an existing `gh` session for `github.com`. The process captures the CLI token internally and sends it only as an authorization header to the fixed GitHub GraphQL endpoint. Use a token with the least access needed for the desired public view. Fine-grained personal access tokens include public repository read access. GitHub documents `public_repo` for classic tokens accessing public repositories, and optional `read:user` for private and internal contributions. An account-wide or SSO-authorized credential can see a different aggregate contribution view. [GraphQL authentication](https://docs.github.com/en/graphql/guides/forming-calls-with-graphql) · [User schema](https://docs.github.com/en/graphql/reference/users)
+The refresh uses `GITHUB_TOKEN`, then `GH_TOKEN`, then an existing `gh` session for `github.com`. From the repository root, `node --env-file=.env scripts/render-p02.mjs refresh` loads a token from the ignored `.env` file for the refresh process. The process captures the CLI token internally and sends it only as an authorization header to the fixed GitHub GraphQL endpoint. Use a token with the least access needed for the desired public view. Fine-grained personal access tokens include public repository read access. GitHub documents `public_repo` for classic tokens accessing public repositories, and optional `read:user` for private and internal contributions. An account-wide or SSO-authorized credential can see a different aggregate contribution view. [GraphQL authentication](https://docs.github.com/en/graphql/guides/forming-calls-with-graphql) · [User schema](https://docs.github.com/en/graphql/reference/users)
 
 ## Queries and validation
 
@@ -41,6 +41,8 @@ A local lock prevents concurrent refresh, render, and generated-file checks. The
 
 ## Verification
 
-Offline testing covers API responses, pagination, UTC boundaries, a zero-activity range, exact metrics and rounding, failed refreshes, rollback, offline rendering and credential-safe errors. The populated fixture was inspected in Chrome at 1280, 768, and 390 CSS pixels. It exercises dense calendar activity, long language names and large numeric values. The [local preview](../preview/p02.html) displays the tracked pending generation. GitHub-hosted layout is a separate verification item.
+Offline testing covers API responses, pagination, UTC boundaries, a zero-activity range, exact metrics and rounding, failed refreshes, rollback, offline rendering and credential-safe errors. The real-data [local preview](../preview/p02.html) was inspected in Chrome at desktop, tablet, and mobile viewport widths of 1280, 768, and 390 CSS pixels. GitHub-hosted layout is a separate verification item.
 
-When authorized access is available, compare the resulting day records and reporting range with GitHub’s calendar for the same viewer. Verify public owner/fork filters, repository counts and stars against the paginated repository listing, and language bytes against the repository language endpoint for representative repositories. GitHub can update activity and repository data while requests are in flight. [REST repositories and languages](https://docs.github.com/en/rest/repos/repos)
+A separate GraphQL check split the reporting period into two ranges and matched all 365 dates, weekday positions, and daily counts. The REST verification matched all 31 repository identities, ownership and fork filters, star counts, and per-repository language bytes. The snapshot includes the profile repository and contained zero archived repositories. The authenticated viewer was `Abhiix0`, and the verification used that same viewer. Other viewers can see a different contribution total under GitHub’s visibility rules. GitHub can also update activity and repository data while requests are in flight. [REST repositories and languages](https://docs.github.com/en/rest/repos/repos)
+
+For **December 23, 2025 through December 22, 2026 UTC**, the snapshot recorded **2,470 contributions**, **247 active days**, a **47-day longest streak**, and **44 stars** across **31 original public repositories**. The fictional bounty is **฿2,470,000,000**. The language chart covers **10,797,404 bytes** across the eligible repositories.
