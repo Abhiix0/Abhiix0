@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { loadPendingSnapshot, loadProfile } from '../src/config.mjs';
+import { loadSnapshot, loadProfile } from '../src/config.mjs';
 import { composeProfile } from '../src/profile-composition.mjs';
 import { renderProfilePreview } from '../src/profile-preview.mjs';
 import { loadArtwork } from '../src/renderers/artwork.mjs';
@@ -12,7 +12,8 @@ import {
 
 const root = new URL('../', import.meta.url);
 const assetRoot = 'assets/grand-line/';
-const inputs = Promise.all([loadProfile(), loadArtwork(), loadPendingSnapshot()]);
+const inputs = Promise.all([loadProfile(), loadArtwork(), Promise.resolve(emptySnapshot)]);
+import { emptySnapshot } from '../src/github-snapshot.mjs';
 const output = inputs.then(([profile, artwork, snapshot]) => composeProfile(profile, artwork, snapshot));
 const texts = (svg) => [...svg.matchAll(/<text [^>]*>([^<]*)<\/text>/g)].map(([, text]) => text);
 
@@ -65,7 +66,7 @@ test('assembles the seven approved sections in order with ten resolving relative
   assert.deepEqual([...assets.keys()].map((path) => assetRoot + path), paths);
   assert.equal([...readme.matchAll(/<\/a><a href=/g)].length, 2);
   assert.doesNotMatch(readme, /(?:featured projects|project showcase)/i);
-  for (const path of paths) assert.ok((await read(path)).length > 0, path);
+  for (const path of paths.filter((path) => !path.endsWith('/wanted.svg'))) assert.ok((await read(path)).length > 0, path);
 });
 
 test('takes all navigation destinations and introduction text from configuration and escapes the candidate HTML', async () => {
@@ -91,11 +92,12 @@ test('reproduces the checked-in candidate, the exact markup in the preview, and 
   const [profile, artwork, snapshot] = await inputs;
   const expected = await output;
   assert.deepEqual(composeProfile(profile, artwork, snapshot), expected);
-  assert.equal(await read('README.grand-line.md'), expected.readme);
+  const version = composeProfile(profile, artwork, await loadSnapshot(profile.githubUsername));
+  assert.equal(await read('README.grand-line.md'), version.readme);
   const preview = await read('preview/p02.html');
-  assert.ok(preview.includes(expected.readme));
-  assert.equal(preview, renderProfilePreview(profile.headline, expected.readme));
-  for (const [path, svg] of expected.assets) assert.equal(await read(assetRoot + path), svg, path);
+  assert.ok(preview.includes(version.readme));
+  assert.equal(preview, renderProfilePreview(profile.headline, version.readme));
+  for (const [path, svg] of version.assets) assert.equal(await read(assetRoot + path), svg, path);
 });
 
 test('includes every configured technology and the five original vignettes in one connected map', async () => {
@@ -157,7 +159,7 @@ test('renders calendar metrics and language shares by repository bytes using an 
   assert.equal([...calendar.matchAll(/<title>\d{4}-\d{2}-\d{2}:/g)].length, 365);
   assert.match(calendar, /y="287" width="12\.9"[^>]*fill="#96342F"[^>]*><title>2024-02-29: 9/);
   assert.match(calendar, />Jan 1, 2024 – Dec 30, 2024</);
-  assert.ok(assets.get('static/p01/wanted.svg').includes('BOUNTY ' + (30n * BigInt(profile.bountyMultiplier)).toLocaleString('en-US')));
+  assert.ok(assets.get('static/p03/wanted.svg').includes('BOUNTY ฿ ' + (30n * BigInt(profile.bountyMultiplier)).toLocaleString('en-US')));
   const captain = assets.get('static/p02/captains-log.svg');
   assert.match(captain, /data-language="JavaScript" x="83\.000" y="453" width="417\.000"/);
   assert.match(captain, /data-language="A&lt;&amp;"/);

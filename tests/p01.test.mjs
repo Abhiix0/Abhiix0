@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { loadPendingSnapshot, loadProfile } from '../src/config.mjs';
+import { loadProfile } from '../src/config.mjs';
+import { emptySnapshot } from '../src/github-snapshot.mjs';
 import { artworkImage, loadArtwork, webpDataUri } from '../src/renderers/artwork.mjs';
 import { renderPrototypes } from '../src/renderers/p01.mjs';
 import { escapeXml, layer, svgDocument, svgText } from '../src/renderers/svg.mjs';
@@ -10,7 +11,7 @@ import { CANVAS_WIDTH, THEME, TILE_WIDTH, validateTheme } from '../src/renderers
 
 const assetRoot = new URL('../assets/grand-line/', import.meta.url);
 const artworkRoot = new URL('artwork/', assetRoot);
-const renderInputs = Promise.all([loadProfile(), loadArtwork(), loadPendingSnapshot()]);
+const renderInputs = Promise.all([loadProfile(), loadArtwork(), emptySnapshot]);
 
 async function render() {
   return renderPrototypes(...await renderInputs);

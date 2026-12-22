@@ -3,6 +3,7 @@ import { mkdtemp, rmdir, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { emptySnapshot } from '../src/github-snapshot.mjs';
 import {
   loadPendingSnapshot,
   loadProfile,
@@ -90,8 +91,8 @@ test('rejects invalid bounty multipliers', async () => {
   }
 });
 
-test('loads the checked-in pending snapshot without statistics', async () => {
-  assert.deepEqual(await loadPendingSnapshot(), {
+test('validates a pending snapshot without statistics', () => {
+  assert.deepEqual(validatePendingSnapshot(emptySnapshot), {
     schemaVersion: 1,
     status: 'pending',
     fetchedAt: null,
@@ -101,8 +102,8 @@ test('loads the checked-in pending snapshot without statistics', async () => {
   });
 });
 
-test('rejects incompatible, incomplete or populated pending snapshots', async () => {
-  const snapshot = await loadPendingSnapshot();
+test('rejects incompatible, incomplete or populated pending snapshots', () => {
+  const snapshot = emptySnapshot;
 
   for (const value of [null, [], {}, { ...snapshot, status: 'ready' }, { ...snapshot, schemaVersion: 2 }]) {
     assert.throws(() => validatePendingSnapshot(value), /GitHub snapshot/);
