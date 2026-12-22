@@ -33,39 +33,54 @@ export function contributionIntensity(count) {
   return 4;
 }
 
-export function languageDistribution(repositories, limit = 6) {
-  const bytesByName = new Map();
+export function aggregateLanguages(repositories) {
+  const byName = new Map();
   for (const { languages } of repositories) {
-    for (const { name, bytes } of languages) {
-      bytesByName.set(name, (bytesByName.get(name) ?? 0n) + BigInt(bytes));
+    for (const { name, bytes, color } of languages) {
+      const previous = byName.get(name);
+      if (previous?.color && color && previous.color !== color) {
+        throw new TypeError('Conflicting GitHub language colors.');
+      }
+      byName.set(name, { name, bytes: (previous?.bytes ?? 0n) + BigInt(bytes), color: previous?.color ?? color ?? null });
     }
   }
 
-  const ranked = [...bytesByName].filter(([, bytes]) => bytes > 0n).sort(([name, bytes], [otherName, otherBytes]) => {
-    if (bytes !== otherBytes) return bytes > otherBytes ? -1 : 1;
-    return name < otherName ? -1 : name > otherName ? 1 : 0;
+  return [...byName.values()].filter(({ bytes }) => bytes > 0n).sort((a, b) => {
+    if (a.bytes !== b.bytes) return a.bytes > b.bytes ? -1 : 1;
+    return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
   });
-  const total = ranked.reduce((sum, [, bytes]) => sum + bytes, 0n);
+}
+
+export function languageDistribution(repositories, limit = 6) {
+  const ranked = aggregateLanguages(repositories);
+  const total = ranked.reduce((sum, { bytes }) => sum + bytes, 0n);
   const shown = ranked.length <= limit ? ranked : [
     ...ranked.slice(0, limit - 1),
-    ['Other languages', ranked.slice(limit - 1).reduce((sum, [, bytes]) => sum + bytes, 0n)],
+    { name: 'Other languages', color: null, bytes: ranked.slice(limit - 1).reduce((sum, { bytes }) => sum + bytes, 0n) },
   ];
-  return shown.map(([name, bytes]) => ({
-    name,
-    bytes,
-    fraction: Number(bytes) / Number(total),
+  return shown.map(({ name, bytes, color }) => ({
+    name, bytes, fraction: Number(bytes) / Number(total), ...(color ? { color } : {}),
   }));
 }
 
-export function summarizeSnapshot(snapshot) {
-  if (snapshot.status === 'pending') return null;
-  if (snapshot.status !== 'ready') throw new TypeError('Expected a pending or validated ready GitHub snapshot');
+export function roundedLanguageShares(languages) {
+  const total = languages.reduce((sum, { bytes }) => sum + bytes, 0n);
+  if (total === 0n) return [];
 
+  const shares = languages.map(({ bytes }) => Number(bytes * 1_000n / total));
+  const rank = languages.map(({ bytes }, index) => ({ index, remainder: bytes * 1_000n % total }))
+    .sort((a, b) => a.remainder === b.remainder ? a.index - b.index : a.remainder > b.remainder ? -1 : 1);
+  const left = 1_000 - shares.reduce((sum, share) => sum + share, 0);
+  for (const { index } of rank.slice(0, left)) shares[index]++;
+  return shares;
+}
+
+export function activityMetrics(contributions) {
   let totalContributions = 0n;
   let activeDays = 0;
   let longestStreak = 0;
   let streak = 0;
-  for (const { count } of snapshot.contributions) {
+  for (const { count } of contributions) {
     totalContributions += BigInt(count);
     if (count > 0) {
       activeDays++;
@@ -75,17 +90,35 @@ export function summarizeSnapshot(snapshot) {
       streak = 0;
     }
   }
+  return { totalContributions, activeDays, longestStreak };
+}
 
+export function summarizeSnapshot(snapshot) {
+  if (snapshot.status === 'pending') return null;
+  if (snapshot.status !== 'ready') throw new TypeError('Expected a pending or validated ready GitHub snapshot');
+
+  const metrics = snapshot.metrics;
   return {
     period: snapshot.period,
-    totalContributions,
-    activeDays,
-    longestStreak,
-    repositoryCount: snapshot.repositories.length,
-    stars: snapshot.repositories.reduce((sum, { stars }) => sum + BigInt(stars), 0n),
+    fetchedAt: snapshot.fetchedAt,
+    ...(metrics ? {
+      totalContributions: BigInt(metrics.totalContributions),
+      activeDays: metrics.activeDays,
+      longestStreak: metrics.longestStreak,
+      repositoryCount: metrics.repositoryCount,
+      stars: BigInt(metrics.stars),
+    } : {
+      ...activityMetrics(snapshot.contributions),
+      repositoryCount: snapshot.repositories.length,
+      stars: snapshot.repositories.reduce((sum, { stars }) => sum + BigInt(stars), 0n),
+    }),
     calendar: contributionCalendar(snapshot.contributions),
     languages: languageDistribution(snapshot.repositories),
   };
+}
+
+export function calculateBounty(totalContributions, multiplier) {
+  return BigInt(totalContributions) * BigInt(multiplier);
 }
 
 export function formatUtcDate(date) {
