@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { validateSnapshot } from './github-snapshot.mjs';
 
 const profileFile = new URL('../config/profile.json', import.meta.url);
 const snapshotFile = new URL('../data/github.json', import.meta.url);
@@ -135,4 +136,8 @@ export async function loadProfile(file = profileFile) {
 
 export async function loadPendingSnapshot(file = snapshotFile) {
   return validatePendingSnapshot(await readJson(file));
+}
+
+export async function loadSnapshot(username, file = snapshotFile) {
+  return validateSnapshot(await readJson(file), username);
 }

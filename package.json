@@ -9,6 +9,10 @@
   "scripts": {
     "test": "node --test",
     "render:p01": "node scripts/render-p01.mjs",
-    "render:p02": "node scripts/render-p02.mjs"
+    "render:p02": "node scripts/render-p02.mjs",
+    "data:refresh": "node scripts/render-p02.mjs refresh",
+    "data:recover": "node scripts/render-p02.mjs recover",
+    "render": "node scripts/render-p02.mjs",
+    "check:generated": "node scripts/render-p02.mjs check"
   }
 }
