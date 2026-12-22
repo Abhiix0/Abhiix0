@@ -47,7 +47,7 @@ function wrapWords(value, limit) {
   return lines;
 }
 
-function hero(profile, artwork) {
+export function renderHero(profile, artwork) {
   const title = wrapWords(profile.headline.toUpperCase(), 15);
   const heading = title.map((line, index) => svgText(line, {
     ...display, x: 57, y: 139 + index * 87, fill: index === 0 ? c.cream : c.gold,
@@ -86,10 +86,11 @@ function hero(profile, artwork) {
   });
 }
 
-function wanted(profile, artwork, snapshot) {
-  if (snapshot.status !== 'pending') {
-    throw new TypeError('The P01 wanted poster requires the pending snapshot');
-  }
+export function renderWanted(profile, artwork, bounty = null) {
+  const bountyText = bounty === null ? 'BOUNTY PENDING' : 'BOUNTY ' + bounty.toLocaleString('en-US');
+  const bountyDescription = bounty === null
+    ? 'Bounty pending GitHub data.'
+    : 'Fictional bounty ' + bounty.toLocaleString('en-US') + '.';
 
   const biography = wrapWords(profile.biography, 34);
   const lineHeight = Math.min(34, 102 / biography.length);
@@ -97,7 +98,7 @@ function wanted(profile, artwork, snapshot) {
   return svgDocument({
     id: 'wanted',
     title: `Wanted poster for ${profile.displayName}`,
-    description: `${profile.biography} Bounty pending GitHub data.`,
+    description: `${profile.biography} ${bountyDescription}`,
     height: 407,
     defs: ropeDefinition + inkDefinition,
     layers: [
@@ -130,9 +131,9 @@ function wanted(profile, artwork, snapshot) {
           'font-size': Math.min(31, lineHeight - 3), 'font-weight': 600,
         })),
       ].join('')),
-      layer('bounty', ribbon(347, 307, 389) + svgText('BOUNTY PENDING', {
+      layer('bounty', ribbon(347, 307, 389) + svgText(bountyText, {
         x: 541, y: 335, fill: c.cream, 'font-family': fonts.body, 'text-anchor': 'middle',
-        'font-size': 29, 'font-weight': 800, 'letter-spacing': 2,
+        'font-size': bounty === null ? 29 : Math.min(29, 550 / bountyText.length), 'font-weight': 800, 'letter-spacing': 2,
       })),
     ],
   });
@@ -146,7 +147,7 @@ const signIcons = {
   email: `<path d="M59 61h37v26H59Zm2 2 16 13 17-13" fill="none" stroke="${c.gold}" stroke-width="3" stroke-linejoin="round"/>`,
 };
 
-function navigationSign({ id, label }) {
+export function renderNavigationSign({ id, label }, { joined = false } = {}) {
   return svgDocument({
     id: `nav-${id}`,
     title: label,
@@ -155,6 +156,10 @@ function navigationSign({ id, label }) {
     height: 146,
     defs: woodDefinitions,
     layers: [
+      ...(joined ? [layer('deck', `
+        <path d="M0 0H500V146H0Z" fill="${c.deep}"/>
+        <path d="M0 8h500M0 137h500" stroke="${c.gold}" stroke-opacity=".23"/>
+      `)] : []),
       layer('wood', woodenSign() + `<g aria-hidden="true">${signIcons[id]}</g>`),
       layer('typography', svgText(label, {
         x: 131, y: 94, fill: c.cream, 'font-family': fonts.heading, 'font-weight': 800,
@@ -218,7 +223,7 @@ function sailingStudy(artwork) {
   });
 }
 
-function footer(artwork) {
+export function renderFooter(artwork) {
   return svgDocument({
     id: 'footer',
     title: 'The journey continues...',
@@ -252,15 +257,19 @@ function footer(artwork) {
 }
 
 export function renderPrototypes(profile, artwork, snapshot) {
+  if (snapshot.status !== 'pending') {
+    throw new TypeError('The P01 wanted poster requires the pending snapshot');
+  }
+
   const entries = [
-    ['static/p01/hero.svg', hero(profile, artwork)],
-    ['static/p01/wanted.svg', wanted(profile, artwork, snapshot)],
-    ...navigation.map((sign) => [`links/${sign.id}.svg`, navigationSign(sign)]),
+    ['static/p01/hero.svg', renderHero(profile, artwork)],
+    ['static/p01/wanted.svg', renderWanted(profile, artwork)],
+    ...navigation.map((sign) => [`links/${sign.id}.svg`, renderNavigationSign(sign)]),
     ...profile.technologyCategories.filter(({ id }) => Object.hasOwn(islandArt, id)).map((category) =>
       [`static/p01/islands/${category.id}.svg`, island(category, artwork)]
     ),
     ['static/p01/ship-and-ocean.svg', sailingStudy(artwork)],
-    ['static/p01/footer.svg', footer(artwork)],
+    ['static/p01/footer.svg', renderFooter(artwork)],
   ];
 
   return new Map(entries);
