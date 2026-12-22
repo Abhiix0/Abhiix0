@@ -4,20 +4,25 @@ The repository is the public GitHub profile for `Abhiix0` and will contain the s
 
 | Path | Responsibility |
 | --- | --- |
-| `README.md` | GitHub profile entry point. The current README stays live until P05. P02 will assemble a draft from the approved section order. |
+| `README.md` | GitHub profile entry point. The current README stays live until P05. |
+| `README.grand-line.md` | Generated complete static candidate in the approved seven-section order. |
 | `config/profile.json` | Editable identity, introduction, navigation destinations, bounty multiplier and island technology lists. |
 | `data/github.json` | Versioned GitHub snapshot. P00 records a pending state. Future successful runs publish real GitHub data here. |
 | `src/config.mjs` | Module-relative JSON loaders and validators for the profile and pending snapshot. |
 | `tests/config.test.mjs` | Native Node tests for the loaders and validation rules. |
 | `tests/p01.test.mjs` | Native Node tests for artwork integrity, SVG metadata and deterministic output. |
+| `tests/p02.test.mjs` | Candidate ordering and links, repeated output, and isolated calendar and language fixtures. |
 | `assets/grand-line/artwork/` | The seven supplied PNG originals, optimized WebP derivatives and an export inventory. |
 | `assets/grand-line/links/` | The four standalone wooden navigation signs. The surrounding HTML or Markdown supplies each destination. |
 | `assets/grand-line/static/p01/` | Generated hero, poster, island studies, ship and ocean study, and footer for visual review. Future published compositions and motion-free alternatives live under `static/`. |
 | `src/renderers/` | Native ES modules for theme tokens, SVG documents, photo embedding, decorative primitives and prototype composition. |
-| `preview/p01.html` | Local visual review page that displays the generated SVG files. |
+| `assets/grand-line/static/p02/` | Connected map, Contribution Log, Captain's Log, and joined navigation signs for the static candidate. |
+| `src/snapshot-view.mjs` | Pure snapshot presentation logic for calendar coordinates, metrics, and language byte shares. |
+| `src/profile-composition.mjs` and `src/profile-preview.mjs` | Candidate HTML assembly and a local preview wrapper around that same markup. |
+| `preview/p01.html` and `preview/p02.html` | The P01 studies and complete P02 candidate, using generated SVG files. |
 | `.github/workflows/` | Existing legacy workflows in P00. P05 adds scheduled and manually triggered regeneration. |
 
-Create the planned directories when they receive their first real files. SVGs published in the README must contain their own visual resources. Use original supplied art, embedded visual resources where needed, and SVG/CSS for motion. Keep profile links in the README around the image so a browser can open them in GitHub's image presentation. See the [design system](design-system.md) and [P01 visual review](visual-preview.md).
+Create the planned directories when they receive their first real files. SVGs published in the README must contain their own visual resources. Use original supplied art, embedded visual resources where needed, and SVG/CSS for motion. Keep profile links in the README around the image so a browser can open them in GitHub's image presentation. See the [design system](design-system.md), [P01 visual review](visual-preview.md), and [P02 static profile review](p02-review.md).
 
 ## Curated configuration
 
@@ -27,7 +32,7 @@ Load and validate the config before rendering. Escape curated and GitHub-sourced
 
 ## GitHub snapshot contract
 
-P00 implements only the `schemaVersion: 1`, `status: "pending"` shape. `fetchedAt`, `period`, `contributions` and `repositories` are all explicitly null. Present the pending state without numbers or a populated calendar. P03 adds validation for the proposed ready shape.
+P00 implements only the `schemaVersion: 1`, `status: "pending"` shape. `fetchedAt`, `period`, `contributions` and `repositories` are all explicitly null. P02 presents the pending state with empty calendar guides and explicitly unavailable metrics. Its pure renderer accepts the ready shape for isolated tests. P03 adds validation for the proposed ready shape.
 
 | Field | Future ready snapshot |
 | --- | --- |

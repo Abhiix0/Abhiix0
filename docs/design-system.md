@@ -34,6 +34,10 @@ Use a master canvas width of **1000 SVG units**. Give each full-width section a 
 
 Keep source illustration, typography, decorative framing and pending data in separate named SVG groups. Use the same rope border on action panels, the same wood grain and hardware across all four signs, and a common chart grid, compass and dotted route behind the island vignettes. The ship and sea have individual groups in the sailing study. See the [local visual review and export details](visual-preview.md).
 
+## P02 composition
+
+The complete candidate uses the approved panoramas and the portrait on parchment. The matched navigation signs share a navy backing and frame lines. The original ship sits in its own layer below the Contribution Log, and the five island cutouts alternate along a single dotted chart route. A shared deckled parchment surface and crimson ribbon identify both logs, with ink for labels and deep crimson for their values. See the [P02 review](p02-review.md).
+
 ## Artwork and motion delivery
 
 Use the separately supplied original navigator, ship, islands and environmental artwork. Preserve source art and review its export quality at full width and mobile scale. Keep illustration treatments consistent across scenes. Use readable alternative text for each section and a descriptive accessible name for every navigation link. Keep meaningful text and data available independent of decorative motion.
