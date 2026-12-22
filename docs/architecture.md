@@ -7,8 +7,8 @@ The repository is the public GitHub profile for `Abhiix0` and will contain the s
 | `README.md` | GitHub profile entry point. The current README stays live until P05. |
 | `README.grand-line.md` | Generated complete static candidate in the approved seven-section order. |
 | `config/profile.json` | Editable identity, introduction, navigation destinations, bounty multiplier and island technology lists. |
-| `data/github.json` | Versioned GitHub snapshot. P00 records a pending state. Future successful runs publish real GitHub data here. |
-| `src/config.mjs` | Module-relative JSON loaders and validators for the profile and pending snapshot. |
+| `data/github.json` | Versioned GitHub snapshot. The pending or validated ready GitHub snapshot. |
+| `src/config.mjs` | Module-relative JSON loaders and validators for the profile and both snapshot states. |
 | `tests/config.test.mjs` | Native Node tests for the loaders and validation rules. |
 | `tests/p01.test.mjs` | Native Node tests for artwork integrity, SVG metadata and deterministic output. |
 | `tests/p02.test.mjs` | Candidate ordering and links, repeated output, and isolated calendar and language fixtures. |
@@ -18,6 +18,8 @@ The repository is the public GitHub profile for `Abhiix0` and will contain the s
 | `src/renderers/` | Native ES modules for theme tokens, SVG documents, photo embedding, decorative primitives and prototype composition. |
 | `assets/grand-line/static/p02/` | Connected map, Contribution Log, Captain's Log, and joined navigation signs for the static candidate. |
 | `src/snapshot-view.mjs` | Pure snapshot presentation logic for calendar coordinates, metrics, and language byte shares. |
+| `src/github-client.mjs`, `src/github-data.mjs`, and `src/github-snapshot.mjs` | Authenticated GraphQL requests, paginated data acquisition, and validated snapshot normalization. |
+| `src/profile-pipeline.mjs` and `src/profile-publication.mjs` | Offline generation checks, refresh orchestration, and journaled worktree replacement. |
 | `src/profile-composition.mjs` and `src/profile-preview.mjs` | Candidate HTML assembly and a local preview wrapper around that same markup. |
 | `preview/p01.html` and `preview/p02.html` | The P01 studies and complete P02 candidate, using generated SVG files. |
 | `.github/workflows/` | Existing legacy workflows in P00. P05 adds scheduled and manually triggered regeneration. |
@@ -32,15 +34,16 @@ Load and validate the config before rendering. Escape curated and GitHub-sourced
 
 ## GitHub snapshot contract
 
-P00 implements only the `schemaVersion: 1`, `status: "pending"` shape. `fetchedAt`, `period`, `contributions` and `repositories` are all explicitly null. P02 presents the pending state with empty calendar guides and explicitly unavailable metrics. Its pure renderer accepts the ready shape for isolated tests. P03 adds validation for the proposed ready shape.
+The `schemaVersion: 1`, `status: "pending"` shape keeps `fetchedAt`, `period`, `contributions` and `repositories` explicitly null. It renders empty calendar guides and unavailable metrics. P03 validates the ready shape, including its derived values. See the [implemented GitHub data contract](github-data.md).
 
-| Field | Future ready snapshot |
+| Field | Ready snapshot |
 | --- | --- |
 | `schemaVersion`, `status` | Version 1 and `"ready"`. |
-| `fetchedAt` | ISO 8601 UTC timestamp for the successful retrieval. |
+| `username`, `fetchedAt` | Configured account and ISO 8601 UTC timestamp for the successful retrieval. |
 | `period` | `{ startDate, endDate }` with inclusive dates in `YYYY-MM-DD`. Use the UTC date at fetch start as `endDate` and subtract 364 UTC calendar days for `startDate`. The final day can be partial. |
 | `contributions` | Array of exactly 365 `{ date, count }` entries in ascending date order, including actual zero-count days. Counts come from GitHub's contribution calendar as visible publicly for `Abhiix0`. Use only days inside the defined period. |
-| `repositories` | Array of owned public repositories excluding forks. Keep `{ id, name, stars, languages }` for each, with `languages` an array of `{ name, bytes }` from the repository's language connection. Sort repos by ID and languages by name for stable output. |
+| `repositories` | Array of owned public repositories excluding forks. Keep `{ id, name, archived, stars, languages }` for each, with `languages` an array of `{ name, bytes, color }` from the repository's language connection. Sort repos by ID and languages by name for stable output. |
+| `metrics`, `languageTotals`, `languageDistribution` | Recomputed activity and public-repository metrics, all aggregated nonzero language bytes, and the ranked display shares in tenths of a percent. |
 
 Compute total contributions by summing daily counts, active days by counting entries above zero, and longest streak by counting consecutive positive dates within the period. Count original public repositories from the validated list. Sum their current star counts and calculate language shares using summed language bytes across that same list. The repo-based metrics describe the snapshot at fetch time. A repository with no detected language has an empty list. If the combined byte count is zero, show a no-language-data state.
 
