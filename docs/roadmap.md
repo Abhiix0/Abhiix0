@@ -12,3 +12,7 @@ P00 supplies the legacy audit, migration plan, validated profile configuration, 
 | P05 — Automation, migration and final verification | Add scheduled and manually dispatched Actions regeneration. Publish the complete README and assets, verify the public profile, then retire the legacy jobs and unused artifacts in accordance with the audit. | A successful run publishes a coherent snapshot and asset set. Failed runs preserve the last known good publication. Confirm all rendered sections and links on the public profile, verify GitHub's actual motion and fallback behavior, exercise the rollback path, and check legacy consumers before cleanup. |
 
 The [P03 data pipeline](github-data.md) completed an authenticated refresh and independent API verification. P04.5 supersedes the earlier candidate design and is documented in [the P04.5 review](p04.5-review.md). GitHub-hosted rendering verification and cutover belong to P05, after owner visual approval. [P04 motion review](p04-review.md) The [P02 static review](p02-review.md) and [P01 prototype notes](visual-preview.md) remain available. See the [architecture](architecture.md), [design system](design-system.md) and [legacy audit](legacy-audit.md).
+
+## P05 release status
+
+The [P05 release log](p05-release.md) tracks implementation, local qualification, hosted qualification, deployment, first real automation run and legacy cleanup independently.

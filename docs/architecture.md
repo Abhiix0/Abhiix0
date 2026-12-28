@@ -4,7 +4,7 @@ The repository is the public GitHub profile for `Abhiix0` and will contain the s
 
 | Path | Responsibility |
 | --- | --- |
-| `README.md` | GitHub profile entry point. The current README stays live until P05. |
+| `README.md` | GitHub profile entry point. The legacy README remains live until the explicit `publishReadme` cutover. After cutover it is generated from the same composition as the retained candidate. |
 | `README.grand-line.md` | Generated motion-aware candidate in the approved seven-section order. |
 | `config/profile.json` | Editable identity, optional biography metadata, navigation destinations, bounty multiplier and categorized technology lists. |
 | `data/github.json` | Versioned GitHub snapshot. The pending or validated ready GitHub snapshot. |
@@ -24,7 +24,7 @@ The repository is the public GitHub profile for `Abhiix0` and will contain the s
 | `src/profile-pipeline.mjs` and `src/profile-publication.mjs` | Offline generation checks, refresh orchestration, and journaled worktree replacement. |
 | `src/profile-composition.mjs` and `src/profile-preview.mjs` | Candidate HTML assembly and a local preview wrapper around that same markup. |
 | `preview/p01.html` and `preview/p02.html` | The P01 studies and complete P04.5 candidate, using generated SVG files. |
-| `.github/workflows/` | Existing legacy workflows in P00. P05 adds scheduled and manually triggered regeneration. |
+| `.github/workflows/` | Existing legacy workflows in P00. `update-voyage.yml` prepares guarded daily and manual production regeneration. |
 
 Create the planned directories when they receive their first real files. SVGs published in the README must contain their own visual resources. Use original supplied art, embedded visual resources where needed, and SVG/CSS for motion. Keep profile links in the README around the image so a browser can open them in GitHub's image presentation. See the [design system](design-system.md), [P01 visual review](visual-preview.md), and [P02 static profile review](p02-review.md).
 
@@ -57,6 +57,8 @@ Bounty = annual contributions × 1,000,000 with the configured default multiplie
 2. Follow `pageInfo.hasNextPage` and `endCursor` for the repository inventory and each repository's language list. Reject stalled cursors, duplicated repository IDs or languages within a repository, missing or duplicated calendar dates, and invalid counts or bytes. Validate all dates and nonnegative safe integers before deriving metrics. Treat partial GraphQL responses, null required fields and HTTP failures as failed requests. Apply bounded retries to transient failures and respect GitHub rate-limit responses.
 3. Keep the GraphQL token in Actions secrets or inject it via an environment variable for authorized local runs. Use the least access that produces the verified public view. Grants for publishing belong in the workflow's publishing context. Keep credentials out of logs, fixtures, snapshots, artwork and Git.
 4. Build and validate the complete candidate snapshot and all SVGs in a staging location. Use stable ordering and deterministic rendering for the same inputs. Verify that every README reference resolves and each motion pair has the same viewBox. Keep the SVGs self-contained. The local preview embeds the exact generated candidate markup. On any fetch, validation, rendering or publication failure, keep the last successful published snapshot and assets. If there has never been a successful fetch, keep the pending state.
-5. In P05, serialize scheduled and manual runs with one Actions concurrency group. Publish the validated snapshot and generated artifacts in one normal commit. Skip an empty diff. If the target branch moved during a run, discard the stale publication attempt and regenerate from the latest commit. Use the [legacy migration plan](legacy-audit.md) for cutover and rollback.
+5. The production workflow serializes scheduled and manual runs with one Actions concurrency group. Publish the validated snapshot and generated artifacts in one normal commit. Skip an empty diff. If the target branch moved during a run, discard the stale publication attempt and regenerate from the latest commit. Use the [legacy migration plan](legacy-audit.md) for cutover and rollback.
 
 From the repository root run `npm ci`, `npm test`, `npm run render`, `npm run check:generated`, `git diff --check` and `git status --short`. See the [P04.5 review](p04.5-review.md) for preview controls and compatibility checks. In Windows PowerShell, `npm.cmd` invokes the same npm commands when script execution policy blocks the npm PowerShell shim.
+
+See [production maintenance](maintenance.md) for the cutover switch, exact-file publishing guard, data credentials and rollback.

@@ -5,7 +5,7 @@ The [candidate README](../README.grand-line.md) presents the hero, wanted poster
 Generate the candidate, its SVG files, and the [full local preview](../preview/p02.html) from the repository root.
 
 ```powershell
-npm.cmd run render:p02
+npm.cmd run render
 Invoke-Item .\preview\p02.html
 ```
 
@@ -54,7 +54,7 @@ The final clean install, 24 tests, deterministic render, diff checks, and workin
 ```powershell
 npm.cmd ci
 npm.cmd test
-npm.cmd run render:p02
+npm.cmd run render
 git diff --check
 git diff --check 8fbbafc HEAD
 git status --short
