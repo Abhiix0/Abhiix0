@@ -173,7 +173,7 @@ export function renderWanted(profile, artwork, bounty = null, { animated = false
     ? 'Bounty pending GitHub data.'
     : 'Fictional bounty ' + bounty.toLocaleString('en-US') + '.';
 
-  const biography = wrapWords(profile.biography, 34);
+  const biography = wrapWords(profile.biography ?? '', 34);
   const lineHeight = Math.min(34, 102 / biography.length);
   const sealX = 890;
   const sealY = 326;
@@ -186,7 +186,7 @@ export function renderWanted(profile, artwork, bounty = null, { animated = false
   return svgDocument({
     id: 'wanted',
     title: `Wanted poster for ${profile.displayName}`,
-    description: `${profile.biography} ${bountyDescription}`,
+    description: [profile.biography, bountyDescription].filter(Boolean).join(' '),
     height: 407,
     style: wantedStyle(animated),
     defs: ropeDefinition + inkDefinition,

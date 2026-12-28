@@ -119,6 +119,9 @@ test('renders the same thirteen independent SVGs on disk and in memory', async (
 
   const poster = assets.get('static/p01/wanted.svg');
   assert.match(poster, /data-layer="bounty"[\s\S]*BOUNTY PENDING/);
+  const [profile, artwork, snapshot] = await renderInputs;
+  const withoutBiography = renderPrototypes({ ...profile, biography: undefined }, artwork, snapshot);
+  assert.doesNotMatch(withoutBiography.get('static/p01/wanted.svg'), /undefined/);
   assert.match(assets.get('static/p01/ship-and-ocean.svg'), /data-layer="ocean"[\s\S]+data-layer="ship"/);
 });
 
