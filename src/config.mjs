@@ -56,6 +56,9 @@ export function validateProfile(profile) {
   }
 
   if (profile.biography !== undefined) requireText(profile.biography, 'profile.biography');
+  if (profile.publishReadme !== undefined && typeof profile.publishReadme !== 'boolean') {
+    throw new TypeError('profile.publishReadme must be a boolean when configured');
+  }
 
   if (!githubUsername.test(profile.githubUsername)) {
     throw new TypeError('profile.githubUsername must be a GitHub username');

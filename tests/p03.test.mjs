@@ -7,7 +7,7 @@ import { loadProfile, loadSnapshot } from '../src/config.mjs';
 import { createGithubClient, githubToken } from '../src/github-client.mjs';
 import { collectGithubSnapshot } from '../src/github-data.mjs';
 import { buildSnapshot, emptySnapshot, reportingPeriod, validateSnapshot } from '../src/github-snapshot.mjs';
-import { generatedFiles, refreshProfile, runProfileCommand } from '../src/profile-pipeline.mjs';
+import { generatedFiles, productionDataToken, productionManifest, refreshProfile, runProfileCommand } from '../src/profile-pipeline.mjs';
 import { recoverPublication, withPublication } from '../src/profile-publication.mjs';
 import { loadArtwork } from '../src/renderers/artwork.mjs';
 import { calculateBounty, roundedLanguageShares } from '../src/snapshot-view.mjs';
@@ -336,14 +336,49 @@ test('recovers a durable journal left by an interrupted process', async (t) => {
   await mkdir(stage);
   await mkdir(join(root, 'preview'));
   await writeFile(join(root, 'README.grand-line.md'), 'interrupted candidate');
+  await writeFile(join(root, 'README.md'), 'interrupted production');
   await writeFile(join(root, 'preview/p02.html'), 'interrupted preview');
   await writeFile(join(stage, 'owner'), '0');
   await writeFile(join(stage, 'old-0'), 'last successful candidate');
+  await writeFile(join(stage, 'old-1'), 'last successful production');
   await writeFile(join(stage, 'journal.json'), JSON.stringify([
     { path: 'README.grand-line.md', existed: true },
+    { path: 'README.md', existed: true },
     { path: 'preview/p02.html', existed: false },
   ]));
   assert.equal(await recoverPublication(root), true);
   assert.equal(await readFile(join(root, 'README.grand-line.md'), 'utf8'), 'last successful candidate');
+  assert.equal(await readFile(join(root, 'README.md'), 'utf8'), 'last successful production');
   await assert.rejects(readFile(join(root, 'preview/p02.html')), { code: 'ENOENT' });
+});
+
+test('cutover enables matching README outputs and rolls them both back if the snapshot replacement fails', async (t) => {
+  const root = await workspace(t);
+  const [candidate, artwork] = await inputs;
+  const profile = { ...candidate, publishReadme: true };
+  await mkdir(join(root, 'config'));
+  await writeFile(join(root, 'config/profile.json'), JSON.stringify(candidate));
+  await writeFile(join(root, 'README.md'), 'legacy');
+  await assert.rejects(runProfileCommand(root, 'refresh-production'), /cutover is disabled/);
+  assert.equal(await readFile(join(root, 'README.md'), 'utf8'), 'legacy');
+  assert.throws(() => productionDataToken({ GITHUB_TOKEN: 'unapproved' }), /PROFILE_DATA_TOKEN is required/);
+  assert.equal(productionDataToken({ PROFILE_DATA_TOKEN: ' fixture ', GITHUB_TOKEN: 'unapproved' }), 'fixture');
+  assert.throws(() => generatedFiles(profile, artwork, emptySnapshot), /ready snapshot/);
+
+  const run = (request, replace) => withPublication(root, (publish) =>
+    refreshProfile({ request, publish, profile, artwork, now }), { replace });
+  const ready = await run(fixtureRequest().request);
+  const paths = productionManifest(profile, artwork, ready.snapshot);
+  assert.equal(paths.at(-1), 'data/github.json');
+  const before = await Promise.all(paths.map(path => readFile(join(root, path), 'utf8')));
+  assert.equal(before[paths.indexOf('README.md')], before[paths.indexOf('README.grand-line.md')]);
+  await writeFile(join(root, 'config/profile.json'), JSON.stringify(profile));
+  assert.match(await runProfileCommand(root, 'render'), /Updated 0 files/);
+  assert.match(await runProfileCommand(root, 'check'), /Verified 19 generated files/);
+
+  await assert.rejects(run(fixtureRequest({ days: calendarFixture(() => 2) }).request, async (from, to) => {
+    if (to === join(root, 'data/github.json')) throw new Error('snapshot replacement blocked');
+    await rename(from, to);
+  }), /snapshot replacement blocked/);
+  assert.deepEqual(await Promise.all(paths.map(path => readFile(join(root, path), 'utf8'))), before);
 });

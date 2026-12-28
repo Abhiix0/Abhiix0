@@ -58,12 +58,30 @@ export function validateReadmeAssets(readme, files) {
 
 export function generatedFiles(profile, artwork, snapshot) {
   validateSnapshot(snapshot, profile.githubUsername);
+  if (profile.publishReadme === true && snapshot.status !== 'ready') {
+    throw new Error('Production rendering requires a validated ready snapshot.');
+  }
   const { assets, readme } = composeProfile(profile, artwork, snapshot);
   const files = new Map([...assets].map(([path, svg]) => ['assets/grand-line/' + path, svg]));
   validateReadmeAssets(readme, files);
   files.set('README.grand-line.md', readme);
+  if (profile.publishReadme === true) files.set('README.md', readme);
   files.set('preview/p02.html', renderProfilePreview(profile.headline, readme));
   return files;
+}
+
+export function productionManifest(profile, artwork, snapshot) {
+  if (profile.publishReadme !== true) {
+    throw new Error('Production cutover is disabled in config/profile.json.');
+  }
+  if (snapshot.status !== 'ready') throw new Error('Production publication requires a validated ready snapshot.');
+  return [...generatedFiles(profile, artwork, snapshot).keys(), 'data/github.json'];
+}
+
+export function productionDataToken(env = process.env) {
+  const token = env.PROFILE_DATA_TOKEN?.trim();
+  if (!token) throw new Error('PROFILE_DATA_TOKEN is required for production refresh. Configure the approved data credential.');
+  return token;
 }
 
 export async function refreshProfile({ profile, artwork, request, now, publish }) {
@@ -79,12 +97,16 @@ export async function runProfileCommand(root, command) {
   if (command === 'recover') {
     return await recoverPublication(root) ? 'Interrupted publication recovered.' : 'No interrupted publication found.';
   }
-  if (!['refresh', 'render', 'check'].includes(command)) throw new Error('Unknown profile command.');
+  if (!['refresh', 'refresh-production', 'render', 'check'].includes(command)) throw new Error('Unknown profile command.');
 
   return withPublication(root, async (publish) => {
     const profile = await loadProfile(join(root, 'config/profile.json'));
-    if (command === 'refresh') {
-      const token = await githubToken();
+    if (command === 'refresh' || command === 'refresh-production') {
+      const production = profile.publishReadme === true || command === 'refresh-production';
+      if (production && profile.publishReadme !== true) {
+        throw new Error('Production cutover is disabled in config/profile.json.');
+      }
+      const token = production ? productionDataToken() : await githubToken();
       const artwork = await loadArtwork();
       const { snapshot, changed } = await refreshProfile({ profile, artwork, request: createGithubClient({ token }), publish });
       const metric = snapshot.metrics;
