@@ -305,7 +305,8 @@ test('preserves pending data and restores a partial publication after a file rep
 
 test('renders and checks a ready snapshot offline, deterministically and with bounded large-value typography', async (t) => {
   const root = await workspace(t);
-  const [profile, artwork] = await inputs;
+  const [configured, artwork] = await inputs;
+  const profile = { ...configured, publishReadme: false };
   const fixture = await collectGithubSnapshot(fixtureRequest().request, username, now);
   const large = buildSnapshot({
     ...fixture,
@@ -354,7 +355,8 @@ test('recovers a durable journal left by an interrupted process', async (t) => {
 
 test('cutover enables matching README outputs and rolls them both back if the snapshot replacement fails', async (t) => {
   const root = await workspace(t);
-  const [candidate, artwork] = await inputs;
+  const [configured, artwork] = await inputs;
+  const candidate = { ...configured, publishReadme: false };
   const profile = { ...candidate, publishReadme: true };
   await mkdir(join(root, 'config'));
   await writeFile(join(root, 'config/profile.json'), JSON.stringify(candidate));
