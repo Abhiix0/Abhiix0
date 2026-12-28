@@ -269,12 +269,15 @@ test('keeps the last successful snapshot and assets if a later API refresh fails
   await run(fixtureRequest().request);
   const snapshot = await readFile(join(root, 'data/github.json'), 'utf8');
   const candidate = await readFile(join(root, 'README.grand-line.md'), 'utf8');
-  const captainPath = 'assets/grand-line/static/p02/captains-log.svg';
+  const captainPath = 'assets/grand-line/animated/captains-log.svg';
+  const captainStaticPath = 'assets/grand-line/static/captains-log.svg';
   const captain = await readFile(join(root, captainPath), 'utf8');
+  const captainStatic = await readFile(join(root, captainStaticPath), 'utf8');
   await assert.rejects(run(fixtureRequest({ days: calendarFixture().slice(1) }).request), /calendar/);
   assert.equal(await readFile(join(root, 'data/github.json'), 'utf8'), snapshot);
   assert.equal(await readFile(join(root, 'README.grand-line.md'), 'utf8'), candidate);
   assert.equal(await readFile(join(root, captainPath), 'utf8'), captain);
+  assert.equal(await readFile(join(root, captainStaticPath), 'utf8'), captainStatic);
 });
 
 test('preserves pending data and restores a partial publication after a file replacement fails', async (t) => {
@@ -316,11 +319,11 @@ test('renders and checks a ready snapshot offline, deterministically and with bo
   await writeFile(join(root, 'config/profile.json'), JSON.stringify(profile));
   await writeFile(join(root, 'data/github.json'), JSON.stringify(large));
   assert.match(await runProfileCommand(root, 'render'), /offline/);
-  assert.match(await runProfileCommand(root, 'check'), /Verified 12 generated files/);
-  const wanted = await readFile(join(root, 'assets/grand-line/static/p03/wanted.svg'), 'utf8');
+  assert.match(await runProfileCommand(root, 'check'), /Verified 18 generated files/);
+  const wanted = await readFile(join(root, 'assets/grand-line/animated/wanted.svg'), 'utf8');
   assert.match(wanted, /BOUNTY ฿ 9,007,199,254,740,991,000,000/);
   assert.match(wanted, /font-size="1[0-9](?:\.\d+)?"[^>]*>BOUNTY/);
-  const captain = await readFile(join(root, 'assets/grand-line/static/p02/captains-log.svg'), 'utf8');
+  const captain = await readFile(join(root, 'assets/grand-line/animated/captains-log.svg'), 'utf8');
   assert.match(captain, /18,014,398,509,481,982/);
   assert.match(captain, /Refreshed Jan 6, 2025 UTC/);
   assert.match(captain, /fill="#3572a5"/);

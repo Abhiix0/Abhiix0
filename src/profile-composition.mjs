@@ -15,38 +15,52 @@ function navigationHref(links, id) {
     : links[id];
 }
 
-function image({ path, alt, href }) {
+function image({ path, staticPath, alt, href }) {
   const width = href ? '50%' : '100%';
   const tag = `<img src="${assetRoot}${path}" width="${width}" align="top" alt="${escapeXml(alt)}">`;
-  return href ? `<a href="${escapeXml(href)}">${tag}</a>` : tag;
+  if (href) return `<a href="${escapeXml(href)}">${tag}</a>`;
+  if (staticPath) {
+    return `<picture>\n  <source media="(prefers-reduced-motion: reduce)" srcset="${assetRoot}${staticPath}">\n  ${tag}\n</picture>`;
+  }
+  return tag;
 }
 
 export function composeProfile(profile, artwork, snapshot) {
   const assets = new Map();
   const view = summarizeSnapshot(snapshot);
   const bounty = view ? calculateBounty(view.totalContributions, profile.bountyMultiplier) : null;
-  const add = (path, svg, alt, href) => {
+  const addStatic = (path, svg, alt, href) => {
     assets.set(path, svg);
     return { path, alt, href };
   };
+  const addMotion = (name, render, alt) => {
+    const animatedPath = `animated/${name}.svg`;
+    const staticPath = `static/${name}.svg`;
+    assets.set(animatedPath, render({ animated: true }));
+    assets.set(staticPath, render({ animated: false }));
+    return { path: animatedPath, staticPath, alt };
+  };
 
-  const hero = add('static/p01/hero.svg', renderHero(profile, artwork),
+  const hero = addMotion('hero', (opts) => renderHero(profile, artwork, opts),
     `${profile.githubUsername.toUpperCase()} — ${profile.headline}. ${profile.tagline} The navigator on a ship above the cobalt ocean.`);
-  const wanted = add(view ? 'static/p03/wanted.svg' : 'static/p01/wanted.svg', renderWanted(profile, artwork, bounty),
+  const wanted = addMotion('wanted', (opts) => renderWanted(profile, artwork, bounty, opts),
     `Wanted: ${profile.displayName}. ${profile.biography} ${bounty === null ? 'Bounty pending.' : 'Fictional bounty: ฿ ' + bounty.toLocaleString('en-US') + '.'}`);
-  const signs = navigation.map((sign) => add(
+  const signs = navigation.map((sign) => addStatic(
     `static/p02/navigation/${sign.id}.svg`, renderNavigationSign(sign, { joined: true }),
     sign.label, navigationHref(profile.links, sign.id),
   ));
-  const contribution = add('static/p02/contribution-log.svg', renderContributionLog(artwork, view),
+  const contribution = addMotion('contribution-log', (opts) => renderContributionLog(artwork, view, opts),
     view ? 'Contribution Log. ' + view.totalContributions.toLocaleString('en-US') + ' contributions from ' + formatUtcDate(view.period.startDate) + ' through ' + formatUtcDate(view.period.endDate) + ' UTC.'
       : 'Contribution Log. GitHub contribution data is pending. A sailing ship rides below the calendar.');
-  const map = add('static/p02/grand-line-map.svg', renderGrandLineMap(artwork, profile.technologyCategories),
-    'Grand Line Map. ' + profile.technologyCategories.map(({ island, domain }) => island + ' for ' + domain).join('. ') + '.');
-  const captain = add('static/p02/captains-log.svg', renderCaptainLog(artwork, view),
-    view ? `Captain's Log. ${view.totalContributions.toLocaleString('en-US')} contributions, ${view.activeDays} active days, longest streak of ${view.longestStreak} days, ${view.repositoryCount} original public repositories, and ${view.stars.toLocaleString('en-US')} stars.`
+  const map = addMotion('grand-line-map', (opts) => renderGrandLineMap(artwork, profile.technologyCategories, opts),
+    'Grand Line Map. ' + profile.technologyCategories.map(({ island, domain, technologies }) =>
+      `${island} (${domain}): ${technologies.map(({ name }) => name).join(', ')}`
+    ).join('. ') + '.');
+  const captain = addMotion('captains-log', (opts) => renderCaptainLog(artwork, view, opts),
+    view ? `Captain's Log. ${view.totalContributions.toLocaleString('en-US')} contributions, ${view.activeDays} active days, longest streak of ${view.longestStreak} days, ${view.repositoryCount} original public repositories, and ${view.stars.toLocaleString('en-US')} stars.` +
+      (view.languages.length ? ' Languages: ' + view.languages.map(({ name, fraction }) => `${name} ${(fraction * 100).toFixed(1)}%`).join(', ') + '.' : '')
       : "Captain's Log. Contributions, streak, public repositories, stars and language distribution are unavailable.");
-  const footer = add('static/p01/footer.svg', renderFooter(artwork),
+  const footer = addMotion('footer', (opts) => renderFooter(artwork, opts),
     'The journey continues... The treasure is still out there. The navigator watches the ocean at golden sunset.');
 
   const rows = [[hero], [wanted], signs.slice(0, 2), signs.slice(2), [contribution], [map], [captain], [footer]];

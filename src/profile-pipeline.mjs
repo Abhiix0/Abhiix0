@@ -9,14 +9,50 @@ import { renderProfilePreview } from './profile-preview.mjs';
 import { recoverPublication, withPublication } from './profile-publication.mjs';
 import { loadArtwork } from './renderers/artwork.mjs';
 
+const validAssetRef = /^assets\/grand-line\/(?:animated|static)\/(?:[a-z\d-]+\/)*[a-z\d-]+\.svg$/;
+
+export function validateReadmeAssets(readme, files) {
+  const imgRefs = [...readme.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map(([, path]) => path);
+  const sourceRefs = [...readme.matchAll(/<source\b[^>]*\bsrcset="([^"]+)"/g)].map(([, path]) => path);
+  const allRefs = [...imgRefs, ...sourceRefs];
+
+  if (!imgRefs.length) {
+    throw new Error('Candidate README must reference generated images.');
+  }
+
+  for (const ref of allRefs) {
+    if (!validAssetRef.test(ref)) {
+      throw new Error(`Unsafe or malformed asset path in README: ${ref}`);
+    }
+    if (!files.has(ref)) {
+      throw new Error(`Missing generated asset referenced by README: ${ref}`);
+    }
+  }
+
+  for (const [, block] of readme.matchAll(/<picture>([\s\S]*?)<\/picture>/g)) {
+    const img = block.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1];
+    const source = block.match(/<source\b[^>]*\bmedia="\(prefers-reduced-motion: reduce\)"[^>]*\bsrcset="([^"]+)"/)?.[1];
+    if (!img || !source) {
+      throw new Error('Every <picture> element must pair an animated image with a reduced-motion static <source>.');
+    }
+    if (!files.has(source)) {
+      throw new Error(`Missing static fallback asset: ${source}`);
+    }
+  }
+
+  const referencedSet = new Set(allRefs);
+  for (const path of files.keys()) {
+    if (!referencedSet.has(path)) {
+      throw new Error(`Generated asset is not referenced by candidate README: ${path}`);
+    }
+  }
+}
+
 export function generatedFiles(profile, artwork, snapshot) {
   validateSnapshot(snapshot, profile.githubUsername);
   const { assets, readme } = composeProfile(profile, artwork, snapshot);
   const files = new Map([...assets].map(([path, svg]) => ['assets/grand-line/' + path, svg]));
-  const references = [...readme.matchAll(/<img src="([^"]+)"/g)].map(([, path]) => path);
-  if (references.length !== files.size || references.some((path) => !files.has(path))) {
-    throw new Error('Candidate README assets are incomplete.');
-  }
+  validateReadmeAssets(readme, files);
   files.set('README.grand-line.md', readme);
   files.set('preview/p02.html', renderProfilePreview(profile.headline, readme));
   return files;

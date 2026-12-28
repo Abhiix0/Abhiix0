@@ -21,7 +21,7 @@ export function svgAttributes(attributes) {
     .join(' ');
 }
 
-export function svgDocument({ id, title, description, width = CANVAS_WIDTH, height, defs = '', layers }) {
+export function svgDocument({ id, title, description, width = CANVAS_WIDTH, height, defs = '', style = '', layers }) {
   if (!/^[a-z][a-z\d-]*$/.test(id ?? '')) {
     throw new TypeError('An SVG needs a lowercase document ID');
   }
@@ -34,11 +34,17 @@ export function svgDocument({ id, title, description, width = CANVAS_WIDTH, heig
     throw new TypeError('An SVG needs an accessible title and description');
   }
 
+  if (typeof style !== 'string' || /(?:<\/style>|\]\]>|@import|javascript:|expression\()/i.test(style)) {
+    throw new TypeError('SVG style contains disallowed constructs');
+  }
+
+  const styleBlock = style.trim() ? `  <style><![CDATA[\n${style.trim()}\n  ]]></style>\n` : '';
+
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="${id}-title" aria-describedby="${id}-description" xml:lang="en">
   <title id="${id}-title">${escapeXml(title)}</title>
   <desc id="${id}-description">${escapeXml(description)}</desc>
-${defs ? `  <defs>${defs}</defs>\n` : ''}${layers.join('\n')}
+${styleBlock}${defs ? `  <defs>${defs}</defs>\n` : ''}${layers.join('\n')}
 </svg>
 `;
 }

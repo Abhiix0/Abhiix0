@@ -1,5 +1,7 @@
 import { artworkImage } from './artwork.mjs';
+import { abhiix0Emblem } from './emblem.mjs';
 import { frameRopes, logHeading } from './log-style.mjs';
+import { keyframes, MOTION_TOKENS, motionLayer, motionStyle, pivotLayer } from './motion.mjs';
 import { chartDefinition, compassRose, navigationPath, ropeDefinition } from './primitives.mjs';
 import { layer, linearGradient, svgDocument, svgText } from './svg.mjs';
 import { THEME } from './theme.mjs';
@@ -41,12 +43,46 @@ function mapLabels({ island, domain, technologies, side, y }) {
   ].join('');
 }
 
-export function renderGrandLineMap(artwork, categories) {
+function mapStyle(animated) {
+  if (!animated) return '';
+  const kf = [
+    keyframes('map-route-flow', {
+      '0%': { 'stroke-dashoffset': '0' },
+      '100%': { 'stroke-dashoffset': '-168' },
+    }),
+    keyframes('map-compass-drift', {
+      '0%, 100%': { transform: 'rotate(0deg)' },
+      '35%': { transform: 'rotate(6deg)' },
+      '70%': { transform: 'rotate(-5deg)' },
+    }),
+  ].join('\n');
+  const rules = `
+    .map-route-flow { animation: map-route-flow ${MOTION_TOKENS.mapRoute} ${MOTION_TOKENS.easing.linear} infinite; }
+    .map-compass-drift { animation: map-compass-drift ${MOTION_TOKENS.compassDrift} ${MOTION_TOKENS.easing.gentle} infinite; }
+  `;
+  const reduced = `
+    .map-route-flow { stroke-dashoffset: 0 !important; opacity: 0.45 !important; }
+    .map-compass-drift { transform: none !important; }
+  `;
+  return motionStyle({ animated: true, keyframesCss: kf, rulesCss: rules, reducedRulesCss: reduced });
+}
+
+export function renderGrandLineMap(artwork, categories, { animated = false } = {}) {
   const islands = stops.map((stop) => {
     const category = categories.find(({ id }) => id === stop.id);
     if (!category) throw new TypeError('The Grand Line Map requires ' + stop.id);
     return { ...category, ...stop };
   });
+
+  const routeFlow = animated
+    ? motionLayer('map-route-flow', `<path aria-hidden="true" d="${route}" fill="none" stroke="${c.gold}" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="14 28" opacity=".68"/>`)
+    : '';
+  const topCompass = animated
+    ? pivotLayer('map-compass-drift', 909, 118, compassRose(909, 118, 1.28))
+    : compassRose(909, 118, 1.28);
+  const bottomCompass = animated
+    ? pivotLayer('map-compass-drift', 100, 1332, compassRose(100, 1332, 1.07))
+    : compassRose(100, 1332, 1.07);
 
   return svgDocument({
     id: 'grand-line-map',
@@ -55,6 +91,7 @@ export function renderGrandLineMap(artwork, categories) {
       island + ', ' + domain + ': ' + technologies.map(({ name }) => name).join(', ')
     ).join('. ') + '.',
     height,
+    style: mapStyle(animated),
     defs: ropeDefinition + chartDefinition + linearGradient('map-water', [
       ['0%', c.navy], ['25%', c.navy], ['61%', '#113E58'], ['100%', c.deep],
     ], { x2: '0%', y2: '100%' }) + linearGradient('map-ocean-tint', [
@@ -69,7 +106,7 @@ export function renderGrandLineMap(artwork, categories) {
         <path d="M18 9v1387M982 9v1387" stroke="${c.gold}" stroke-opacity=".35" stroke-width="2"/>
         <path d="M28 378c154 31 295-20 453-3s304 40 490 9M28 810c154 31 295-20 453-3s304 40 490 9M28 1294c121 18 171 17 293 0" fill="none" stroke="${c.turquoise}" stroke-opacity=".23" stroke-width="2"/>
       `),
-      layer('routes', navigationPath(route) + compassRose(909, 118, 1.28) + compassRose(100, 1332, 1.07)),
+      layer('routes', navigationPath(route) + routeFlow + topCompass + bottomCompass + abhiix0Emblem(900, 1332, 0.92, { variant: 'compass' })),
       layer('islands', islands.map(({ id, side, y }) => artworkImage(artwork[id], {
         x: side === 'port' ? 61 : 562, y: y - 124, width: 377, height: 246,
       })).join('')),

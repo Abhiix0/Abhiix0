@@ -1,5 +1,6 @@
 import { formatNumber, formatUtcDate, roundedLanguageShares } from '../snapshot-view.mjs';
 import { frameRopes, logHeading, logPaper } from './log-style.mjs';
+import { clipPathDef, clippedGroup, keyframes, MOTION_TOKENS, motionStyle, pivotLayer } from './motion.mjs';
 import { compassRose, inkDefinition, ropeDefinition } from './primitives.mjs';
 import { escapeXml, layer, svgDocument, svgPattern, svgText } from './svg.mjs';
 import { THEME } from './theme.mjs';
@@ -37,7 +38,7 @@ function percent(tenths) {
   return (tenths / 10).toFixed(1).replace(/\.0$/, '') + '%';
 }
 
-function languageLedger(view, shares) {
+function languageLedger(view, shares, animated) {
   const heading = svgText('Language distribution', {
     ...centered, x: 500, y: 391, fill: c.seal,
     'font-family': fonts.heading, 'font-size': 41, 'font-weight': 800,
@@ -63,6 +64,9 @@ function languageLedger(view, shares) {
     return `<rect data-language="${escapeXml(name)}" x="${left.toFixed(3)}" y="${bar.y}" width="${(right - left).toFixed(3)}"
       height="${bar.height}" fill="${color ?? byteColors[index]}"/>`;
   }).join('');
+  const barMarkup = animated
+    ? clippedGroup('language-bar-clip', pivotLayer('captain-bar-reveal', bar.x, bar.y, barSegments))
+    : barSegments;
   const legend = view.languages.map(({ name, color }, index) => {
     const x = index % 2 === 0 ? 87 : 519;
     const y = 539 + Math.floor(index / 2) * 51;
@@ -77,10 +81,25 @@ function languageLedger(view, shares) {
   }).join('');
 
   return heading + `<path d="M83 507H917" stroke="${c.wood}" stroke-opacity=".34"/>
-    ${barSegments}${legend}`;
+    ${barMarkup}${legend}`;
 }
 
-export function renderCaptainLog(artwork, view) {
+function captainStyle(animated) {
+  if (!animated) return '';
+  const kf = keyframes('captain-bar-reveal', {
+    '0%': { transform: 'scaleX(0.02)' },
+    '100%': { transform: 'scaleX(1)' },
+  });
+  const rules = `
+    .captain-bar-reveal { animation: captain-bar-reveal ${MOTION_TOKENS.languageReveal} ${MOTION_TOKENS.easing.reveal} 1 forwards; }
+  `;
+  const reduced = `
+    .captain-bar-reveal { transform: none !important; }
+  `;
+  return motionStyle({ animated: true, keyframesCss: kf, rulesCss: rules, reducedRulesCss: reduced });
+}
+
+export function renderCaptainLog(artwork, view, { animated = false } = {}) {
   const shares = view ? roundedLanguageShares(view.languages) : [];
   const refreshed = view?.fetchedAt ? 'Refreshed ' + formatUtcDate(view.fetchedAt.slice(0, 10)) + ' UTC' : null;
   const description = view
@@ -95,7 +114,10 @@ export function renderCaptainLog(artwork, view) {
     title: "Captain's Log",
     description: refreshed ? description + ' ' + refreshed + '.' : description,
     height,
-    defs: ropeDefinition + inkDefinition + svgPattern('empty-language-bar', 12, 12, `
+    style: captainStyle(animated && Boolean(view?.languages.length)),
+    defs: ropeDefinition + inkDefinition +
+      clipPathDef('language-bar-clip', `<rect x="${bar.x}" y="${bar.y}" width="${bar.width}" height="${bar.height}" rx="4"/>`) +
+      svgPattern('empty-language-bar', 12, 12, `
       <path d="M0 0H12V12H0Z" fill="${c.parchment}"/>
       <path d="M-2 2 2-2M0 12 12 0m-2 14 4-4" stroke="${c.wood}" stroke-opacity=".29" stroke-width="2"/>
     `),
@@ -103,7 +125,7 @@ export function renderCaptainLog(artwork, view) {
       layer('frame', `<rect width="1000" height="${height}" fill="${c.deep}"/>${frameRopes(height)}`),
       layer('paper', logPaper(artwork.parchment, 88, 604)),
       layer('metrics', metricLedger(view)),
-      layer('language-distribution', languageLedger(view, shares)),
+      layer('language-distribution', languageLedger(view, shares, animated)),
       layer('heading', logHeading("Captain's Log", 31) + (refreshed
         ? compassRose(138, 661, .48) + svgText(refreshed, {
           ...body, ...centered, x: 500, y: 666, 'font-size': 24, 'font-weight': 700,

@@ -4,11 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="../">
-  <title>The Grand Line of Code — P02 preview</title>
+  <title>The Grand Line of Code — P04 preview</title>
   <style>
-    :root { color-scheme: dark; background: #0d1117; }
-    body { margin: 0; }
+    :root { color-scheme: dark; --bg: #0d1117; --fg: #e6edf3; --panel: #161b22; --border: #30363d; }
+    [data-theme="light"] { color-scheme: light; --bg: #ffffff; --fg: #1f2328; --panel: #f6f8fa; --border: #d0d7de; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, sans-serif; }
+    .preview-toolbar {
+      position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      padding: 8px 16px; background: var(--panel); border-bottom: 1px solid var(--border); font-size: 13px;
+    }
+    .preview-toolbar label { display: inline-flex; align-items: center; gap: 6px; }
+    .preview-toolbar select, .preview-toolbar button {
+      background: var(--bg); color: var(--fg); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; font: inherit; cursor: pointer;
+    }
     main { width: min(calc(100% - 32px), 860px); margin: 18px auto; }
+    main[data-width="desktop"] { width: min(calc(100% - 32px), 860px); }
+    main[data-width="tablet"] { width: min(calc(100% - 24px), 768px); }
+    main[data-width="mobile"] { width: min(calc(100% - 16px), 390px); }
+    main[data-width="narrow"] { width: min(calc(100% - 8px), 320px); }
     main p { margin: 0; line-height: 0; }
     main img { max-width: 100%; height: auto; vertical-align: top; }
     main a:focus-visible img { outline: 3px solid #e5af39; outline-offset: -3px; }
@@ -18,17 +31,78 @@
   </style>
 </head>
 <body>
-  <main aria-label="The Grand Line of Code">
+  <header class="preview-toolbar" aria-label="Local preview controls">
+    <strong>Grand Line Preview</strong>
+    <label>Viewport
+      <select id="viewport-select">
+        <option value="desktop" selected>Desktop (860px)</option>
+        <option value="tablet">Tablet (768px)</option>
+        <option value="mobile">Mobile (390px)</option>
+        <option value="narrow">Narrow (320px)</option>
+      </select>
+    </label>
+    <label>Background
+      <select id="theme-select">
+        <option value="dark" selected>Dark (#0d1117)</option>
+        <option value="light">Light (#ffffff)</option>
+      </select>
+    </label>
+    <label>Motion
+      <select id="motion-select">
+        <option value="animated" selected>Animated</option>
+        <option value="static">Static fallback</option>
+      </select>
+    </label>
+  </header>
+  <main aria-label="The Grand Line of Code" data-width="desktop">
 <p align="center">
-<img src="assets/grand-line/static/p01/hero.svg" width="100%" align="top" alt="ABHIIX0 — The Grand Line of Code. Builder first. The navigator on a ship above the cobalt ocean.">
-<img src="assets/grand-line/static/p03/wanted.svg" width="100%" align="top" alt="Wanted: Abhinav Sai. I build web applications, APIs, and data tools. I&apos;m open to backend and data collaborations. Fictional bounty: ฿ 2,470,000,000.">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/grand-line/static/hero.svg">
+  <img src="assets/grand-line/animated/hero.svg" width="100%" align="top" alt="ABHIIX0 — The Grand Line of Code. Builder first. The navigator on a ship above the cobalt ocean.">
+</picture>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/grand-line/static/wanted.svg">
+  <img src="assets/grand-line/animated/wanted.svg" width="100%" align="top" alt="Wanted: Abhinav Sai. I build web applications, APIs, and data tools. I&apos;m open to backend and data collaborations. Fictional bounty: ฿ 2,470,000,000.">
+</picture>
 <a href="https://abhiix0.dev"><img src="assets/grand-line/static/p02/navigation/portfolio.svg" width="50%" align="top" alt="Portfolio"></a><a href="https://github.com/Abhiix0?tab=repositories"><img src="assets/grand-line/static/p02/navigation/repositories.svg" width="50%" align="top" alt="Repositories"></a>
 <a href="https://www.linkedin.com/in/abhinav-sai-g-942bb5333"><img src="assets/grand-line/static/p02/navigation/linkedin.svg" width="50%" align="top" alt="LinkedIn"></a><a href="mailto:abhinavsai039@gmail.com"><img src="assets/grand-line/static/p02/navigation/email.svg" width="50%" align="top" alt="Email"></a>
-<img src="assets/grand-line/static/p02/contribution-log.svg" width="100%" align="top" alt="Contribution Log. 2,470 contributions from Dec 23, 2025 through Dec 22, 2026 UTC.">
-<img src="assets/grand-line/static/p02/grand-line-map.svg" width="100%" align="top" alt="Grand Line Map. East Blue for Languages. Water 7 for Frontend. Enies Lobby for Backend. Egghead for AI and Data. Wano for Tools and Infrastructure.">
-<img src="assets/grand-line/static/p02/captains-log.svg" width="100%" align="top" alt="Captain&apos;s Log. 2,470 contributions, 247 active days, longest streak of 47 days, 31 original public repositories, and 44 stars.">
-<img src="assets/grand-line/static/p01/footer.svg" width="100%" align="top" alt="The journey continues... The treasure is still out there. The navigator watches the ocean at golden sunset.">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/grand-line/static/contribution-log.svg">
+  <img src="assets/grand-line/animated/contribution-log.svg" width="100%" align="top" alt="Contribution Log. 2,470 contributions from Dec 23, 2025 through Dec 22, 2026 UTC.">
+</picture>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/grand-line/static/grand-line-map.svg">
+  <img src="assets/grand-line/animated/grand-line-map.svg" width="100%" align="top" alt="Grand Line Map. East Blue (Languages): Python, Java, JavaScript, TypeScript, SQL. Water 7 (Frontend): React, Next.js. Enies Lobby (Backend): Node.js, Express, FastAPI, PostgreSQL, MySQL, MongoDB. Egghead (AI and Data): Pandas, NumPy. Wano (Tools and Infrastructure): Git, GitHub, Docker, Linux, VS Code, Pytest, Ruff, uv, Postman, n8n.">
+</picture>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/grand-line/static/captains-log.svg">
+  <img src="assets/grand-line/animated/captains-log.svg" width="100%" align="top" alt="Captain&apos;s Log. 2,470 contributions, 247 active days, longest streak of 47 days, 31 original public repositories, and 44 stars. Languages: Python 40.9%, TypeScript 32.4%, Jupyter Notebook 13.7%, Rust 6.2%, CSS 2.4%, Other languages 4.3%.">
+</picture>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/grand-line/static/footer.svg">
+  <img src="assets/grand-line/animated/footer.svg" width="100%" align="top" alt="The journey continues... The treasure is still out there. The navigator watches the ocean at golden sunset.">
+</picture>
 </p>
   </main>
+  <script>
+    const root = document.documentElement;
+    const main = document.querySelector('main');
+    document.getElementById('viewport-select').addEventListener('change', (e) => {
+      main.dataset.width = e.target.value;
+    });
+    document.getElementById('theme-select').addEventListener('change', (e) => {
+      root.dataset.theme = e.target.value;
+    });
+    document.getElementById('motion-select').addEventListener('change', (e) => {
+      const staticMode = e.target.value === 'static';
+      for (const pic of main.querySelectorAll('picture')) {
+        const img = pic.querySelector('img');
+        const src = pic.querySelector('source');
+        if (!img || !src) continue;
+        if (!img.dataset.animatedSrc) img.dataset.animatedSrc = img.getAttribute('src');
+        img.setAttribute('src', staticMode ? src.getAttribute('srcset') : img.dataset.animatedSrc);
+      }
+    });
+  </script>
 </body>
 </html>
