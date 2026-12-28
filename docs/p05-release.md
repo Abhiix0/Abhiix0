@@ -49,8 +49,8 @@ The [workflow](../.github/workflows/update-voyage.yml) is pinned to official che
 | --- | --- |
 | Final candidate implementation | Implemented on development |
 | Local and Linux qualification | Passed on Windows and offline Linux Node.js 24 |
-| Hosted qualification | Development-branch push authorized, verification record below |
-| Final visibility and production cutover | Requires explicit owner approval |
+| Hosted qualification | Passed for the development README |
+| Final visuals, visibility and cutover | Owner approved, conditional on a qualified production credential |
 | First production regeneration and public-profile acceptance | Pending |
 | Legacy cleanup | Pending successful production verification and owner approval |
 
@@ -61,3 +61,15 @@ The audit refs above are recovery evidence, not a frozen deployment plan. Record
 Windows and Linux passed all 48 native tests. The Linux archive ran in the official Node 24 Bookworm container with networking disabled. Both platforms installed from the existing lockfile, regenerated with zero candidate changes and verified all 18 generated outputs. The production fixture verified 19 outputs and byte-equivalent READMEs. The workflow passed actionlint. The publisher was exercised against a temporary Git remote for successful publication, identical output, unexpected files and a stale production tip. The real production command refused a pre-cutover checkout before using a token.
 
 Local review files are under `%TEMP%\grand-line-p05`. The voyage recording `recordings/contribution-log.mp4` covers two 24-second cycles. `recordings/wanted.mp4` shows the one-time seal impression. Full-profile captures include desktop, tablet, mobile and narrow reduced-motion variants. The public live README, snapshot, original PNGs and legacy workflow files were held at the audited baseline during pre-release work.
+
+## Hosted qualification and owner approval
+
+The hosted development README at `55c0969cd5615ac2ac57b9b9c6b46192a4c135db` was verified in Chrome on GitHub. Tested 1280 px in dark normal motion and light reduced motion, 390 px in light normal motion and dark reduced motion, and 320 px in light reduced motion. All ten images decoded at each setting, all four anchors kept their configured destinations, and all six picture sources retained the reduced-motion attribute. The animated voyage changed across captures on desktop and mobile. Its static counterpart was pixel-identical across repeated captures at each reduced-motion width. This verifies branch-file rendering. The new composition has yet to be accepted on the actual public profile page.
+
+The audited ready snapshot matched 364 of 365 dates against the later signed-out calendar. The only difference was its originally partial final day, 2026-12-22. A separate read-only authenticated GraphQL query for the latest closed UTC period matched the public calendar on all 365 dates from 2025-12-28 through 2026-12-27 and successfully collected public repository and language data. Repository secret metadata confirmed that `PROFILE_DATA_TOKEN` was absent. The owner approved the final visuals, public visibility and cutover once that separate credential is configured and qualified. The candidate snapshot was left intact.
+
+Hosted screenshots and the image-selection matrix are in `%TEMP%\grand-line-p05`. The current public profile still rendered its legacy banner and stats during the audit. Recheck the actual remote refs, permissions and legacy run status at cutover. The first production dispatch, public acceptance and cleanup await the remaining credential gate.
+
+The immutable hosted voyage SVG matched the local file byte for byte. GitHub served it as `image/svg+xml` with an ETag and a 300-second cache lifetime. The Linux cutover rehearsal merged the audited default branch with the verified candidate, enabled the flag in the disposable checkout, and produced identical live and candidate READMEs. All 48 tests and the 19-output check passed in cutover mode. The missing credential stopped the simulated production refresh, and a first-parent revert restored the exact audited default-branch tree.
+
+For visual review, the hosted screenshots are `hosted-1280-dark-no-preference.png`, `hosted-390-light-no-preference.png` and `hosted-320-light-reduce.png`. The local MP4s include the 49.50-second voyage and 2.21-second wanted seal, together with hero, technology, language reveal and footer recordings.
