@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { loadProfile } from '../src/config.mjs';
 import { emptySnapshot } from '../src/github-snapshot.mjs';
 import { loadArtwork } from '../src/renderers/artwork.mjs';
-import { navigation, renderPrototypes } from '../src/renderers/p01.mjs';
+import { navigation, prototypeIslands, renderPrototypes } from '../src/renderers/p01.mjs';
 import { escapeXml } from '../src/renderers/svg.mjs';
 
 const assetDirectory = new URL('../assets/grand-line/', import.meta.url);
@@ -22,7 +22,7 @@ function previewHtml(profile, assets) {
     return `<a href="${escapeXml(href)}">${previewImage(`links/${id}.svg`, label, 500, 146)}</a>`;
   }).join('\n        ');
 
-  const islands = profile.technologyCategories.map(({ id, island, domain }) => {
+  const islands = prototypeIslands.map(({ id, island, domain }) => {
     const path = `static/p01/islands/${id}.svg`;
     return assets.has(path) ? previewImage(path, `${island} — ${domain}`, 500, 344) : '';
   }).filter(Boolean).join('\n        ');

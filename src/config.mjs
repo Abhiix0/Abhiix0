@@ -51,9 +51,11 @@ function requireUniqueId(value, seen, path) {
 export function validateProfile(profile) {
   requireObject(profile, 'profile');
 
-  for (const field of ['githubUsername', 'displayName', 'headline', 'tagline', 'biography']) {
+  for (const field of ['githubUsername', 'displayName', 'headline']) {
     requireText(profile[field], 'profile.' + field);
   }
+
+  if (profile.biography !== undefined) requireText(profile.biography, 'profile.biography');
 
   if (!githubUsername.test(profile.githubUsername)) {
     throw new TypeError('profile.githubUsername must be a GitHub username');
@@ -82,7 +84,6 @@ export function validateProfile(profile) {
     const path = 'profile.technologyCategories[' + index + ']';
     requireObject(category, path);
     requireUniqueId(category.id, categoryIds, path + '.id');
-    requireText(category.island, path + '.island');
     requireText(category.domain, path + '.domain');
     requireList(category.technologies, path + '.technologies');
 

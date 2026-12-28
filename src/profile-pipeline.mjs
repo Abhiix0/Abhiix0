@@ -38,6 +38,14 @@ export function validateReadmeAssets(readme, files) {
     if (!files.has(source)) {
       throw new Error(`Missing static fallback asset: ${source}`);
     }
+    if (!img.startsWith('assets/grand-line/animated/') ||
+        source !== img.replace('/animated/', '/static/')) {
+      throw new Error(`Mismatched reduced-motion pair: ${img} and ${source}`);
+    }
+    const viewBox = (path) => files.get(path).match(/<svg\b[^>]*\bviewBox="([^"]+)"/)?.[1];
+    if (!viewBox(img) || viewBox(img) !== viewBox(source)) {
+      throw new Error(`Reduced-motion viewBox mismatch: ${img} and ${source}`);
+    }
   }
 
   const referencedSet = new Set(allRefs);

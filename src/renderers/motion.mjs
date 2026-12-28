@@ -1,16 +1,16 @@
 import { escapeXml, svgAttributes } from './svg.mjs';
 
 export const MOTION_TOKENS = Object.freeze({
-  heroAtmosphere: '15s',
-  heroWave: '12s',
+  heroAtmosphere: '16s',
+  heroWave: '14s',
   shipVoyage: '24s',
-  shipRocking: '4.2s',
-  shipWake: '2.8s',
-  wantedStamp: '0.75s',
-  mapRoute: '16s',
-  compassDrift: '20s',
+  shipRocking: '4s',
+  shipWake: '3s',
+  wantedStamp: '1.2s',
+  stackGlint: '18s',
   languageReveal: '1.25s',
-  footerAtmosphere: '12s',
+  footerAtmosphere: '14s',
+  footerGlints: '12s',
   easing: Object.freeze({
     gentle: 'cubic-bezier(0.45, 0.05, 0.55, 0.95)',
     linear: 'linear',

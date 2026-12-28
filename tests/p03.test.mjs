@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readFile, realpath, rename, rm, writeFile } from 'node:
 import { tmpdir } from 'node:os';
 import { isAbsolute, join, relative } from 'node:path';
 import { test } from 'node:test';
-import { loadProfile } from '../src/config.mjs';
+import { loadProfile, loadSnapshot } from '../src/config.mjs';
 import { createGithubClient, githubToken } from '../src/github-client.mjs';
 import { collectGithubSnapshot } from '../src/github-data.mjs';
 import { buildSnapshot, emptySnapshot, reportingPeriod, validateSnapshot } from '../src/github-snapshot.mjs';
@@ -321,12 +321,13 @@ test('renders and checks a ready snapshot offline, deterministically and with bo
   assert.match(await runProfileCommand(root, 'render'), /offline/);
   assert.match(await runProfileCommand(root, 'check'), /Verified 18 generated files/);
   const wanted = await readFile(join(root, 'assets/grand-line/animated/wanted.svg'), 'utf8');
-  assert.match(wanted, /BOUNTY ฿ 9,007,199,254,740,991,000,000/);
-  assert.match(wanted, /font-size="1[0-9](?:\.\d+)?"[^>]*>BOUNTY/);
+  assert.match(wanted, /฿ 9,007,199,254,740,991,000,000/);
+  assert.match(wanted, /font-size="[23][0-9]"[^>]*>฿ 9,007/);
   const captain = await readFile(join(root, 'assets/grand-line/animated/captains-log.svg'), 'utf8');
   assert.match(captain, /18,014,398,509,481,982/);
-  assert.match(captain, /Refreshed Jan 6, 2025 UTC/);
-  assert.match(captain, /fill="#3572a5"/);
+  assert.doesNotMatch(captain, /Refreshed Jan 6, 2025 UTC/);
+  assert.equal((await loadSnapshot(username, join(root, 'data/github.json'))).fetchedAt, now().toISOString());
+  assert.match(captain, /data-language="Python"[^>]*fill="#295C77"/);
 });
 
 test('recovers a durable journal left by an interrupted process', async (t) => {

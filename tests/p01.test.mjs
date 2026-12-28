@@ -54,10 +54,10 @@ test('validates the palette and self-contained typography tokens', () => {
   assert.throws(() => validateTheme(invalidFont), /Invalid font token: heading/);
 });
 
-test('preserves all seven original PNG files and the eleven inventoried WebP exports', async () => {
+test('preserves all seven original PNG files and the original and compact inventoried WebP exports', async () => {
   const inventory = JSON.parse(await readFile(new URL('optimized/inventory.json', artworkRoot), 'utf8'));
   assert.equal(inventory.length, 7);
-  assert.equal(inventory.flatMap(({ exports }) => exports).length, 11);
+  assert.equal(inventory.flatMap(({ exports }) => exports).length, 20);
 
   for (const record of inventory) {
     const original = await readFile(new URL(record.file, artworkRoot));

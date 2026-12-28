@@ -109,13 +109,14 @@ test('reproduces the checked-in candidate, the exact markup in the preview, and 
   for (const [path, svg] of version.assets) assert.equal(await read(assetRoot + path), svg, path);
 });
 
-test('includes every configured technology and the five original vignettes in one connected map', async () => {
+test('includes every configured technology and the five original vignette derivatives in the Tech Stack', async () => {
   const [profile, artwork] = await inputs;
   const map = (await output).assets.get('animated/grand-line-map.svg');
-  assert.match(map, /data-layer="routes"[\s\S]+stroke-dasharray="1\.5 8"/);
-  for (const { id, island, domain, technologies } of profile.technologyCategories) {
-    assert.ok(map.includes(artwork[id]), id);
-    assert.ok(map.includes(escapeXml(island)), island);
+  assert.match(map, />TECH STACK</);
+  for (const id of ['east-blue', 'water-7', 'enies-lobby', 'egghead', 'wano']) {
+    assert.ok(map.includes(artwork['profile-' + id]), id);
+  }
+  for (const { domain, technologies } of profile.technologyCategories) {
     assert.ok(map.includes(escapeXml(domain)), domain);
     for (const { name } of technologies) assert.ok(map.includes(escapeXml(name)), name);
   }
@@ -126,9 +127,9 @@ test('publishes a visibly pending snapshot with no invented bounty, counts or by
   const wanted = assets.get('animated/wanted.svg');
   const log = assets.get('animated/contribution-log.svg');
   const captain = assets.get('animated/captains-log.svg');
-  assert.match(wanted, />BOUNTY PENDING</);
+  assert.match(wanted, />Pending GitHub data</);
   assert.match(log, />Contribution data pending</);
-  assert.deepEqual(texts(log).filter((label) => label === 'Unavailable'), ['Unavailable', 'Unavailable']);
+  assert.deepEqual(texts(log).filter((label) => label === 'Total unavailable'), ['Total unavailable']);
   assert.deepEqual(texts(captain).filter((label) => label === 'Unavailable'), Array(5).fill('Unavailable'));
   assert.match(captain, />Language data unavailable</);
   assert.ok(readme.includes('GitHub contribution data is pending'));
@@ -166,11 +167,11 @@ test('renders calendar metrics and language shares by repository bytes using an 
   const { assets } = composeProfile(profile, artwork, snapshot);
   const calendar = assets.get('animated/contribution-log.svg');
   assert.equal([...calendar.matchAll(/<title>\d{4}-\d{2}-\d{2}:/g)].length, 365);
-  assert.match(calendar, /y="287" width="12\.9"[^>]*fill="#96342F"[^>]*><title>2024-02-29: 9/);
-  assert.match(calendar, />Jan 1, 2024 – Dec 30, 2024</);
-  assert.ok(assets.get('animated/wanted.svg').includes('BOUNTY ฿ ' + (30n * BigInt(profile.bountyMultiplier)).toLocaleString('en-US')));
+  assert.match(calendar, /y="189"[^>]*fill="#72B8BA"[^>]*><title>2024-02-29: 9/);
+  assert.match(calendar, /from Jan 1, 2024 through Dec 30, 2024 UTC/);
+  assert.ok(assets.get('animated/wanted.svg').includes('฿ ' + (30n * BigInt(profile.bountyMultiplier)).toLocaleString('en-US')));
   const captain = assets.get('animated/captains-log.svg');
-  assert.match(captain, /data-language="JavaScript" x="83\.000" y="453" width="417\.000"/);
+  assert.match(captain, /data-language="JavaScript" x="50\.000" y="292" width="450\.000"/);
   assert.match(captain, /data-language="A&lt;&amp;"/);
   assert.ok(texts(captain).includes('50%'));
   assert.ok(texts(captain).includes('16.7%'));

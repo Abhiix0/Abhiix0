@@ -2,7 +2,6 @@
   "githubUsername": "Abhiix0",
   "displayName": "Abhinav Sai",
   "headline": "The Grand Line of Code",
-  "tagline": "Builder first.",
   "biography": "I build web applications, APIs, and data tools. I'm open to backend and data collaborations.",
   "links": {
     "portfolio": "https://abhiix0.dev",
@@ -13,8 +12,7 @@
   "bountyMultiplier": 1000000,
   "technologyCategories": [
     {
-      "id": "east-blue",
-      "island": "East Blue",
+      "id": "languages",
       "domain": "Languages",
       "technologies": [
         {
@@ -22,16 +20,16 @@
           "name": "Python"
         },
         {
-          "id": "java",
-          "name": "Java"
-        },
-        {
-          "id": "javascript",
-          "name": "JavaScript"
+          "id": "rust",
+          "name": "Rust"
         },
         {
           "id": "typescript",
           "name": "TypeScript"
+        },
+        {
+          "id": "javascript",
+          "name": "JavaScript"
         },
         {
           "id": "sql",
@@ -40,8 +38,7 @@
       ]
     },
     {
-      "id": "water-7",
-      "island": "Water 7",
+      "id": "frontend",
       "domain": "Frontend",
       "technologies": [
         {
@@ -51,60 +48,77 @@
         {
           "id": "next-js",
           "name": "Next.js"
+        },
+        {
+          "id": "html5",
+          "name": "HTML5"
+        },
+        {
+          "id": "css3",
+          "name": "CSS3"
         }
       ]
     },
     {
-      "id": "enies-lobby",
-      "island": "Enies Lobby",
-      "domain": "Backend",
+      "id": "backend",
+      "domain": "Backend & Databases",
       "technologies": [
+        {
+          "id": "fastapi",
+          "name": "FastAPI"
+        },
         {
           "id": "node-js",
           "name": "Node.js"
         },
         {
-          "id": "express",
-          "name": "Express"
+          "id": "sqlalchemy",
+          "name": "SQLAlchemy"
         },
         {
-          "id": "fastapi",
-          "name": "FastAPI"
+          "id": "alembic",
+          "name": "Alembic"
         },
         {
           "id": "postgresql",
           "name": "PostgreSQL"
         },
         {
-          "id": "mysql",
-          "name": "MySQL"
-        },
-        {
-          "id": "mongodb",
-          "name": "MongoDB"
+          "id": "supabase",
+          "name": "Supabase"
         }
       ]
     },
     {
-      "id": "egghead",
-      "island": "Egghead",
-      "domain": "AI and Data",
+      "id": "ai-agents",
+      "domain": "AI & Agents",
       "technologies": [
         {
-          "id": "pandas",
-          "name": "Pandas"
+          "id": "mcp",
+          "name": "MCP"
         },
         {
-          "id": "numpy",
-          "name": "NumPy"
+          "id": "llm-apis",
+          "name": "LLM APIs"
+        },
+        {
+          "id": "ai-agents",
+          "name": "AI agents"
         }
       ]
     },
     {
-      "id": "wano",
-      "island": "Wano",
-      "domain": "Tools and Infrastructure",
+      "id": "systems-devops",
+      "domain": "Systems & DevOps",
       "technologies": [
+        {
+          "id": "tauri",
+          "name": "Tauri"
+        },
+        {
+          "id": "docker",
+          "name": "Docker"
+        },
         {
           "id": "git",
           "name": "Git"
@@ -114,36 +128,50 @@
           "name": "GitHub"
         },
         {
-          "id": "docker",
-          "name": "Docker"
+          "id": "github-actions",
+          "name": "GitHub Actions"
         },
         {
           "id": "linux",
           "name": "Linux"
         },
         {
-          "id": "vs-code",
-          "name": "VS Code"
+          "id": "cloudflare-pages",
+          "name": "Cloudflare Pages"
+        }
+      ]
+    },
+    {
+      "id": "tooling-testing",
+      "domain": "Developer Tooling & Testing",
+      "technologies": [
+        {
+          "id": "typer",
+          "name": "Typer"
         },
         {
-          "id": "pytest",
-          "name": "Pytest"
-        },
-        {
-          "id": "ruff",
-          "name": "Ruff"
+          "id": "rich",
+          "name": "Rich"
         },
         {
           "id": "uv",
           "name": "uv"
         },
         {
-          "id": "postman",
-          "name": "Postman"
+          "id": "pypi",
+          "name": "PyPI"
         },
         {
-          "id": "n8n",
-          "name": "n8n"
+          "id": "pytest",
+          "name": "pytest"
+        },
+        {
+          "id": "ruff",
+          "name": "Ruff"
+        },
+        {
+          "id": "unittest",
+          "name": "unittest"
         }
       ]
     }

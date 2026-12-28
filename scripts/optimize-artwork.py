@@ -16,6 +16,12 @@ SOURCE_EXPORTS = [
     ("ocean", "Grand Line Ocean Background.png", (2172, 724), (1500, 500), 88, False),
     ("parchment", "Aged Nautical Parchment.png", (2172, 724), (1500, 500), 87, True),
 ]
+PROFILE_EXPORTS = {
+    "hero": ((1620, 540), 89, None),
+    "portrait": ((420, 560), 87, None),
+    "sunset": ((1500, 270), 88, (700, 341, 2170, 606)),
+    "ship": ((216, 216), 91, (258, 5, 1272, 1014)),
+}
 ISLAND_CELLS = {
     "east-blue": (0, 0, 513, 493),
     "water-7": (513, 0, 1026, 493),
@@ -94,6 +100,12 @@ def main():
         source["alpha"] = alpha
         source["exports"] = []
         export(source, artwork, identifier, export_size, quality)
+        if identifier in PROFILE_EXPORTS:
+            size, profile_quality, crop = PROFILE_EXPORTS[identifier]
+            # The legacy export thumbnails artwork in place, so reopen the original.
+            with Image.open(ARTWORK / name) as original:
+                plate = original.crop(crop) if crop else original.copy()
+            export(source, plate, f"profile-{identifier}", size, profile_quality, crop)
         inventory.append(source)
 
     sheet, source = prepare("Grand Line Island Vignettes.png", (1536, 1024), True)
@@ -102,6 +114,7 @@ def main():
     for identifier, cell in ISLAND_CELLS.items():
         crop = island_crop(sheet, cell)
         export(source, sheet.crop(crop), identifier, (560, 460), 90, crop)
+        export(source, sheet.crop(crop), f"profile-{identifier}", (170, 125), 86, crop)
     inventory.append(source)
 
     (EXPORTS / "inventory.json").write_text(

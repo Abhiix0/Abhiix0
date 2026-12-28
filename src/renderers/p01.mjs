@@ -7,7 +7,7 @@ import {
   woodenSign, woodDefinitions,
 } from './primitives.mjs';
 import { layer, linearGradient, svgDocument, svgText } from './svg.mjs';
-import { CANVAS_WIDTH, THEME, TILE_WIDTH } from './theme.mjs';
+import { CANVAS_WIDTH, NAUTICAL_COLORS, THEME, TILE_WIDTH } from './theme.mjs';
 
 const { colors: c, fonts } = THEME;
 const panoramaHeight = CANVAS_WIDTH / 3;
@@ -27,6 +27,15 @@ const islandArt = {
   egghead: 'A research island holds blue domes, antennae and laboratories.',
   wano: 'Layered pagodas and pink blossoms nestle below snowy mountains.',
 };
+
+// Labels for the separately maintained P01 artwork studies.
+export const prototypeIslands = [
+  { id: 'east-blue', island: 'East Blue', domain: 'Languages' },
+  { id: 'water-7', island: 'Water 7', domain: 'Frontend' },
+  { id: 'enies-lobby', island: 'Enies Lobby', domain: 'Backend' },
+  { id: 'egghead', island: 'Egghead', domain: 'AI and Data' },
+  { id: 'wano', island: 'Wano', domain: 'Tools and Infrastructure' },
+];
 
 export const navigation = Object.freeze([
   { id: 'portfolio', label: 'Portfolio' },
@@ -231,23 +240,23 @@ const signIcons = {
   email: `<path d="M59 61h37v26H59Zm2 2 16 13 17-13" fill="none" stroke="${c.gold}" stroke-width="3" stroke-linejoin="round"/>`,
 };
 
-export function renderNavigationSign({ id, label }, { joined = false } = {}) {
+export function renderNavigationSign({ id, label }, { joined = false, compact = false } = {}) {
   return svgDocument({
     id: `nav-${id}`,
     title: label,
     description: `${label} navigation sign on a wooden plank.`,
     width: TILE_WIDTH,
-    height: 146,
+    height: compact ? 86 : 146,
     defs: woodDefinitions,
     layers: [
       ...(joined ? [layer('deck', `
-        <path d="M0 0H500V146H0Z" fill="${c.deep}"/>
-        <path d="M0 8h500M0 137h500" stroke="${c.gold}" stroke-opacity=".23"/>
+        <rect width="500" height="${compact ? 86 : 146}" fill="${compact ? NAUTICAL_COLORS.navy : c.deep}"/>${compact ? '' : `
+        <path d="M0 8h500M0 137h500" stroke="${c.gold}" stroke-opacity=".23"/>`}
       `)] : []),
-      layer('wood', woodenSign() + `<g aria-hidden="true">${signIcons[id]}</g>`),
+      layer('wood', `${compact ? `<g transform="translate(1 -6) scale(.996 .66)">${woodenSign()}</g>` : woodenSign()}<g aria-hidden="true"${compact ? ' transform="translate(0 -32)"' : ''}>${signIcons[id]}</g>`),
       layer('typography', svgText(label, {
-        x: 131, y: 94, fill: c.cream, 'font-family': fonts.heading, 'font-weight': 800,
-        'font-size': 45, stroke: c.ink, 'stroke-width': 1.5, 'paint-order': 'stroke fill',
+        x: 131, y: compact ? 55 : 94, fill: c.cream, 'font-family': fonts.heading, 'font-weight': 800,
+        'font-size': compact ? 38 : 45, stroke: c.ink, 'stroke-width': 1.5, 'paint-order': 'stroke fill',
       })),
     ],
   });
@@ -380,10 +389,10 @@ export function renderPrototypes(profile, artwork, snapshot) {
   }
 
   const entries = [
-    ['static/p01/hero.svg', renderHero(profile, artwork)],
+    ['static/p01/hero.svg', renderHero({ ...profile, tagline: 'Builder first.' }, artwork)],
     ['static/p01/wanted.svg', renderWanted(profile, artwork)],
     ...navigation.map((sign) => [`links/${sign.id}.svg`, renderNavigationSign(sign)]),
-    ...profile.technologyCategories.filter(({ id }) => Object.hasOwn(islandArt, id)).map((category) =>
+    ...prototypeIslands.map((category) =>
       [`static/p01/islands/${category.id}.svg`, island(category, artwork)]
     ),
     ['static/p01/ship-and-ocean.svg', sailingStudy(artwork)],

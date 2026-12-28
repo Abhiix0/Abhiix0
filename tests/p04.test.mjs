@@ -87,7 +87,7 @@ test('animated and static variants preserve identical dimensions, data, and acce
 
   // Motion tokens within expected ranges
   assert.equal(MOTION_TOKENS.shipVoyage, '24s');
-  assert.equal(MOTION_TOKENS.wantedStamp, '0.75s');
+  assert.equal(MOTION_TOKENS.wantedStamp, '1.2s');
   assert.equal(MOTION_TOKENS.languageReveal, '1.25s');
 });
 
@@ -108,6 +108,14 @@ test('validateReadmeAssets detects missing static fallbacks, unsafe paths, and u
   // Picture missing <source> fails
   const brokenPicture = readme.replace(/<source[^>]+static\/hero\.svg">\s*/, '');
   assert.throws(() => validateReadmeAssets(brokenPicture, svgFiles), /Every <picture> element/);
+
+  const wrongFallback = readme.replace('static/hero.svg', 'static/wanted.svg');
+  assert.throws(() => validateReadmeAssets(wrongFallback, svgFiles), /Mismatched reduced-motion pair/);
+
+  const wrongDimensions = new Map(svgFiles);
+  const heroFallback = 'assets/grand-line/static/hero.svg';
+  wrongDimensions.set(heroFallback, wrongDimensions.get(heroFallback).replace('viewBox="0 0 1000 334"', 'viewBox="0 0 1000 333"'));
+  assert.throws(() => validateReadmeAssets(readme, wrongDimensions), /Reduced-motion viewBox mismatch/);
 
   // Unsafe path fails
   const unsafeReadme = readme.replace('assets/grand-line/animated/hero.svg', '../secrets.svg');

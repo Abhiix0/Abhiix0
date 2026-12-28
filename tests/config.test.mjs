@@ -21,7 +21,7 @@ test('rejects missing profile, link, category and technology fields', async () =
   const profile = await loadProfile();
 
   const requiredFields = [
-    'githubUsername', 'displayName', 'headline', 'tagline', 'biography', 'links',
+    'githubUsername', 'displayName', 'headline', 'links',
     'bountyMultiplier', 'technologyCategories',
   ];
 
@@ -38,8 +38,8 @@ test('rejects missing profile, link, category and technology fields', async () =
   }
 
   const invalid = structuredClone(profile);
-  delete invalid.technologyCategories[0].island;
-  assert.throws(() => validateProfile(invalid), /technologyCategories\[0\]\.island/);
+  delete invalid.technologyCategories[0].domain;
+  assert.throws(() => validateProfile(invalid), /technologyCategories\[0\]\.domain/);
 
   const missingTechnologyName = structuredClone(profile);
   delete missingTechnologyName.technologyCategories[0].technologies[0].name;

@@ -17,6 +17,18 @@ const colors = Object.freeze({
   woodLight: '#A8693C',
 });
 
+export const NAUTICAL_COLORS = Object.freeze({
+  ...colors,
+  navy: '#102A43',
+  deep: '#0B2234',
+  ocean: '#467D91',
+  lagoon: '#72B8BA',
+  turquoise: '#B5DDD5',
+  cream: '#F1E6D0',
+  gold: '#CFAB75',
+  ink: '#2A231C',
+});
+
 const fonts = Object.freeze({
   display: "Impact, 'Arial Black', 'DejaVu Sans', sans-serif",
   heading: "Georgia, 'Times New Roman', serif",

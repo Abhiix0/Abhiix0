@@ -1,186 +1,137 @@
 import { contributionIntensity, formatNumber, formatUtcDate } from '../snapshot-view.mjs';
 import { artworkImage } from './artwork.mjs';
-import { frameRopes, logHeading, logPaper } from './log-style.mjs';
-import { clipPathDef, clippedGroup, keyframes, MOTION_TOKENS, motionLayer, motionStyle, pivotLayer } from './motion.mjs';
-import { compassRose, inkDefinition, navigationPath, ropeDefinition, sailingShip } from './primitives.mjs';
-import { layer, linearGradient, svgAttributes, svgDocument, svgPattern, svgText } from './svg.mjs';
-import { CANVAS_WIDTH, THEME } from './theme.mjs';
+import { clipPathDef, clippedGroup, keyframes, MOTION_TOKENS, motionLayer, motionStyle } from './motion.mjs';
+import { c, heading, oceanDefinition, sans } from './nautical.mjs';
+import { compassRose } from './primitives.mjs';
+import { layer, linearGradient, svgAttributes, svgDocument, svgText } from './svg.mjs';
 
-const { colors: c, fonts } = THEME;
-const height = 749;
-const grid = { x: 132, y: 172, stepX: 14.9, stepY: 28, columns: 53 };
-const weekdayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const intensity = ['#F2DAB0', '#D89C84', '#B9574D', '#96342F', '#681E24'];
-const body = { 'font-family': fonts.body, 'font-weight': 700, fill: c.ink };
-const periodText = (period) => formatUtcDate(period.startDate) + ' – ' + formatUtcDate(period.endDate);
-
-function gridBackground() {
-  return svgPattern('calendar-guides', grid.stepX, grid.stepY, `
-    <path d="M.5 0v${grid.stepY}M0 .5h${grid.stepX}" stroke="${c.wood}" stroke-opacity=".25" stroke-width="1" stroke-dasharray="2 3"/>
-  `, `translate(${grid.x} ${grid.y})`);
-}
+const height = 310;
+const grid = { x: 84, y: 105, width: 868, stepY: 21 };
+const clipId = 'voyage-ocean-clip';
+const intensity = ['#203E53', '#345D72', '#467F91', '#72B8BA', '#B5DDD5'];
+// Anchored to the hull. Both ends clear the clipping window, including the full wake.
+const route = 'M-50 223 C65 224 151 236 254 204 S408 163 518 203 S663 230 766 182 S963 195 1110 214';
+const label = { ...sans, fill: c.cream, 'font-size': 21, 'font-weight': 600 };
 
 function calendar(view) {
-  const weekdays = weekdayNames.map((name, row) => svgText(name, {
-    ...body, x: 114, y: grid.y + row * grid.stepY + 21,
-    'text-anchor': 'end', 'font-size': 22,
-  })).join('');
-  const area = `<rect x="${grid.x}" y="${grid.y}" width="${grid.stepX * grid.columns}" height="${grid.stepY * 7}" rx="3"`;
-
   if (!view) {
-    return weekdays + `${area} fill="url(#calendar-guides)" stroke="${c.wood}" stroke-opacity=".44"/>
-      <rect x="245" y="219" width="510" height="99" rx="8" fill="${c.cream}" stroke="${c.wood}" stroke-width="1.5"/>
-      ${svgText('Contribution data pending', {
-        x: 500, y: 258, fill: c.seal, 'text-anchor': 'middle',
-        'font-family': fonts.heading, 'font-size': 35, 'font-weight': 800,
-      })}
-      ${svgText('Awaiting the first GitHub snapshot.', {
-        ...body, x: 500, y: 291, 'text-anchor': 'middle', 'font-size': 25,
-      })}`;
+    return svgText('Contribution data pending', {
+      ...label, x: 514, y: 176, 'text-anchor': 'middle', 'font-size': 32,
+    });
   }
-
-  const monthLabels = view.calendar.months.map(({ label, column }) => svgText(label, {
-    ...body, x: grid.x + column * grid.stepX, y: 158, 'font-size': 22,
-  })).join('');
+  const columns = view.calendar.days.at(-1).column + 1;
+  const stepX = grid.width / columns;
+  const months = view.calendar.months.map(({ label: month, column }) =>
+    svgText(month, { ...label, x: grid.x + column * stepX, y: 94, 'font-size': 22 })).join('');
+  const weekdays = [[1, 'Mon'], [3, 'Wed'], [5, 'Fri']].map(([row, day]) =>
+    svgText(day, { ...label, x: 76, y: grid.y + row * grid.stepY + 16, 'text-anchor': 'end' })).join('');
   const days = view.calendar.days.map(({ date, count, column, row }) => {
-    const attributes = {
-      x: (grid.x + column * grid.stepX + 1).toFixed(2),
-      y: grid.y + row * grid.stepY + 3,
-      width: 12.9, height: 21, rx: 2, fill: intensity[contributionIntensity(count)],
-      stroke: c.wood, 'stroke-opacity': .33,
-    };
-    return `<rect ${svgAttributes(attributes)}><title>${date}: ${count}</title></rect>`;
+    const attrs = svgAttributes({
+      x: (grid.x + column * stepX).toFixed(3), y: grid.y + row * grid.stepY,
+      width: (stepX - 2.4).toFixed(3), height: 18.3, rx: 3, fill: intensity[contributionIntensity(count)],
+    });
+    return `<rect ${attrs}><title>${date}: ${count}</title></rect>`;
   }).join('');
-  return weekdays + monthLabels + `${area} fill="none" stroke="${c.wood}" stroke-opacity=".44"/>` + days;
+  return months + weekdays + days;
 }
 
-function legend() {
+function legend(view) {
   const swatches = intensity.map((color, index) =>
-    `<rect x="${667 + index * 23}" y="393" width="17" height="18" rx="2" fill="${color}" stroke="${c.wood}" stroke-opacity=".65"/>`
-  ).join('');
-  return [
-    svgText('UTC calendar', { ...body, x: 82, y: 410, 'font-size': 24 }),
-    svgText('Less', { ...body, x: 650, y: 410, 'text-anchor': 'end', 'font-size': 22 }),
-    swatches,
-    svgText('More', { ...body, x: 787, y: 410, 'font-size': 22 }),
-  ].join('');
-}
-
-function reporting(view) {
-  const total = view ? formatNumber(view.totalContributions) : 'Unavailable';
-  return `<path d="M82 432h836" stroke="${c.wood}" stroke-opacity=".5"/>
-    ${svgText('Total contributions', { ...body, x: 82, y: 466, 'font-size': 25 })}
-    ${svgText('Reporting period', { ...body, x: 443, y: 466, 'font-size': 25 })}
-    ${svgText(total, {
-      x: 82, y: 502, 'font-family': fonts.heading, fill: c.seal, 'font-size': view ? Math.min(32, 390 / total.length) : 32, 'font-weight': 800,
-    })}
-    ${svgText(view ? periodText(view.period) : 'Unavailable', {
-      ...body, x: 443, y: 501, fill: c.seal, 'font-size': 28,
-    })}`;
-}
-
-function shipWakeMarkup(shipX, shipY) {
-  const wakeY = shipY + 184;
-  const sternX = shipX + 94;
-  return `<g aria-hidden="true">
-    <path d="M${sternX} ${wakeY}c-26 3-52 1-82 7-16 3-31 2-46 0" fill="none" stroke="${c.cream}" stroke-width="2.4" stroke-linecap="round" opacity=".68"/>
-    <path d="M${sternX - 10} ${wakeY + 7}c-24 4-48 2-74 6" fill="none" stroke="${c.turquoise}" stroke-width="2" stroke-linecap="round" opacity=".55"/>
-    <circle cx="${sternX - 62}" cy="${wakeY - 3}" r="2.1" fill="${c.cream}" opacity=".62"/>
-    <circle cx="${sternX - 94}" cy="${wakeY + 5}" r="1.7" fill="${c.turquoise}" opacity=".55"/>
-    <circle cx="${sternX - 118}" cy="${wakeY + 1}" r="1.4" fill="${c.cream}" opacity=".45"/>
-  </g>`;
-}
-
-function oceanGlintsMarkup() {
-  return `<g aria-hidden="true">
-    <path d="M88 648c44-5 84 4 128-2M390 662c52 5 96-5 148 2M760 651c48-4 88 5 134-1" fill="none" stroke="${c.turquoise}" stroke-width="1.6" stroke-linecap="round" opacity=".32"/>
-    <path d="M210 704c56 4 102-4 156 1M565 712c49-4 94 4 142-1" fill="none" stroke="${c.cream}" stroke-width="1.4" stroke-linecap="round" opacity=".26"/>
-  </g>`;
+    `<rect x="${789 + index * 21}" y="269" width="16" height="17" rx="3" fill="${color}"/>`).join('');
+  const total = view ? formatNumber(view.totalContributions) + ' contributions' : 'Total unavailable';
+  return svgText(total, { ...label, x: 84, y: 287, 'font-size': 25 }) +
+    svgText('Less', { ...label, x: 778, y: 285, 'text-anchor': 'end' }) + swatches +
+    svgText('More', { ...label, x: 901, y: 285 });
 }
 
 function voyageStyle(animated) {
   if (!animated) return '';
-  const kf = [
-    keyframes('voyage-travel', {
-      '0%': { transform: 'translateX(0px)' },
-      '26.31%': { transform: 'translateX(350px)' },
-      '26.32%': { transform: 'translateX(-980px)' },
-      '100%': { transform: 'translateX(0px)' },
-    }),
-    keyframes('voyage-bob', {
-      '0%, 100%': { transform: 'translateY(0px)' },
-      '25%': { transform: 'translateY(-4px)' },
-      '75%': { transform: 'translateY(3px)' },
-    }),
-    keyframes('voyage-rock', {
-      '0%, 100%': { transform: 'rotate(0deg)' },
-      '30%': { transform: 'rotate(-1.5deg)' },
-      '70%': { transform: 'rotate(1.3deg)' },
-    }),
-    keyframes('voyage-wake', {
-      '0%, 100%': { opacity: '.45', transform: 'translateX(0px) scaleX(0.96)' },
-      '50%': { opacity: '.85', transform: 'translateX(-8px) scaleX(1.06)' },
-    }),
-    keyframes('voyage-glint', {
-      '0%, 100%': { opacity: '.22', transform: 'translateX(0px)' },
-      '50%': { opacity: '.52', transform: 'translateX(12px)' },
-    }),
-  ].join('\n');
+  return motionStyle({
+    animated,
+    keyframesCss: [
+      keyframes('voyage-sail', { '0%': { 'offset-distance': '0%' }, '100%': { 'offset-distance': '100%' } }),
+      keyframes('voyage-rock', {
+        '0%, 100%': { transform: 'translateY(0px) rotate(-3deg)' },
+        '50%': { transform: 'translateY(-3px) rotate(3deg)' },
+      }),
+      keyframes('voyage-ripple', {
+        '0%': { opacity: .12, transform: 'translateX(8px) scale(.65)' },
+        '29%': { opacity: .7 },
+        '100%': { opacity: 0, transform: 'translateX(-27px) scale(1.32)' },
+      }),
+      keyframes('voyage-foam', {
+        '0%, 100%': { opacity: .6, transform: 'scaleX(.92)' },
+        '50%': { opacity: .98, transform: 'scaleX(1.07)' },
+      }),
+      keyframes('voyage-emblem', {
+        '0%, 50%, 86%, 100%': { opacity: 0, transform: 'scale(.79)' },
+        '62%, 68%': { opacity: .84, transform: 'scale(1)' },
+      }),
+      keyframes('voyage-ring', {
+        '0%, 57%': { opacity: 0, transform: 'scale(.45)' },
+        '65%': { opacity: .48 },
+        '85%, 100%': { opacity: 0, transform: 'scale(1.68)' },
+      }),
+    ].join('\n'),
+    rulesCss: `
+      @supports (offset-path: path('M0 0L1 1')) {
+        .voyage-travel { display: inline; offset-path: path('${route}'); offset-anchor: 0px 0px; offset-rotate: auto;
+          animation: voyage-sail ${MOTION_TOKENS.shipVoyage} linear infinite; }
+        .voyage-rest { display: none; }
+      }
+      .voyage-rock { animation: voyage-rock ${MOTION_TOKENS.shipRocking} ${MOTION_TOKENS.easing.gentle} infinite; }
+      .voyage-wake { animation: voyage-foam ${MOTION_TOKENS.shipWake} ease-in-out infinite; }
+      .voyage-ripple { animation: voyage-ripple ${MOTION_TOKENS.shipWake} linear infinite; }
+      .voyage-ripple + .voyage-ripple { animation-delay: -1.5s; }
+      .voyage-emblem { animation: voyage-emblem ${MOTION_TOKENS.shipVoyage} ease-in-out infinite; }
+      .voyage-ring { animation: voyage-ring ${MOTION_TOKENS.shipVoyage} ease-out infinite; }`,
+    reducedRulesCss: '.voyage-travel, .voyage-reveal { display: none; }',
+  });
+}
 
-  const rules = `
-    .voyage-travel { animation: voyage-travel ${MOTION_TOKENS.shipVoyage} ${MOTION_TOKENS.easing.linear} infinite; }
-    .voyage-bob { animation: voyage-bob 3.8s ${MOTION_TOKENS.easing.gentle} infinite; }
-    .voyage-rock { animation: voyage-rock ${MOTION_TOKENS.shipRocking} ${MOTION_TOKENS.easing.gentle} infinite; }
-    .voyage-wake { animation: voyage-wake ${MOTION_TOKENS.shipWake} ${MOTION_TOKENS.easing.gentle} infinite; }
-    .voyage-glint { animation: voyage-glint 9s ${MOTION_TOKENS.easing.gentle} infinite; }
-  `;
-  const reduced = `
-    .voyage-travel, .voyage-bob, .voyage-rock, .voyage-glint { transform: none !important; opacity: 1 !important; }
-    .voyage-wake { opacity: 0.6 !important; transform: none !important; }
-  `;
-  return motionStyle({ animated: true, keyframesCss: kf, rulesCss: rules, reducedRulesCss: reduced });
+function voyage(animated) {
+  const ship = '<use href="#voyage-ship-art"/>';
+  const rest = `<g class="voyage-rest" transform="translate(330 220)">${ship}
+    <path d="M-27 4q-21 8-46 7m58-3q-31 12-74 10" stroke="${c.turquoise}" opacity=".6"
+      stroke-width="2" stroke-linecap="round" fill="none"/></g>`;
+  if (!animated) return rest;
+  const wake = `<path d="M-24 4C-45 9-57 7-76 14s-48-1-70 9m123-16c-23 8-40 18-71 15s-38 5-62 7
+    M-26 3q-18 0-34 9m-22 9q-13 4-27 3" stroke="url(#wake-foam)" stroke-width="2.6"
+    stroke-linecap="round" fill="none"/>`;
+  const ripple = x => motionLayer('voyage-ripple', `<ellipse cx="${x}" cy="14" rx="12" ry="3.5"
+    stroke="${c.turquoise}" stroke-width="1.8" fill="none"/>`, { attrs: { opacity: 0 } });
+  return rest + `<g aria-hidden="true" class="voyage-travel" data-motion="voyage-travel" display="none">
+    ${motionLayer('voyage-wake', wake)}${ripple(-38)}${ripple(-62)}
+    ${motionLayer('voyage-rock', ship)}
+  </g>
+  <g class="voyage-reveal" transform="translate(641 191)" aria-hidden="true">
+    ${motionLayer('voyage-ring', `<ellipse rx="39" ry="22" fill="none" stroke="${c.turquoise}" stroke-width="1.6"/>`, { attrs: { opacity: 0 } })}
+    ${motionLayer('voyage-emblem', compassRose(0, 0, 1.12), { attrs: { opacity: 0 } })}
+  </g>`;
 }
 
 export function renderContributionLog(artwork, view, { animated = false } = {}) {
-  const shipX = view ? 650 : 621;
-  const shipY = view ? 497 : 489;
-  const shipW = 320;
-  const shipH = 213;
-  const shipArtwork = sailingShip(artwork.ship, shipX, shipY, shipW, shipH);
-
-  const shipContent = animated
-    ? clippedGroup('voyage-ocean-clip', motionLayer('voyage-travel', [
-        motionLayer('voyage-wake', shipWakeMarkup(shipX, shipY), { origin: `${shipX + 94}px ${shipY + 184}px` }),
-        motionLayer('voyage-bob', pivotLayer('voyage-rock', shipX + 165, shipY + 158, shipArtwork)),
-      ].join('')))
-    : shipArtwork;
-
-  const glints = animated ? motionLayer('voyage-glint', oceanGlintsMarkup()) : '';
-
+  // The square derivative is cropped to the visible ship and shared by both poses.
+  const ship = artworkImage(artwork['profile-ship'], { x: -35, y: -67, width: 76, height: 76 });
   return svgDocument({
-    id: 'contribution-log',
-    title: 'Contribution Log',
+    id: 'contribution-log', title: 'The Grand Voyage', height, style: voyageStyle(animated),
     description: view
-      ? `${formatNumber(view.totalContributions)} GitHub contributions, ${periodText(view.period)}. The Sunday-first UTC calendar uses crimson levels for 0, 1 to 3, 4 to 7, 8 to 11, and 12 or more contributions.`
-      : 'The GitHub contribution calendar, total and reporting period are pending. The navigator’s ship sails below the log.',
-    height,
-    style: voyageStyle(animated),
-    defs: ropeDefinition + inkDefinition + gridBackground() +
-      clipPathDef('voyage-ocean-clip', '<rect x="18" y="490" width="964" height="250"/>') +
-      linearGradient('voyage-blend', [
-        ['0%', c.deep, 1], ['100%', c.deep, 0],
-      ], { x2: '0%', y2: '100%' }),
+      ? `${formatNumber(view.totalContributions)} contributions from ${formatUtcDate(view.period.startDate)} through ${formatUtcDate(view.period.endDate)} UTC. Sunday-first GitHub contribution calendar with a miniature ship and a five-level intensity legend.`
+      : 'GitHub contribution data is pending. The navigator’s ship waits on the contribution ocean.',
+    defs: oceanDefinition('voyage-sea') +
+      clipPathDef(clipId, '<rect x="84" y="105" width="868" height="147" rx="4"/>') +
+      `<g id="voyage-ship-art">${ship}</g>` +
+      (animated ? linearGradient('wake-foam', [['0%', c.turquoise, 0], ['44%', c.turquoise, .48], ['100%', c.cream, .95]]) : ''),
     layers: [
-      layer('ocean', `<rect width="1000" height="${height}" fill="${c.deep}"/>
-        ${artworkImage(artwork.ocean, { y: 412, width: CANVAS_WIDTH, height: CANVAS_WIDTH / 3 })}
-        <rect y="411" width="1000" height="143" fill="url(#voyage-blend)"/>${glints}`),
-      layer('paper', logPaper(artwork.parchment, 85, 455)),
+      layer('water', `<rect width="1000" height="${height}" fill="url(#voyage-sea)"/>
+        <rect x="13" y="10" width="974" height="290" rx="30" fill="none" stroke="${c.turquoise}" stroke-opacity=".7" stroke-width="2"/>
+        <path d="M30 43q18-24 62-22t111-3m581 270q63-12 121-5t64-21"
+          fill="none" stroke="${c.turquoise}" opacity=".45" stroke-width="1.5"/>
+        <rect x="84" y="104" width="868" height="148" rx="5" fill="${c.deep}" opacity=".75"/>`),
+      layer('heading', heading('THE GRAND VOYAGE', 500, 57) + compassRose(218, 43, .62) + compassRose(782, 43, .62)),
       layer('calendar', calendar(view)),
-      layer('legend', legend()),
-      layer('reporting', reporting(view)),
-      layer('route', navigationPath('M137 689C279 633 449 699 668 681') + compassRose(154, 606, 1.21)),
-      layer('ship', shipContent),
-      layer('framing', frameRopes(height) + logHeading('Contribution Log', 31)),
+      layer('voyage', clippedGroup(clipId, voyage(animated))),
+      layer('legend', legend(view)),
     ],
   });
 }

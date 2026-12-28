@@ -8,7 +8,7 @@ export function renderProfilePreview(headline, readme) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="../">
-  <title>${title} — P04 preview</title>
+  <title>${title} — P04.5 preview</title>
   <style>
     :root { color-scheme: dark; --bg: #0d1117; --fg: #e6edf3; --panel: #161b22; --border: #30363d; }
     [data-theme="light"] { color-scheme: light; --bg: #ffffff; --fg: #1f2328; --panel: #f6f8fa; --border: #d0d7de; }
@@ -53,7 +53,8 @@ export function renderProfilePreview(headline, readme) {
     </label>
     <label>Motion
       <select id="motion-select">
-        <option value="animated" selected>Animated</option>
+        <option value="system" selected>Follow system</option>
+        <option value="animated">Normal motion</option>
         <option value="static">Static fallback</option>
       </select>
     </label>
@@ -70,13 +71,9 @@ ${readme}  </main>
       root.dataset.theme = e.target.value;
     });
     document.getElementById('motion-select').addEventListener('change', (e) => {
-      const staticMode = e.target.value === 'static';
-      for (const pic of main.querySelectorAll('picture')) {
-        const img = pic.querySelector('img');
-        const src = pic.querySelector('source');
-        if (!img || !src) continue;
-        if (!img.dataset.animatedSrc) img.dataset.animatedSrc = img.getAttribute('src');
-        img.setAttribute('src', staticMode ? src.getAttribute('srcset') : img.dataset.animatedSrc);
+      const media = { system: '(prefers-reduced-motion: reduce)', animated: 'not all', static: 'all' };
+      for (const source of main.querySelectorAll('picture source')) {
+        source.media = media[e.target.value];
       }
     });
   </script>

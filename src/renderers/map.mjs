@@ -1,117 +1,97 @@
+import iconPaths from '../../assets/grand-line/icons/simple-icons.json' with { type: 'json' };
 import { artworkImage } from './artwork.mjs';
 import { abhiix0Emblem } from './emblem.mjs';
-import { frameRopes, logHeading } from './log-style.mjs';
-import { keyframes, MOTION_TOKENS, motionLayer, motionStyle, pivotLayer } from './motion.mjs';
-import { chartDefinition, compassRose, navigationPath, ropeDefinition } from './primitives.mjs';
-import { layer, linearGradient, svgDocument, svgText } from './svg.mjs';
-import { THEME } from './theme.mjs';
+import { keyframes, MOTION_TOKENS, motionLayer, motionStyle } from './motion.mjs';
+import { c, flourish, heading, oceanDefinition, sans, serif } from './nautical.mjs';
+import { escapeXml, layer, svgDocument, svgText } from './svg.mjs';
 
-const { colors: c, fonts } = THEME;
-const height = 1405;
-const stops = [
-  { id: 'east-blue', side: 'port', y: 256 },
-  { id: 'water-7', side: 'starboard', y: 486 },
-  { id: 'enies-lobby', side: 'port', y: 719 },
-  { id: 'egghead', side: 'starboard', y: 949 },
-  { id: 'wano', side: 'port', y: 1189 },
-];
-const route = 'M240 255C290 365 641 344 746 478S451 639 242 717 644 823 746 932 453 1083 247 1184';
+const art = {
+  languages: 'east-blue', frontend: 'water-7', backend: 'enies-lobby',
+  'ai-agents': 'egghead', 'systems-devops': 'wano',
+};
+const brandColors = {
+  python: '#88CEF1', typescript: '#8FC8FF', javascript: '#F3D984', react: '#91E3F2',
+  html5: '#FFAA87', css3: '#9CC4FF', fastapi: '#88DCC5', 'node-js': '#A9DC92',
+  postgresql: '#A5C5EB', supabase: '#84E7B6', tauri: '#F2D187', docker: '#80C8FA',
+  git: '#FFAD8D', 'github-actions': '#A4C8FF', 'cloudflare-pages': '#FFBB87',
+  uv: '#E2B8ED', pytest: '#AADAFF', ruff: '#FFDB91', pypi: '#F4D58B',
+};
 
-function wrapTechnologies(technologies) {
-  const lines = [''];
-  for (const { name } of technologies) {
-    const line = lines.at(-1);
-    const withName = line ? line + ' · ' + name : name;
-    if (line && withName.length > 26) lines.push(name);
-    else lines[lines.length - 1] = withName;
-  }
-  return lines;
+const original = {
+  sql: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v13c0 4 16 4 16 0V5M4 11c0 4 16 4 16 0"/>',
+  alembic: '<path d="M9 3h6m-5 0v7L5 19q-1 2 2 2h10q3 0 2-2l-5-9V3M8 15h8"/>',
+  mcp: '<path d="m9 12 6-6a4 4 0 0 1 6 6l-4 4m-2-4-6 6a4 4 0 0 1-6-6l4-4"/>',
+  'llm-apis': '<path d="M7 5 2 12l5 7m10-14 5 7-5 7m-3-15-4 16"/>',
+  'ai-agents': '<rect x="3" y="7" width="18" height="14" rx="3"/><path d="M12 3v4m-4 5v3m8-3v3m-8 3h8"/>',
+  typer: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 8 4 4-4 4m7 0h5"/>',
+  rich: '<path d="M3 19V13a9 9 0 1 1 18 0v6M7 19v-6a5 5 0 1 1 10 0v6m-6 0v-5h2v5"/>',
+  unittest: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/>',
+};
+
+function icon(id, x, y) {
+  const path = Object.hasOwn(iconPaths, id) ? iconPaths[id] : null;
+  const glyph = Object.hasOwn(original, id) ? original[id] : '<path d="M5 5h14v14H5Z"/>';
+  const color = Object.hasOwn(brandColors, id) ? brandColors[id] : c.cream;
+  const markup = path && /^[Mm][\d.a-zA-Z\s,\-+]+$/.test(path)
+    ? `<path d="${path}" fill="${color}"/>`
+    : `<g fill="none" stroke="${color}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">${glyph}</g>`;
+  return `<g transform="translate(${x} ${y}) scale(1.12)" aria-hidden="true" data-tech-icon="${escapeXml(id)}">${markup}</g>`;
 }
 
-function mapLabels({ island, domain, technologies, side, y }) {
-  const x = side === 'port' ? 526 : 78;
-  const tech = wrapTechnologies(technologies);
-  const lineHeight = Math.min(36, 152 / tech.length);
-  return [
-    svgText(island, { x, y: y - 52, 'font-family': fonts.heading, 'font-size': 52, 'font-weight': 800, fill: c.cream }),
-    svgText(domain, { x, y: y - 12, 'font-family': fonts.body, 'font-size': 28, 'font-weight': 800, fill: c.turquoise }),
-    `<path d="M${x} ${y + 5}h118" stroke="${c.gold}" stroke-opacity=".63" stroke-width="2"/>`,
-    ...tech.map((line, index) => svgText(line, {
-      x, y: y + 43 + lineHeight * index, 'font-family': fonts.body, 'font-size': Math.min(30, lineHeight),
-      'font-weight': 600, fill: c.cream,
-    })),
-  ].join('');
+const span = value => [...value].reduce((sum, glyph) =>
+  sum + (/[MW&]/.test(glyph) ? .94 : /[ilIj .]/.test(glyph) ? .32 : .62), 0);
+
+function categoryGroup(artwork, { id, domain, technologies }, x, y, rowHeight) {
+  const illustration = Object.hasOwn(art, id)
+    ? artworkImage(artwork['profile-' + art[id]], { x: 362, y: -10, width: 90, height: 62 })
+    : abhiix0Emblem(410, 20, .83);
+  const entries = technologies.map(({ id: technology, name }, index) => {
+    const left = index % 2 * 232;
+    const baseline = 72 + Math.floor(index / 2) * 33;
+    return icon(technology, left, baseline - 23) + svgText(name, {
+      ...sans, x: left + 35, y: baseline, fill: c.cream, 'font-weight': 620,
+      'font-size': Math.min(28, 192 / span(name)),
+    });
+  }).join('');
+  return `<g transform="translate(${x} ${y})" data-category="${escapeXml(id)}">
+    ${illustration}
+    ${svgText(domain, { ...serif, x: 0, y: 26, fill: c.cream, 'font-size': Math.min(34, 351 / span(domain)) })}
+    <path d="M0 40h344M0 ${rowHeight - 8}h444" stroke="${c.turquoise}" stroke-opacity=".28"/>
+    ${entries}
+  </g>`;
 }
 
-function mapStyle(animated) {
-  if (!animated) return '';
-  const kf = [
-    keyframes('map-route-flow', {
-      '0%': { 'stroke-dashoffset': '0' },
-      '100%': { 'stroke-dashoffset': '-168' },
-    }),
-    keyframes('map-compass-drift', {
-      '0%, 100%': { transform: 'rotate(0deg)' },
-      '35%': { transform: 'rotate(6deg)' },
-      '70%': { transform: 'rotate(-5deg)' },
-    }),
-  ].join('\n');
-  const rules = `
-    .map-route-flow { animation: map-route-flow ${MOTION_TOKENS.mapRoute} ${MOTION_TOKENS.easing.linear} infinite; }
-    .map-compass-drift { animation: map-compass-drift ${MOTION_TOKENS.compassDrift} ${MOTION_TOKENS.easing.gentle} infinite; }
-  `;
-  const reduced = `
-    .map-route-flow { stroke-dashoffset: 0 !important; opacity: 0.45 !important; }
-    .map-compass-drift { transform: none !important; }
-  `;
-  return motionStyle({ animated: true, keyframesCss: kf, rulesCss: rules, reducedRulesCss: reduced });
+export function techDescription(categories) {
+  return categories.map(({ domain, technologies }) =>
+    `${domain}: ${technologies.map(({ name }) => name).join(', ')}`).join('. ') + '.';
 }
 
 export function renderGrandLineMap(artwork, categories, { animated = false } = {}) {
-  const islands = stops.map((stop) => {
-    const category = categories.find(({ id }) => id === stop.id);
-    if (!category) throw new TypeError('The Grand Line Map requires ' + stop.id);
-    return { ...category, ...stop };
+  const rows = [];
+  let y = 77;
+  for (let index = 0; index < categories.length; index += 2) {
+    const pair = categories.slice(index, index + 2);
+    const rowHeight = 60 + 33 * Math.ceil(Math.max(...pair.map(cat => cat.technologies.length)) / 2);
+    rows.push(...pair.map((category, side) => categoryGroup(artwork, category, 38 + side * 480, y, rowHeight)));
+    y += rowHeight;
+  }
+  const height = y + 12;
+  const style = motionStyle({
+    animated,
+    keyframesCss: keyframes('stack-glimmer', {
+      '0%, 100%': { opacity: .52 }, '50%': { opacity: 1 },
+    }),
+    rulesCss: `.stack-glimmer { animation: stack-glimmer ${MOTION_TOKENS.stackGlint} ease-in-out infinite; }`,
   });
-
-  const routeFlow = animated
-    ? motionLayer('map-route-flow', `<path aria-hidden="true" d="${route}" fill="none" stroke="${c.gold}" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="14 28" opacity=".68"/>`)
-    : '';
-  const topCompass = animated
-    ? pivotLayer('map-compass-drift', 909, 118, compassRose(909, 118, 1.28))
-    : compassRose(909, 118, 1.28);
-  const bottomCompass = animated
-    ? pivotLayer('map-compass-drift', 100, 1332, compassRose(100, 1332, 1.07))
-    : compassRose(100, 1332, 1.07);
-
   return svgDocument({
-    id: 'grand-line-map',
-    title: 'Grand Line Map',
-    description: islands.map(({ island, domain, technologies }) =>
-      island + ', ' + domain + ': ' + technologies.map(({ name }) => name).join(', ')
-    ).join('. ') + '.',
-    height,
-    style: mapStyle(animated),
-    defs: ropeDefinition + chartDefinition + linearGradient('map-water', [
-      ['0%', c.navy], ['25%', c.navy], ['61%', '#113E58'], ['100%', c.deep],
-    ], { x2: '0%', y2: '100%' }) + linearGradient('map-ocean-tint', [
-      ['0%', c.navy, .63], ['62%', c.navy, .71], ['100%', c.navy, 1],
-    ], { x2: '0%', y2: '100%' }),
+    id: 'grand-line-map', title: 'Tech Stack', description: techDescription(categories), height, style,
+    defs: oceanDefinition('stack-water'),
     layers: [
-      layer('ocean', `
-        <rect width="1000" height="${height}" fill="url(#map-water)"/>
-        ${artworkImage(artwork.ocean, { width: 1000, height: 1000 / 3 })}
-        <rect width="1000" height="334" fill="url(#map-ocean-tint)"/>
-        <rect x="18" y="9" width="964" height="1387" fill="url(#chart-grid)" opacity=".62"/>
-        <path d="M18 9v1387M982 9v1387" stroke="${c.gold}" stroke-opacity=".35" stroke-width="2"/>
-        <path d="M28 378c154 31 295-20 453-3s304 40 490 9M28 810c154 31 295-20 453-3s304 40 490 9M28 1294c121 18 171 17 293 0" fill="none" stroke="${c.turquoise}" stroke-opacity=".23" stroke-width="2"/>
-      `),
-      layer('routes', navigationPath(route) + routeFlow + topCompass + bottomCompass + abhiix0Emblem(900, 1332, 0.92, { variant: 'compass' })),
-      layer('islands', islands.map(({ id, side, y }) => artworkImage(artwork[id], {
-        x: side === 'port' ? 61 : 562, y: y - 124, width: 377, height: 246,
-      })).join('')),
-      layer('labels', islands.map(mapLabels).join('')),
-      layer('framing', frameRopes(height) + logHeading('Grand Line Map', 32)),
+      layer('water', `<rect width="1000" height="${height}" fill="url(#stack-water)"/>
+        <path d="M500 79v${height - 98}" stroke="${c.turquoise}" stroke-opacity=".27"/>`),
+      layer('heading', heading('TECH STACK', 500, 52) +
+        motionLayer('stack-glimmer', flourish(294, 42) + flourish(706, 42))),
+      layer('categories', rows.join('')),
     ],
   });
 }

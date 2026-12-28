@@ -1,136 +1,95 @@
-import { formatNumber, formatUtcDate, roundedLanguageShares } from '../snapshot-view.mjs';
-import { frameRopes, logHeading, logPaper } from './log-style.mjs';
+import { formatNumber, roundedLanguageShares } from '../snapshot-view.mjs';
 import { clipPathDef, clippedGroup, keyframes, MOTION_TOKENS, motionStyle, pivotLayer } from './motion.mjs';
-import { compassRose, inkDefinition, ropeDefinition } from './primitives.mjs';
-import { escapeXml, layer, svgDocument, svgPattern, svgText } from './svg.mjs';
-import { THEME } from './theme.mjs';
+import { c, centered, flourish, heading, paperDefinition, paperPanel, sans, serif } from './nautical.mjs';
+import { escapeXml, layer, svgDocument, svgText } from './svg.mjs';
 
-const { colors: c, fonts } = THEME;
-const height = 719;
-const bar = { x: 83, y: 453, width: 834, height: 31 };
-const byteColors = ['#8D322F', '#21678E', '#2D726D', '#AC7028', '#655477', '#684B38'];
+const height = 421;
+const bar = { x: 50, y: 292, width: 900, height: 24 };
+const byteColors = ['#295C77', '#448B90', '#796D91', '#A37737', '#678250', '#9D6D62'];
 const metrics = [
-  { key: 'totalContributions', label: 'Annual contributions', x: 205, y: 153 },
-  { key: 'activeDays', label: 'Active contribution days', x: 500, y: 153 },
-  { key: 'longestStreak', label: 'Longest streak', x: 795, y: 153 },
-  { key: 'repositoryCount', label: 'Original public repositories', x: 291, y: 270 },
-  { key: 'stars', label: 'Repository stars', x: 709, y: 270 },
+  { key: 'totalContributions', label: 'Annual contributions', x: 180, y: 79 },
+  { key: 'activeDays', label: 'Active contribution days', x: 500, y: 79 },
+  { key: 'longestStreak', label: 'Longest streak', x: 820, y: 79 },
+  { key: 'repositoryCount', label: 'Original public repositories', x: 272, y: 166 },
+  { key: 'stars', label: 'Repository stars', x: 728, y: 166 },
 ];
-const body = { 'font-family': fonts.body, fill: c.ink };
-const centered = { 'text-anchor': 'middle' };
+const body = { ...sans, fill: c.navy, 'font-weight': 650 };
 
 function metricLedger(view) {
-  const labels = metrics.map(({ key, label, x, y }) => {
-    const value = view ? formatNumber(view[key]) : 'Unavailable';
-    return svgText(label, {
-      ...body, ...centered, x, y, 'font-size': 25, 'font-weight': 700,
-    }) + svgText(value, {
-      ...centered, x, y: y + 53, fill: c.seal, 'font-family': fonts.heading,
-      'font-size': view ? Math.min(53, (y === 270 ? 500 : 420) / value.length) : 36, 'font-weight': 800,
-    });
-  }).join('');
+  return `<path d="M50 155H950M50 242H950M341 76v68m318-68v68M500 167v64"
+    fill="none" stroke="${c.wood}" stroke-opacity=".35"/>` +
+    metrics.map(({ key, label, x, y }) => {
+      const value = view ? formatNumber(view[key]) : 'Unavailable';
+      return svgText(value, { ...serif, ...centered, x, y: y + 36, fill: c.navy,
+        'font-size': view ? Math.min(48, 450 / value.length) : 34 }) +
+        svgText(label, { ...body, ...centered, x, y: y + 66, 'font-size': 25 });
+    }).join('');
+}
 
-  return `<path d="M83 114H917M83 230H917M83 347H917M352.5 121v103M647.5 121v103M500 238v103"
-    fill="none" stroke="${c.wood}" stroke-width="1.4" stroke-opacity=".48"/>` + labels;
+export function captainDescription(view) {
+  if (!view) {
+    return 'Annual contributions, active contribution days, longest streak, original public repositories, repository stars and language distribution are unavailable.';
+  }
+  const values = metrics.map(({ key, label }) => `${label}: ${formatNumber(view[key])}`).join('. ');
+  const shares = roundedLanguageShares(view.languages);
+  const languages = view.languages.map(({ name }, index) => `${name} ${percent(shares[index])}`).join(', ');
+  return `${values}. Streak and active days use UTC contribution dates. Repository counts and stars cover owned public source repositories. ` +
+    (languages ? `Language distribution by repository bytes: ${languages}.` : 'No repository language bytes detected.');
 }
 
 function percent(tenths) {
   return (tenths / 10).toFixed(1).replace(/\.0$/, '') + '%';
 }
 
-function languageLedger(view, shares, animated) {
-  const heading = svgText('Language distribution', {
-    ...centered, x: 500, y: 391, fill: c.seal,
-    'font-family': fonts.heading, 'font-size': 41, 'font-weight': 800,
-  }) + svgText('Share of repository language bytes', {
-    ...body, ...centered, x: 500, y: 429, 'font-size': 26, 'font-weight': 650,
-  });
-
+function languageLedger(view, animated) {
+  const label = heading('Language Distribution', 500, 278, c.navy, 30);
+  const base = `<rect x="${bar.x}" y="${bar.y}" width="${bar.width}" height="${bar.height}" rx="8"
+    fill="${c.navy}" fill-opacity=".12"/>`;
   if (!view?.languages.length) {
-    const status = view ? 'No repository language bytes detected' : 'Language data unavailable';
-    return heading + `<rect x="${bar.x}" y="${bar.y}" width="${bar.width}" height="${bar.height}" rx="5"
-      fill="url(#empty-language-bar)" stroke="${c.wood}" stroke-opacity=".8"/>
-      ${svgText(status, {
-        ...body, ...centered, x: 500, y: 541, 'font-size': 31, 'font-weight': 750,
-      })}
-      <path d="M83 574H917M83 616H917M83 658H917" stroke="${c.wood}" stroke-opacity=".25" stroke-dasharray="3 6"/>`;
+    return label + base + svgText(view ? 'No repository language bytes detected' : 'Language data unavailable',
+      { ...body, ...centered, x: 500, y: 368, 'font-size': 30 });
   }
 
   let start = 0;
-  const barSegments = view.languages.map(({ name, fraction, color }, index) => {
+  const segments = view.languages.map(({ name, fraction }, index) => {
     const left = bar.x + start * bar.width;
     start += fraction;
     const right = index === view.languages.length - 1 ? bar.x + bar.width : bar.x + start * bar.width;
     return `<rect data-language="${escapeXml(name)}" x="${left.toFixed(3)}" y="${bar.y}" width="${(right - left).toFixed(3)}"
-      height="${bar.height}" fill="${color ?? byteColors[index]}"/>`;
+      height="${bar.height}" fill="${byteColors[index]}"/>`;
   }).join('');
-  const barMarkup = animated
-    ? clippedGroup('language-bar-clip', pivotLayer('captain-bar-reveal', bar.x, bar.y, barSegments))
-    : barSegments;
-  const legend = view.languages.map(({ name, color }, index) => {
-    const x = index % 2 === 0 ? 87 : 519;
-    const y = 539 + Math.floor(index / 2) * 51;
-    const label = [...name];
-    const display = label.length > 22 ? label.slice(0, 21).join('') + '…' : name;
-    const units = [...display].reduce((sum, glyph) => sum + (/[MW\p{Script=Han}]/u.test(glyph) ? 1 : .7), 0);
-    return `<circle cx="${x + 10}" cy="${y - 8}" r="9" fill="${color ?? byteColors[index]}" stroke="${c.ink}" stroke-width="1"/>
-      ${svgText(display, { ...body, x: x + 32, y, 'font-size': Math.min(28, 256 / units), 'font-weight': 650 })}
-      ${svgText(percent(shares[index]), {
-        ...body, x: x + 383, y, 'font-size': 26, 'font-weight': 750, 'text-anchor': 'end',
-      })}`;
+  const revealed = animated ? pivotLayer('captain-bar-reveal', bar.x, bar.y, segments) : segments;
+  const shares = roundedLanguageShares(view.languages);
+  const legend = view.languages.map(({ name }, index) => {
+    const x = 52 + index % 3 * 302;
+    const y = 352 + Math.floor(index / 3) * 37;
+    const glyphs = [...name];
+    const display = glyphs.length > 22 ? glyphs.slice(0, 21).join('') + '…' : name;
+    const units = [...display].reduce((sum, glyph) => sum + (/[MW\p{Script=Han}]/u.test(glyph) ? 1 : .61), 0);
+    return `<circle cx="${x + 8}" cy="${y - 8}" r="7" fill="${byteColors[index]}"/>` +
+      svgText(display, { ...body, x: x + 24, y, 'font-size': Math.min(27, 195 / units) }) +
+      svgText(percent(shares[index]), { ...body, x: x + 279, y, 'text-anchor': 'end', 'font-size': 26 });
   }).join('');
-
-  return heading + `<path d="M83 507H917" stroke="${c.wood}" stroke-opacity=".34"/>
-    ${barMarkup}${legend}`;
+  return label + base + clippedGroup('language-bar-clip', revealed) + legend;
 }
 
-function captainStyle(animated) {
-  if (!animated) return '';
-  const kf = keyframes('captain-bar-reveal', {
-    '0%': { transform: 'scaleX(0.02)' },
-    '100%': { transform: 'scaleX(1)' },
-  });
-  const rules = `
-    .captain-bar-reveal { animation: captain-bar-reveal ${MOTION_TOKENS.languageReveal} ${MOTION_TOKENS.easing.reveal} 1 forwards; }
-  `;
-  const reduced = `
-    .captain-bar-reveal { transform: none !important; }
-  `;
-  return motionStyle({ animated: true, keyframesCss: kf, rulesCss: rules, reducedRulesCss: reduced });
-}
-
-export function renderCaptainLog(artwork, view, { animated = false } = {}) {
-  const shares = view ? roundedLanguageShares(view.languages) : [];
-  const refreshed = view?.fetchedAt ? 'Refreshed ' + formatUtcDate(view.fetchedAt.slice(0, 10)) + ' UTC' : null;
-  const description = view
-    ? metrics.map(({ key, label }) => label + ': ' + formatNumber(view[key])).join('. ') +
-      (view.languages.length > 0
-        ? '. Repository language bytes: ' + view.languages.map(({ name }, index) => name + ' ' + percent(shares[index])).join(', ') + '.'
-        : '. No repository language bytes detected.')
-    : 'Annual contributions, active contribution days, longest streak, original public repositories, repository stars and language distribution are unavailable until GitHub data is integrated.';
-
+export function renderCaptainLog(_artwork, view, { animated = false } = {}) {
   return svgDocument({
-    id: 'captains-log',
-    title: "Captain's Log",
-    description: refreshed ? description + ' ' + refreshed + '.' : description,
-    height,
-    style: captainStyle(animated && Boolean(view?.languages.length)),
-    defs: ropeDefinition + inkDefinition +
-      clipPathDef('language-bar-clip', `<rect x="${bar.x}" y="${bar.y}" width="${bar.width}" height="${bar.height}" rx="4"/>`) +
-      svgPattern('empty-language-bar', 12, 12, `
-      <path d="M0 0H12V12H0Z" fill="${c.parchment}"/>
-      <path d="M-2 2 2-2M0 12 12 0m-2 14 4-4" stroke="${c.wood}" stroke-opacity=".29" stroke-width="2"/>
-    `),
+    id: 'captains-log', title: "Captain's Log", description: captainDescription(view), height,
+    defs: paperDefinition() + clipPathDef('language-bar-clip',
+      `<rect x="${bar.x}" y="${bar.y}" width="${bar.width}" height="${bar.height}" rx="8"/>`),
+    style: motionStyle({
+      animated,
+      keyframesCss: keyframes('captain-bar-reveal', {
+        '0%': { transform: 'scaleX(0)' }, '100%': { transform: 'scaleX(1)' },
+      }),
+      rulesCss: `.captain-bar-reveal { animation: captain-bar-reveal ${MOTION_TOKENS.languageReveal} ${MOTION_TOKENS.easing.reveal} both; }`,
+    }),
     layers: [
-      layer('frame', `<rect width="1000" height="${height}" fill="${c.deep}"/>${frameRopes(height)}`),
-      layer('paper', logPaper(artwork.parchment, 88, 604)),
+      layer('paper', paperPanel(height)),
+      layer('heading', heading('CAPTAIN’S LOG', 500, 62, c.navy) + flourish(253, 48, c.wood) + flourish(747, 48, c.wood)),
       layer('metrics', metricLedger(view)),
-      layer('language-distribution', languageLedger(view, shares, animated)),
-      layer('heading', logHeading("Captain's Log", 31) + (refreshed
-        ? compassRose(138, 661, .48) + svgText(refreshed, {
-          ...body, ...centered, x: 500, y: 666, 'font-size': 24, 'font-weight': 700,
-        })
-        : compassRose(500, 672, .62))),
+      layer('languages', languageLedger(view, animated)),
     ],
   });
 }

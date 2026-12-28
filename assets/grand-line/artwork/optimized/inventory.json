@@ -16,6 +16,16 @@
         "id": "hero",
         "alpha": false,
         "quality": 90
+      },
+      {
+        "file": "optimized/profile-hero.webp",
+        "width": 1620,
+        "height": 540,
+        "bytes": 366972,
+        "sha256": "6f3bd0ce0a652cde3182589c7f928afadba07b3c56d9133b01888f7b773de672",
+        "id": "profile-hero",
+        "alpha": false,
+        "quality": 89
       }
     ]
   },
@@ -36,6 +46,22 @@
         "id": "sunset",
         "alpha": false,
         "quality": 90
+      },
+      {
+        "file": "optimized/profile-sunset.webp",
+        "width": 1470,
+        "height": 265,
+        "bytes": 94066,
+        "sha256": "dc50506119b93c471ccd8645fe17f56c0add9348042bf1b61055e75dca4a878f",
+        "id": "profile-sunset",
+        "alpha": false,
+        "quality": 88,
+        "crop": [
+          700,
+          341,
+          2170,
+          606
+        ]
       }
     ]
   },
@@ -56,6 +82,16 @@
         "id": "portrait",
         "alpha": false,
         "quality": 89
+      },
+      {
+        "file": "optimized/profile-portrait.webp",
+        "width": 420,
+        "height": 560,
+        "bytes": 123472,
+        "sha256": "802d5735fb7ce669bc36edf05a0c0fa6db718f2aefdb261a639754875cfb630d",
+        "id": "profile-portrait",
+        "alpha": false,
+        "quality": 87
       }
     ]
   },
@@ -76,6 +112,22 @@
         "id": "ship",
         "alpha": true,
         "quality": 89
+      },
+      {
+        "file": "optimized/profile-ship.webp",
+        "width": 216,
+        "height": 215,
+        "bytes": 31304,
+        "sha256": "1c046d4300b948c88e964586747b8840880bd17c9b1f9013236ad7c6e50fccd9",
+        "id": "profile-ship",
+        "alpha": true,
+        "quality": 91,
+        "crop": [
+          258,
+          5,
+          1272,
+          1014
+        ]
       }
     ]
   },
@@ -144,6 +196,22 @@
         ]
       },
       {
+        "file": "optimized/profile-east-blue.webp",
+        "width": 144,
+        "height": 125,
+        "bytes": 13576,
+        "sha256": "5444358d29f3fd3bfc1f3af2ae75c5104b60478e5f1fadd2be8890c3ffd61566",
+        "id": "profile-east-blue",
+        "alpha": true,
+        "quality": 86,
+        "crop": [
+          0,
+          36,
+          513,
+          481
+        ]
+      },
+      {
         "file": "optimized/water-7.webp",
         "width": 513,
         "height": 452,
@@ -152,6 +220,22 @@
         "id": "water-7",
         "alpha": true,
         "quality": 90,
+        "crop": [
+          513,
+          31,
+          1026,
+          483
+        ]
+      },
+      {
+        "file": "optimized/profile-water-7.webp",
+        "width": 142,
+        "height": 125,
+        "bytes": 12344,
+        "sha256": "4ab0f2661b22eb908618c4bb8a64ea7ac7f305ed158dea5b3fa87ab34e4b20f5",
+        "id": "profile-water-7",
+        "alpha": true,
+        "quality": 86,
         "crop": [
           513,
           31,
@@ -176,6 +260,22 @@
         ]
       },
       {
+        "file": "optimized/profile-enies-lobby.webp",
+        "width": 132,
+        "height": 125,
+        "bytes": 11352,
+        "sha256": "fa242bf17900de1353d3e2e10e549504c3206210464611ac978f75865772544e",
+        "id": "profile-enies-lobby",
+        "alpha": true,
+        "quality": 86,
+        "crop": [
+          1026,
+          2,
+          1536,
+          486
+        ]
+      },
+      {
         "file": "optimized/egghead.webp",
         "width": 560,
         "height": 448,
@@ -192,6 +292,22 @@
         ]
       },
       {
+        "file": "optimized/profile-egghead.webp",
+        "width": 156,
+        "height": 125,
+        "bytes": 13138,
+        "sha256": "69db66e76ee4baeef70a121a8a8b90b39dc99237d2b67bdffa920d5d2e5c10f8",
+        "id": "profile-egghead",
+        "alpha": true,
+        "quality": 86,
+        "crop": [
+          98,
+          495,
+          729,
+          1000
+        ]
+      },
+      {
         "file": "optimized/wano.webp",
         "width": 560,
         "height": 415,
@@ -200,6 +316,22 @@
         "id": "wano",
         "alpha": true,
         "quality": 90,
+        "crop": [
+          788,
+          511,
+          1453,
+          1004
+        ]
+      },
+      {
+        "file": "optimized/profile-wano.webp",
+        "width": 169,
+        "height": 125,
+        "bytes": 15792,
+        "sha256": "64ef7eea003047a98d90e00500c7aaefe061b47763258596ce5eaaacca62e44f",
+        "id": "profile-wano",
+        "alpha": true,
+        "quality": 86,
         "crop": [
           788,
           511,
