@@ -38,8 +38,8 @@ function icon(id, x, y) {
   return `<g transform="translate(${x} ${y}) scale(1.12)" aria-hidden="true" data-tech-icon="${escapeXml(id)}">${markup}</g>`;
 }
 
-const span = value => [...value].reduce((sum, glyph) =>
-  sum + (/[MW&]/.test(glyph) ? .94 : /[ilIj .]/.test(glyph) ? .32 : .62), 0);
+const span = (value, ordinary = .62) => [...value].reduce((sum, glyph) =>
+  sum + (/[MW&]/.test(glyph) ? .94 : /[ilIj .]/.test(glyph) ? .32 : ordinary), 0);
 
 function categoryGroup(artwork, { id, domain, technologies }, x, y, rowHeight) {
   const illustration = Object.hasOwn(art, id)
@@ -47,10 +47,11 @@ function categoryGroup(artwork, { id, domain, technologies }, x, y, rowHeight) {
     : abhiix0Emblem(410, 20, .83);
   const entries = technologies.map(({ id: technology, name }, index) => {
     const left = index % 2 * 232;
-    const baseline = 72 + Math.floor(index / 2) * 33;
-    return icon(technology, left, baseline - 23) + svgText(name, {
-      ...sans, x: left + 35, y: baseline, fill: c.cream, 'font-weight': 620,
-      'font-size': Math.min(28, 192 / span(name)),
+    const baseline = 73 + Math.floor(index / 2) * 36;
+    const fullRow = index % 2 === 0 && index === technologies.length - 1;
+    return icon(technology, left, baseline - 24) + svgText(name, {
+      ...sans, x: left + 33, y: baseline, fill: c.cream, 'font-weight': 620,
+      'font-size': Math.min(32, (fullRow ? 407 : 193) / span(name, .56)),
     });
   }).join('');
   return `<g transform="translate(${x} ${y})" data-category="${escapeXml(id)}">
@@ -71,7 +72,7 @@ export function renderGrandLineMap(artwork, categories, { animated = false } = {
   let y = 77;
   for (let index = 0; index < categories.length; index += 2) {
     const pair = categories.slice(index, index + 2);
-    const rowHeight = 60 + 33 * Math.ceil(Math.max(...pair.map(cat => cat.technologies.length)) / 2);
+    const rowHeight = 60 + 36 * Math.ceil(Math.max(...pair.map(cat => cat.technologies.length)) / 2);
     rows.push(...pair.map((category, side) => categoryGroup(artwork, category, 38 + side * 480, y, rowHeight)));
     y += rowHeight;
   }

@@ -9,15 +9,21 @@
   52% { opacity: 1; transform: rotate(1deg) scale(1.025); }
   100% { opacity: 1; transform: none; }
 }
-@keyframes wanted-ink {
+@keyframes wanted-impression {
   0%, 31% { opacity: 0; transform: scale(.82); }
   38% { opacity: 0.4; }
   72%, 100% { opacity: 0; transform: scale(1.46); }
 }
+@keyframes wanted-impact {
+  0%, 31%, 63%, 100% { opacity: 0; }
+  36% { opacity: 0.54; transform: scale(.92); }
+  57% { opacity: 0.08; transform: scale(1.12); }
+}
 
 @media (prefers-reduced-motion: no-preference) {
 .wanted-stamp { animation: wanted-stamp 1.2s ease-out both; }
-      .wanted-ink { animation: wanted-ink 1.2s ease-out both; }
+      .wanted-ink { animation: wanted-impression 1.2s ease-out both; }
+      .wanted-impact { animation: wanted-impact 1.2s ease-out both; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -56,5 +62,6 @@
     <circle r="8.2" fill="#792B24" stroke="#E5AF39" stroke-width="2.2"/>
     <circle r="4.2" fill="none" stroke="#E5AF39" stroke-width="1.5"/>
     <circle r="1.8" fill="#FFF0CE"/>
-  </g></g></g></g>
+  </g></g><g class="wanted-impact" data-motion="wanted-impact" opacity="0"><path fill="none" stroke="#C72D32" stroke-width="2"
+            stroke-linecap="round" d="m-44-22-7-4m44-24-1-7m44 27 6-5m-2 59 6 4m-51 17-1 6m-39-28-5 4"/></g></g></g>
 </svg>

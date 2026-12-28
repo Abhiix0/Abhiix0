@@ -47,13 +47,19 @@ test('the clipped voyage preserves each validated day, position and intensity ac
   ]);
   for (const mode of ['animated', 'static']) {
     const svg = assets.get(mode + '/contribution-log.svg');
-    const cells = [...svg.matchAll(/<rect x="([^"]+)" y="([^"]+)" width="[^"]+" height="18.3" rx="3" fill="([^"]+)"><title>(\d{4}-\d{2}-\d{2}): (\d+)<\/title>/g)];
+    const cells = [...svg.matchAll(/<rect x="([^"]+)" y="([^"]+)" width="[^"]+" height="18.3" rx="3" fill-opacity="0.91" fill="([^"]+)"><title>(\d{4}-\d{2}-\d{2}): (\d+)<\/title>/g)];
     assert.equal(cells.length, 365);
     assert.deepEqual(cells.map((match) => match.slice(1)), rows);
     assert.match(svg, /data-layer="voyage"><g clip-path="url\(#voyage-ocean-clip\)"/);
     assert.match(svg, /class="voyage-rest"/);
     assert.equal(svg.includes('data-motion="voyage-travel"'), mode === 'animated');
     assert.equal(svg.includes('voyage-emblem'), mode === 'animated');
+    if (mode === 'animated') {
+      assert.match(svg, /@supports \(offset-path:[\s\S]+\.voyage-discovery[^}]+animation/);
+      assert.match(svg, /data-layer="underwater"[\s\S]+data-layer="calendar"/);
+    } else {
+      assert.doesNotMatch(svg, /voyage-shadow|voyage-discovery|voyage-needle/);
+    }
     assert.match(svg, />Less<\/text>[\s\S]*>More<\/text>/);
   }
 });

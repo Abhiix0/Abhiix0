@@ -8,7 +8,7 @@ export function renderProfilePreview(headline, readme) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="../">
-  <title>${title} — P04.5 preview</title>
+  <title>${title} — profile preview</title>
   <style>
     :root { color-scheme: dark; --bg: #0d1117; --fg: #e6edf3; --panel: #161b22; --border: #30363d; }
     [data-theme="light"] { color-scheme: light; --bg: #ffffff; --fg: #1f2328; --panel: #f6f8fa; --border: #d0d7de; }

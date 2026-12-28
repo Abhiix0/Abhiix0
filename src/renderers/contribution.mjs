@@ -10,7 +10,7 @@ const grid = { x: 84, y: 105, width: 868, stepY: 21 };
 const clipId = 'voyage-ocean-clip';
 const intensity = ['#203E53', '#345D72', '#467F91', '#72B8BA', '#B5DDD5'];
 // Anchored to the hull. Both ends clear the clipping window, including the full wake.
-const route = 'M-50 223 C65 224 151 236 254 204 S408 163 518 203 S663 230 766 182 S963 195 1110 214';
+const route = 'M-50 209 C65 209 151 229 254 207 S408 171 518 205 S663 226 766 193 S963 201 1145 211';
 const label = { ...sans, fill: c.cream, 'font-size': 21, 'font-weight': 600 };
 
 function calendar(view) {
@@ -28,7 +28,7 @@ function calendar(view) {
   const days = view.calendar.days.map(({ date, count, column, row }) => {
     const attrs = svgAttributes({
       x: (grid.x + column * stepX).toFixed(3), y: grid.y + row * grid.stepY,
-      width: (stepX - 2.4).toFixed(3), height: 18.3, rx: 3, fill: intensity[contributionIntensity(count)],
+      width: (stepX - 2.4).toFixed(3), height: 18.3, rx: 3, 'fill-opacity': .91, fill: intensity[contributionIntensity(count)],
     });
     return `<rect ${attrs}><title>${date}: ${count}</title></rect>`;
   }).join('');
@@ -64,13 +64,31 @@ function voyageStyle(animated) {
         '50%': { opacity: .98, transform: 'scaleX(1.07)' },
       }),
       keyframes('voyage-emblem', {
-        '0%, 50%, 86%, 100%': { opacity: 0, transform: 'scale(.79)' },
-        '62%, 68%': { opacity: .84, transform: 'scale(1)' },
+        '0%, 49%, 89%, 100%': { opacity: 0 },
+        '59%, 76%': { opacity: .88 },
+      }),
+      keyframes('voyage-needle', {
+        '0%, 50%, 100%': { transform: 'rotate(-43deg)' },
+        '56%': { transform: 'rotate(-10deg)' },
+        '60%': { transform: 'rotate(7deg)' },
+        '64%, 77%': { transform: 'rotate(0deg)' },
+        '87%': { transform: 'rotate(-19deg)' },
+      }),
+      keyframes('voyage-discovery', {
+        '0%, 60%': { opacity: 0, 'stroke-dashoffset': 1 },
+        '64%': { opacity: .82 },
+        '74%, 77%': { opacity: .95, 'stroke-dashoffset': 0 },
+        '87%, 100%': { opacity: 0, 'stroke-dashoffset': 0 },
       }),
       keyframes('voyage-ring', {
-        '0%, 57%': { opacity: 0, transform: 'scale(.45)' },
-        '65%': { opacity: .48 },
-        '85%, 100%': { opacity: 0, transform: 'scale(1.68)' },
+        '0%, 62%': { opacity: 0, transform: 'scale(.55)' },
+        '67%': { opacity: .48 },
+        '88%, 100%': { opacity: 0, transform: 'scale(1.68)' },
+      }),
+      keyframes('voyage-shadow', {
+        '0%, 36%': { opacity: 0, transform: 'translate(0, 3px)' },
+        '46%, 51%': { opacity: .48 },
+        '61%, 100%': { opacity: 0, transform: 'translate(190px, -11px)' },
       }),
     ].join('\n'),
     rulesCss: `
@@ -78,15 +96,42 @@ function voyageStyle(animated) {
         .voyage-travel { display: inline; offset-path: path('${route}'); offset-anchor: 0px 0px; offset-rotate: auto;
           animation: voyage-sail ${MOTION_TOKENS.shipVoyage} linear infinite; }
         .voyage-rest { display: none; }
-      }
-      .voyage-rock { animation: voyage-rock ${MOTION_TOKENS.shipRocking} ${MOTION_TOKENS.easing.gentle} infinite; }
-      .voyage-wake { animation: voyage-foam ${MOTION_TOKENS.shipWake} ease-in-out infinite; }
-      .voyage-ripple { animation: voyage-ripple ${MOTION_TOKENS.shipWake} linear infinite; }
-      .voyage-ripple + .voyage-ripple { animation-delay: -1.5s; }
-      .voyage-emblem { animation: voyage-emblem ${MOTION_TOKENS.shipVoyage} ease-in-out infinite; }
-      .voyage-ring { animation: voyage-ring ${MOTION_TOKENS.shipVoyage} ease-out infinite; }`,
-    reducedRulesCss: '.voyage-travel, .voyage-reveal { display: none; }',
+        .voyage-rock { animation: voyage-rock ${MOTION_TOKENS.shipRocking} ${MOTION_TOKENS.easing.gentle} infinite; }
+        .voyage-wake { animation: voyage-foam ${MOTION_TOKENS.shipWake} ease-in-out infinite; }
+        .voyage-ripple { animation: voyage-ripple ${MOTION_TOKENS.shipWake} linear infinite; }
+        .voyage-ripple + .voyage-ripple { animation-delay: -1.5s; }
+        .voyage-emblem { animation: voyage-emblem ${MOTION_TOKENS.shipVoyage} ease-in-out infinite; }
+        .voyage-needle { animation: voyage-needle ${MOTION_TOKENS.shipVoyage} ease-in-out infinite; }
+        .voyage-discovery { animation: voyage-discovery ${MOTION_TOKENS.shipVoyage} linear infinite; }
+        .voyage-ring { animation: voyage-ring ${MOTION_TOKENS.shipVoyage} ease-out infinite; }
+        .voyage-shadow { animation: voyage-shadow ${MOTION_TOKENS.shipVoyage} linear infinite; }
+      }`,
+    reducedRulesCss: '.voyage-travel, .voyage-reveal, .voyage-shadow { display: none; }',
   });
+}
+
+function discovery() {
+  return `<g class="voyage-reveal" transform="translate(652 199)" aria-hidden="true">
+    ${motionLayer('voyage-ring', `<ellipse rx="43" ry="24" fill="none" stroke="${c.turquoise}" stroke-width="1.5"/>`, { attrs: { opacity: 0 } })}
+    ${motionLayer('voyage-emblem', `
+      <circle r="25" fill="${c.deep}" fill-opacity=".28" stroke="${c.turquoise}" stroke-width="1.4"/>
+      <path d="M0-30v9m0 42v9m-30-30h9m42 0h9M-15-15l4 4m22 22 4 4m0-30-4 4m-22 22-4 4"
+        fill="none" stroke="${c.gold}" stroke-width="1.5" stroke-linecap="round"/>
+      ${motionLayer('voyage-needle', `<path d="M0-20 5 0 0 20-5 0Z" fill="${c.cream}" stroke="${c.deep}"/>
+        <path d="M0 0v20L-5 0Z" fill="${c.ocean}"/><circle r="2.8" fill="${c.gold}"/>`)}
+    `, { attrs: { opacity: 0 } })}
+    ${motionLayer('voyage-discovery', `
+      <path d="M-42 12q14 3 21-8C-10-19 14-26 24-11c13 21-4 39-23 35-13-2-21-13-19-23"
+        pathLength="1" fill="none" stroke="${c.gold}" stroke-width="2.3" stroke-linecap="round"
+        stroke-dasharray="1" stroke-dashoffset="1"/>
+    `, { attrs: { opacity: 0 } })}
+  </g>`;
+}
+
+function oceanEncounter() {
+  return clippedGroup(clipId, motionLayer('voyage-shadow',
+    '<path d="M355 193q22-15 53-10l16-13 12 10q28 3 50 19-29 13-53 8l-13 12-8-13q-37 3-57-6l-20 8 7-12-9-11Z"/>',
+    { attrs: { 'aria-hidden': 'true', fill: '#65B1B2', opacity: 0 } }));
 }
 
 function voyage(animated) {
@@ -103,11 +148,7 @@ function voyage(animated) {
   return rest + `<g aria-hidden="true" class="voyage-travel" data-motion="voyage-travel" display="none">
     ${motionLayer('voyage-wake', wake)}${ripple(-38)}${ripple(-62)}
     ${motionLayer('voyage-rock', ship)}
-  </g>
-  <g class="voyage-reveal" transform="translate(641 191)" aria-hidden="true">
-    ${motionLayer('voyage-ring', `<ellipse rx="39" ry="22" fill="none" stroke="${c.turquoise}" stroke-width="1.6"/>`, { attrs: { opacity: 0 } })}
-    ${motionLayer('voyage-emblem', compassRose(0, 0, 1.12), { attrs: { opacity: 0 } })}
-  </g>`;
+  </g>${discovery()}`;
 }
 
 export function renderContributionLog(artwork, view, { animated = false } = {}) {
@@ -129,6 +170,7 @@ export function renderContributionLog(artwork, view, { animated = false } = {}) 
           fill="none" stroke="${c.turquoise}" opacity=".45" stroke-width="1.5"/>
         <rect x="84" y="104" width="868" height="148" rx="5" fill="${c.deep}" opacity=".75"/>`),
       layer('heading', heading('THE GRAND VOYAGE', 500, 57) + compassRose(218, 43, .62) + compassRose(782, 43, .62)),
+      ...(animated && view ? [layer('underwater', oceanEncounter())] : []),
       layer('calendar', calendar(view)),
       layer('voyage', clippedGroup(clipId, voyage(animated))),
       layer('legend', legend(view)),

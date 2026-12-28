@@ -70,14 +70,20 @@ function wantedStyle(animated) {
         '52%': { opacity: 1, transform: 'rotate(1deg) scale(1.025)' },
         '100%': { opacity: 1, transform: 'none' },
       }),
-      keyframes('wanted-ink', {
+      keyframes('wanted-impression', {
         '0%, 31%': { opacity: 0, transform: 'scale(.82)' },
         '38%': { opacity: .4 },
         '72%, 100%': { opacity: 0, transform: 'scale(1.46)' },
       }),
+      keyframes('wanted-impact', {
+        '0%, 31%, 63%, 100%': { opacity: 0 },
+        '36%': { opacity: .54, transform: 'scale(.92)' },
+        '57%': { opacity: .08, transform: 'scale(1.12)' },
+      }),
     ].join('\n'),
     rulesCss: `.wanted-stamp { animation: wanted-stamp ${MOTION_TOKENS.wantedStamp} ease-out both; }
-      .wanted-ink { animation: wanted-ink ${MOTION_TOKENS.wantedStamp} ease-out both; }`,
+      .wanted-ink { animation: wanted-impression ${MOTION_TOKENS.wantedStamp} ease-out both; }
+      .wanted-impact { animation: wanted-impact ${MOTION_TOKENS.wantedStamp} ease-out both; }`,
   });
 }
 
@@ -105,7 +111,10 @@ export function renderWanted(profile, artwork, bounty, { animated = false } = {}
       ].join('')),
       layer('seal', `<g transform="translate(907 143)">${animated
         ? motionLayer('wanted-ink', `<circle r="40" fill="none" stroke="${c.crimson}" stroke-width="2" stroke-dasharray="1 5"/>`, { attrs: { opacity: 0 } }) +
-          motionLayer('wanted-stamp', emblem)
+          motionLayer('wanted-stamp', emblem) +
+          motionLayer('wanted-impact', `<path fill="none" stroke="${c.crimson}" stroke-width="2"
+            stroke-linecap="round" d="m-44-22-7-4m44-24-1-7m44 27 6-5m-2 59 6 4m-51 17-1 6m-39-28-5 4"/>`,
+          { attrs: { opacity: 0 } })
         : emblem}</g>`),
     ],
   });
