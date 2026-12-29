@@ -55,7 +55,6 @@ export function validateProfile(profile) {
     requireText(profile[field], 'profile.' + field);
   }
 
-  if (profile.biography !== undefined) requireText(profile.biography, 'profile.biography');
   if (profile.publishReadme !== undefined && typeof profile.publishReadme !== 'boolean') {
     throw new TypeError('profile.publishReadme must be a boolean when configured');
   }

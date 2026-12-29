@@ -1,26 +1,7 @@
-import { artworkImage } from './artwork.mjs';
 import { linearGradient, svgPattern } from './svg.mjs';
 import { THEME } from './theme.mjs';
 
 const { colors: c } = THEME;
-
-export const ropeDefinition = svgPattern('rope', 16, 9, `
-  <path d="M0 1H16V8H0Z" fill="${c.wood}"/>
-  <path d="M-5 9 3 1M3 9 11 1M11 9 19 1" stroke="${c.gold}" stroke-width="5"/>
-  <path d="M-6 8 2 0M2 8 10 0M10 8 18 0" stroke="${c.cream}" stroke-opacity=".55"/>
-`);
-
-export function ropeBorder(width, y, x = 0) {
-  return `<g aria-hidden="true">
-  <path d="M${x} ${y + 4.5}h${width}" stroke="${c.ink}" stroke-width="13"/>
-  <rect x="${x}" y="${y}" width="${width}" height="9" fill="url(#rope)"/>
-</g>`;
-}
-
-export const chartDefinition = svgPattern('chart-grid', 42, 42, `
-  <path d="M0 42V0H42" fill="none" stroke="${c.turquoise}" stroke-opacity=".18"/>
-  <circle cx="0" cy="0" r="1.7" fill="${c.gold}" fill-opacity=".45"/>
-`);
 
 export const inkDefinition = svgPattern('ink-grain', 19, 17, `
   <path d="M2 5 5 4M13 10 15 9M7 16l2-1" fill="none" stroke="${c.wood}" stroke-opacity=".24"/>
@@ -50,14 +31,6 @@ export function woodenSign() {
   </g>`;
 }
 
-export function ribbon(x, y, width) {
-  return `<g transform="translate(${x} ${y})" aria-hidden="true">
-    <path d="M10 6H0L11 21 0 37h${width}l-11-16 11-15h-10Z" fill="${c.ink}" stroke="${c.gold}" stroke-width="1.5"/>
-    <path d="M13 2h${width - 26}v37H13Z" fill="${c.seal}" stroke="${c.gold}" stroke-width="1.5"/>
-    <path d="M19 6h${width - 38}m-${width - 38} 29h${width - 38}" fill="none" stroke="${c.parchment}" stroke-opacity=".32"/>
-  </g>`;
-}
-
 export function compassRose(x, y, scale = 1) {
   return `<g transform="translate(${x} ${y}) scale(${scale})" aria-hidden="true">
     <circle r="23" fill="none" stroke="${c.gold}" stroke-width="1.2"/>
@@ -67,32 +40,4 @@ export function compassRose(x, y, scale = 1) {
     <path d="M0-28V0L28 0 5-5ZM0 28V0H-28l23 5Z" fill="${c.cream}"/>
     <circle r="3.5" fill="${c.seal}"/>
   </g>`;
-}
-
-export function pirateFlag(x, y) {
-  return `<g transform="translate(${x} ${y})" aria-hidden="true">
-    <path d="M4 4v73" stroke="${c.ink}" stroke-width="8"/><path d="M4 4v73" stroke="${c.gold}" stroke-width="3"/>
-    <path d="M7 10C36-1 62 21 94 10L86 28l8 12C63 49 35 27 7 39Z" fill="${c.seal}" stroke="${c.ink}" stroke-width="2"/>
-    <path d="M10 14C40 5 62 25 87 14" fill="none" stroke="${c.gold}" stroke-width="1.5"/>
-    ${compassRose(46, 25, .41)}
-  </g>`;
-}
-
-export function navigationPath(path) {
-  return `<path aria-hidden="true" d="${path}" fill="none" stroke="${c.parchment}" stroke-width="2" stroke-linecap="round" stroke-dasharray="1.5 8" opacity=".7"/>`;
-}
-
-export function oceanWaves(y, width, { x = 0, fill = c.navy, glint = c.turquoise } = {}) {
-  return `<svg aria-hidden="true" x="${x}" y="${y}" width="${width}" height="36" viewBox="0 0 1000 36" preserveAspectRatio="none">
-    <path d="M0 17Q84 4 162 18T331 19 492 15 656 21 842 14 1000 15V36H0Z" fill="${fill}"/>
-    <path d="M0 22Q84 9 162 23T331 24 492 20 656 26 842 19 1000 20" fill="none" stroke="${glint}" stroke-opacity=".76" stroke-width="1.7"/>
-  </svg>`;
-}
-
-export function parchmentPanel(image) {
-  return artworkImage(image, { x: 24, y: 47, width: 952, height: 318 });
-}
-
-export function sailingShip(image, x, y, width, height) {
-  return artworkImage(image, { x, y, width, height });
 }

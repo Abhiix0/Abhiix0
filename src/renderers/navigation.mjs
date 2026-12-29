@@ -18,23 +18,22 @@ const signIcons = {
   email: `<path d="M59 61h37v26H59Zm2 2 16 13 17-13" fill="none" stroke="${c.gold}" stroke-width="3" stroke-linejoin="round"/>`,
 };
 
-export function renderNavigationSign({ id, label }, { joined = false, compact = false } = {}) {
+export function renderNavigationSign({ id, label }) {
   return svgDocument({
     id: `nav-${id}`,
     title: label,
     description: `${label} navigation sign on a wooden plank.`,
     width: TILE_WIDTH,
-    height: compact ? 86 : 146,
+    height: 86,
     defs: woodDefinitions,
     layers: [
-      ...(joined ? [layer('deck', `
-        <rect width="500" height="${compact ? 86 : 146}" fill="${compact ? NAUTICAL_COLORS.navy : c.deep}"/>${compact ? '' : `
-        <path d="M0 8h500M0 137h500" stroke="${c.gold}" stroke-opacity=".23"/>`}
-      `)] : []),
-      layer('wood', `${compact ? `<g transform="translate(1 -6) scale(.996 .66)">${woodenSign()}</g>` : woodenSign()}<g aria-hidden="true"${compact ? ' transform="translate(0 -32)"' : ''}>${signIcons[id]}</g>`),
+      layer('deck', `
+        <rect width="500" height="86" fill="${NAUTICAL_COLORS.navy}"/>
+      `),
+      layer('wood', `<g transform="translate(1 -6) scale(.996 .66)">${woodenSign()}</g><g aria-hidden="true" transform="translate(0 -32)">${signIcons[id]}</g>`),
       layer('typography', svgText(label, {
-        x: 131, y: compact ? 55 : 94, fill: c.cream, 'font-family': fonts.heading, 'font-weight': 800,
-        'font-size': compact ? 38 : 45, stroke: c.ink, 'stroke-width': 1.5, 'paint-order': 'stroke fill',
+        x: 131, y: 55, fill: c.cream, 'font-family': fonts.heading, 'font-weight': 800,
+        'font-size': 38, stroke: c.ink, 'stroke-width': 1.5, 'paint-order': 'stroke fill',
       })),
     ],
   });

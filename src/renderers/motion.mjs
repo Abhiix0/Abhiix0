@@ -13,8 +13,6 @@ export const MOTION_TOKENS = Object.freeze({
   footerGlints: '12s',
   easing: Object.freeze({
     gentle: 'cubic-bezier(0.45, 0.05, 0.55, 0.95)',
-    linear: 'linear',
-    stamp: 'cubic-bezier(0.22, 1, 0.36, 1)',
     reveal: 'cubic-bezier(0.16, 1, 0.3, 1)',
   }),
 });
@@ -50,15 +48,12 @@ export function motionStyle({ animated = true, keyframesCss = '', rulesCss = '',
   return parts.join('\n\n');
 }
 
-export function motionLayer(name, markup, { origin, attrs = {} } = {}) {
+export function motionLayer(name, markup, { attrs = {} } = {}) {
   const attributes = {
     class: name,
     'data-motion': name,
     ...attrs,
   };
-  if (origin) {
-    attributes.style = `transform-origin: ${origin};`;
-  }
   return `<g ${svgAttributes(attributes)}>${markup}</g>`;
 }
 

@@ -45,7 +45,7 @@ export function composeProfile(profile, artwork, snapshot) {
   const wanted = addMotion('wanted', (opts) => renderWanted(profile, artwork, bounty, opts),
     `Wanted, dead or alive: ${profile.displayName}. ${bounty === null ? 'Fictional contribution-based bounty pending GitHub data.' : 'Fictional contribution-based bounty: ฿ ' + bounty.toLocaleString('en-US') + '.'}`);
   const signs = navigation.map((sign) => addStatic(
-    `static/p02/navigation/${sign.id}.svg`, renderNavigationSign(sign, { joined: true, compact: true }),
+    `static/p02/navigation/${sign.id}.svg`, renderNavigationSign(sign),
     sign.label, navigationHref(profile.links, sign.id),
   ));
   const contribution = addMotion('contribution-log', (opts) => renderContributionLog(artwork, view, opts),
