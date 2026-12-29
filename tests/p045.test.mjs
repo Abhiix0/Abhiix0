@@ -4,7 +4,7 @@ import { loadProfile, loadSnapshot } from '../src/config.mjs';
 import { composeProfile } from '../src/profile-composition.mjs';
 import { loadArtwork } from '../src/renderers/artwork.mjs';
 import { renderWanted } from '../src/renderers/bounty.mjs';
-import { contributionIntensity, roundedLanguageShares, summarizeSnapshot } from '../src/snapshot-view.mjs';
+import { contributionIntensity, formatNumber, roundedLanguageShares, summarizeSnapshot } from '../src/snapshot-view.mjs';
 
 const inputs = Promise.all([loadProfile(), loadArtwork(), loadSnapshot('Abhiix0')]);
 const approved = [
@@ -39,7 +39,7 @@ test('the candidate removes obsolete copy and retains a stable, exact wanted not
 test('the clipped voyage preserves each validated day, position and intensity across variants', async () => {
   const [profile, artwork, snapshot] = await inputs;
   const { assets } = composeProfile(profile, artwork, snapshot);
-  const { calendar } = summarizeSnapshot(snapshot);
+  const { calendar, totalContributions } = summarizeSnapshot(snapshot);
   const colors = ['#154550', '#22656b', '#237f83', '#34acac', '#75e4d5'];
   const columns = calendar.days.at(-1).column + 1;
   const rows = calendar.days.map(({ date, count, column, row }) => [
@@ -61,7 +61,7 @@ test('the clipped voyage preserves each validated day, position and intensity ac
     } else {
       assert.doesNotMatch(svg, /voyage-shadow|voyage-discovery|voyage-needle/);
     }
-    assert.match(svg, />2,470 contributions</);
+    assert.ok(svg.includes(`>${formatNumber(totalContributions)} contributions<`), 'Visible total should match the ready snapshot');
   }
 });
 
