@@ -1,0 +1,152 @@
+{
+  "pack": "ABHIIX0 Inventor Captain",
+  "version": 1,
+  "files": [
+    {
+      "path": "artwork/hero-character.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 2596662,
+      "sha256": "477d81069670956b87fc59255a9c0094507e53be4aeae04f5d2e89b2f2d844f7",
+      "usage": "Hero: waist-up Inventor Captain, red coat, cyan ribbon, mechanical compass in hand.",
+      "alpha_bounds": [
+        0,
+        1,
+        1518,
+        1024
+      ],
+      "has_transparency": true
+    },
+    {
+      "path": "artwork/wanted-portrait.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "bytes": 1871245,
+      "sha256": "2c95a6bc8f877153fe99cfb717c16ef3683bb031daec9c3954498f53961f4927",
+      "usage": "Wanted: laughing portrait of the same captain, to clip into the poster photo area.",
+      "alpha_bounds": [
+        45,
+        28,
+        1190,
+        1240
+      ],
+      "has_transparency": true
+    },
+    {
+      "path": "artwork/wanted-parchment.png",
+      "width": 1860,
+      "height": 846,
+      "mode": "RGBA",
+      "bytes": 2548110,
+      "sha256": "10c93b726473973ba92fd13a85e8a6435b0ecb0ce855b4f2ae32b7151272a26a",
+      "usage": "Wanted: blank curled parchment, separate from portrait and text.",
+      "alpha_bounds": [
+        19,
+        20,
+        1831,
+        820
+      ],
+      "has_transparency": true
+    },
+    {
+      "path": "artwork/voyage-ship.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 2074430,
+      "sha256": "bd066aa003ae5d4299e02d1b04f3bcfcc8a1a14eab85c6f086232e7515c1273e",
+      "usage": "Grand Voyage: ship silhouette with illustrated sail, ready to travel across contribution cells.",
+      "alpha_bounds": [
+        0,
+        15,
+        1526,
+        1024
+      ],
+      "has_transparency": true
+    },
+    {
+      "path": "artwork/code-jolly-roger.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "bytes": 461836,
+      "sha256": "b6ed1434bc7b95dd3ebc7d4ed81fcae7af9ffae10c2c9bd1c5203e5c4b935be6",
+      "usage": "Standalone black inventor-crew emblem: skull, drafting compass and brackets. Use on light surfaces.",
+      "alpha_bounds": [
+        39,
+        19,
+        1238,
+        1228
+      ],
+      "has_transparency": true
+    },
+    {
+      "path": "artwork/route-compiler.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "bytes": 1541879,
+      "sha256": "9878168f35520178a14dbb2e030ed3e0c39181cb9c63fdc731ec9dedce5b90e0",
+      "usage": "Optional standalone brass-and-cyan compass, without a dial needle. Add a separate vector needle if used.",
+      "alpha_bounds": [
+        23,
+        15,
+        1240,
+        1254
+      ],
+      "has_transparency": true
+    },
+    {
+      "path": "artwork/ship-flag.png",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "bytes": 812904,
+      "sha256": "87fe8536a6f6032f88fca4bfa8fb0a5c7618af18ed6fa6146e28989577c93bfc",
+      "usage": "Separate red pennant; attach at mast and transform around the attachment point.",
+      "alpha_bounds": [
+        23,
+        17,
+        2118,
+        724
+      ],
+      "has_transparency": true
+    },
+    {
+      "path": "artwork/wooden-plank.png",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "bytes": 1772368,
+      "sha256": "3a257e3d2f6c28f44ac7aa1bca02bff986f785713f2e264690ab717dc172ef40",
+      "usage": "Blank reusable wooden social-link surface with brass rivets and cyan brush marks.",
+      "alpha_bounds": [
+        26,
+        0,
+        2140,
+        700
+      ],
+      "has_transparency": true
+    },
+    {
+      "path": "references/approved-profile-design.png",
+      "width": 916,
+      "height": 1717,
+      "mode": "RGB",
+      "bytes": 2385101,
+      "sha256": "b1b1c693ec1ddfb29c0e891e14e725af7127e28825e25879868c98b708ae42b3",
+      "usage": "Approved reference composition; layout and palette only. Never embed as the README."
+    },
+    {
+      "path": "references/approved-character-sheet.png",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB",
+      "bytes": 2726164,
+      "sha256": "3aae40bd3c938941cb3abf5c3acea1d3250770143710f0660ffe3723caea0e56",
+      "usage": "Original approved character reference; identity, clothing, hair, accessories and linework."
+    }
+  ]
+}
