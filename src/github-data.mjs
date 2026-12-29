@@ -101,11 +101,14 @@ async function repositoryLanguages(request, repo, login) {
   return edges.map(({ size, node }) => ({ name: node.name, bytes: size, color: node.color }));
 }
 
-export async function collectGithubSnapshot(request, username, now = () => new Date()) {
+export async function collectGithubSnapshot(request, username, now = () => new Date(), { closedPeriod = false } = {}) {
   const started = now();
-  const period = reportingPeriod(started);
+  const cutoff = closedPeriod
+    ? new Date(Date.parse(started.toISOString().slice(0, 10) + 'T00:00:00Z') - 1)
+    : started;
+  const period = reportingPeriod(cutoff);
   const user = account(await request(calendarQuery, {
-    login: username, from: period.startDate + 'T00:00:00.000Z', to: started.toISOString(),
+    login: username, from: period.startDate + 'T00:00:00.000Z', to: cutoff.toISOString(),
   }), username);
   const calendar = user.contributionsCollection?.contributionCalendar;
   expect(Array.isArray(calendar?.weeks) && nonnegativeInteger(calendar.totalContributions), 'returned an invalid contribution calendar');

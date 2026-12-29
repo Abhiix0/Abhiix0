@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { loadProfile, loadSnapshot } from './config.mjs';
 import { githubToken, createGithubClient } from './github-client.mjs';
 import { collectGithubSnapshot } from './github-data.mjs';
@@ -83,8 +84,11 @@ export function productionDataToken(env = process.env) {
   return token;
 }
 
-export async function refreshProfile({ profile, artwork, request, now, publish }) {
-  const snapshot = await collectGithubSnapshot(request, profile.githubUsername, now);
+export async function refreshProfile({ profile, artwork, request, now, publish, closedPeriod, previous }) {
+  const collected = await collectGithubSnapshot(request, profile.githubUsername, now, { closedPeriod });
+  // Keep the published timestamp when the validated data and reporting period are identical.
+  const snapshot = previous?.status === 'ready' &&
+    isDeepStrictEqual({ ...collected, fetchedAt: previous.fetchedAt }, previous) ? previous : collected;
   const files = generatedFiles(profile, artwork, snapshot);
   // The snapshot is the last replacement. The same journal covers all outputs.
   files.set('data/github.json', JSON.stringify(snapshot, null, 2) + '\n');
@@ -105,9 +109,13 @@ export async function runProfileCommand(root, command) {
       if (production && profile.publishReadme !== true) {
         throw new Error('Production cutover is disabled in config/profile.json.');
       }
-      const token = production ? productionDataToken() : await githubToken();
-      const artwork = await loadArtwork();
-      const { snapshot, changed } = await refreshProfile({ profile, artwork, request: createGithubClient({ token }), publish });
+      const token = production || process.env.PROFILE_DATA_TOKEN !== undefined ? productionDataToken() : await githubToken();
+      const [artwork, previous] = await Promise.all([
+        loadArtwork(), loadSnapshot(profile.githubUsername, join(root, 'data/github.json')),
+      ]);
+      const { snapshot, changed } = await refreshProfile({
+        profile, artwork, previous, closedPeriod: true, request: createGithubClient({ token }), publish,
+      });
       const metric = snapshot.metrics;
       return `Refreshed ${snapshot.username} for ${snapshot.period.startDate} through ${snapshot.period.endDate} UTC. ${metric.totalContributions} contributions, ${metric.repositoryCount} public source repositories, ${metric.stars} stars. Updated ${changed} files.`;
     }

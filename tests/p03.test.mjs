@@ -27,6 +27,25 @@ function calendarFixture(countAt = (index) => index <= 2 || index === 364 ? 5 : 
   }));
 }
 
+test('a closed UTC refresh preserves the actual timestamp and skips identical publications', async (t) => {
+  const root = await workspace(t);
+  const [profile, artwork] = await inputs;
+  const days = calendarFixture().map(day => ({
+    ...day, date: new Date(Date.parse(day.date) - 86_400_000).toISOString().slice(0, 10),
+  }));
+  const { request, calls } = fixtureRequest({ days });
+  const refresh = (clock, previous) => withPublication(root, publish => refreshProfile({
+    profile, artwork, request, now: clock, publish, previous, closedPeriod: true,
+  }));
+  const first = await refresh(now);
+  assert.equal(calls[0][1].to, '2025-01-05T23:59:59.999Z');
+  assert.equal(first.snapshot.period.endDate, '2025-01-05');
+  assert.equal(first.snapshot.fetchedAt, now().toISOString());
+  const second = await refresh(() => new Date('2025-01-06T23:00:00.000Z'), first.snapshot);
+  assert.equal(second.changed, 0);
+  assert.deepEqual(second.snapshot, first.snapshot);
+});
+
 function connection(key, rows, totalCount, endCursor = null, totalSize) {
   return {
     totalCount, [key]: rows, pageInfo: { hasNextPage: endCursor !== null, endCursor },

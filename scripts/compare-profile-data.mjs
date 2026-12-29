@@ -10,10 +10,10 @@ try {
   if (!reference || reference === probe) {
     throw new Error('Use a separate PROFILE_REFERENCE_TOKEN verified for the intended public visibility.');
   }
-  const today = new Date();
-  const closedDay = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()) - 1);
+  const started = new Date();
   const profile = await loadProfile();
-  const read = token => collectGithubSnapshot(createGithubClient({ token }), profile.githubUsername, () => closedDay);
+  const read = token => collectGithubSnapshot(createGithubClient({ token }), profile.githubUsername, () => started,
+    { closedPeriod: true });
   const [expected, actual] = await Promise.all([read(reference), read(probe)]);
   if (!isDeepStrictEqual(expected.contributions, actual.contributions)) {
     throw new Error('Contribution visibility differs between credentials for the same closed UTC period.');
