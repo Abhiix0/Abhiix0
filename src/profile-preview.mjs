@@ -82,8 +82,12 @@ ${readme}  </main>
       history.replaceState(null, '', '#' + moduleSelect.value);
       selectModule(moduleSelect.value);
     });
-    const initial = location.hash.slice(1);
-    if (modules.includes(initial)) selectModule(initial);
+    const syncModule = () => {
+      const id = location.hash.slice(1);
+      selectModule(modules.includes(id) ? id : '');
+    };
+    window.addEventListener('hashchange', syncModule);
+    syncModule();
     const narrowArt = main.querySelector('source[media="(max-width: 600px)"]');
     const motionArt = main.querySelectorAll('source[media="(prefers-reduced-motion: reduce)"]');
     document.getElementById('viewport-select').addEventListener('change', (e) => {
