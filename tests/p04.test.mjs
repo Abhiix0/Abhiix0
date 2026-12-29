@@ -4,8 +4,7 @@ import { loadProfile, loadSnapshot } from '../src/config.mjs';
 import { composeProfile } from '../src/profile-composition.mjs';
 import { generatedFiles, validateReadmeAssets } from '../src/profile-pipeline.mjs';
 import { loadArtwork } from '../src/renderers/artwork.mjs';
-import { abhiix0Emblem } from '../src/renderers/emblem.mjs';
-import { MOTION_TOKENS, keyframes, motionStyle, pivotLayer } from '../src/renderers/motion.mjs';
+import { MOTION_TOKENS, keyframes, motionStyle } from '../src/renderers/motion.mjs';
 import { layer, svgDocument } from '../src/renderers/svg.mjs';
 
 const inputs = Promise.all([
@@ -26,10 +25,6 @@ test('motion primitives validate keyframes, styles, and SVG style security', () 
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.equal(motionStyle({ animated: false, keyframesCss: 'ignored' }), '');
 
-  const pivot = pivotLayer('rock', 100, 200, '<rect width="10" height="10"/>');
-  assert.match(pivot, /transform="translate\(100 200\)"/);
-  assert.match(pivot, /transform="translate\(-100 -200\)"/);
-
   assert.throws(() => svgDocument({
     id: 'bad-style', title: 'T', description: 'D', height: 100,
     style: ']]></style><script>alert(1)</script>', layers: [layer('a', '')],
@@ -39,7 +34,7 @@ test('motion primitives validate keyframes, styles, and SVG style security', () 
 test('animated and static variants preserve identical dimensions, data, and accessibility', async () => {
   const [profile, artwork, snapshot] = await inputs;
   const { assets } = composeProfile(profile, artwork, snapshot);
-  const animatedSections = ['hero', 'wanted', 'contribution-log', 'grand-line-map', 'captains-log', 'footer'];
+  const animatedSections = ['hero', 'wanted', 'contribution-log'];
 
   for (const name of animatedSections) {
     const anim = assets.get(`animated/${name}.svg`);
@@ -60,7 +55,7 @@ test('animated and static variants preserve identical dimensions, data, and acce
 
     assert.match(anim, /@media \(prefers-reduced-motion: reduce\)/, `${name} missing reduced-motion CSS`);
     assert.match(anim, /@media \(prefers-reduced-motion: no-preference\)/, `${name} missing no-preference CSS`);
-    assert.doesNotMatch(stat, /<style>/, `${name} static variant should not embed motion <style>`);
+    assert.doesNotMatch(stat, /animation:|@keyframes/, `${name} static variant should not embed motion <style>`);
   }
 
   // Contribution calendar & voyage integrity
@@ -70,25 +65,12 @@ test('animated and static variants preserve identical dimensions, data, and acce
   assert.equal([...statLog.matchAll(/<title>\d{4}-\d{2}-\d{2}:/g)].length, 365);
   assert.match(animLog, /id="voyage-ocean-clip"/);
   assert.match(animLog, /data-motion="voyage-travel"/);
-  assert.match(animLog, /data-motion="voyage-rock"/);
-  assert.match(animLog, /data-motion="voyage-wake"/);
-
-  // Language bar integrity
-  const animCap = assets.get('animated/captains-log.svg');
-  const statCap = assets.get('static/captains-log.svg');
-  const animLangs = [...animCap.matchAll(/data-language="([^"]+)"/g)].map(([, l]) => l);
-  const statLangs = [...statCap.matchAll(/data-language="([^"]+)"/g)].map(([, l]) => l);
-  assert.deepEqual(animLangs, statLangs);
-
-  // Original ABHIIX0 emblem present in wanted poster & map
-  assert.match(assets.get('animated/wanted.svg'), /data-emblem="abhiix0"/);
-  assert.match(assets.get('animated/grand-line-map.svg'), /data-emblem="abhiix0"/);
-  assert.match(abhiix0Emblem(0, 0, 1), /data-emblem="abhiix0"/);
-
-  // Motion tokens within expected ranges
-  assert.equal(MOTION_TOKENS.shipVoyage, '24s');
-  assert.equal(MOTION_TOKENS.wantedStamp, '1.2s');
-  assert.equal(MOTION_TOKENS.languageReveal, '1.25s');
+  assert.match(animLog, /class="voyage-rock"/);
+  assert.match(animLog, /class="voyage-wake"/);
+  assert.match(animLog, /animation:flag-sail/);
+  assert.equal(MOTION_TOKENS.shipVoyage, '28s');
+  assert.match(assets.get('animated/wanted.svg'), /animation:paper-open 1.45s[\s\S]+animation:paper-float 7.2s/);
+  assert.doesNotMatch(assets.get('static/statistics.svg'), /animation:|@keyframes/);
 });
 
 test('validateReadmeAssets detects missing static fallbacks, unsafe paths, and unreferenced files', async () => {
@@ -114,12 +96,14 @@ test('validateReadmeAssets detects missing static fallbacks, unsafe paths, and u
 
   const wrongDimensions = new Map(svgFiles);
   const heroFallback = 'assets/grand-line/static/hero.svg';
-  wrongDimensions.set(heroFallback, wrongDimensions.get(heroFallback).replace('viewBox="0 0 1000 334"', 'viewBox="0 0 1000 333"'));
+  wrongDimensions.set(heroFallback, wrongDimensions.get(heroFallback).replace('viewBox="0 0 1000 346"', 'viewBox="0 0 1000 345"'));
   assert.throws(() => validateReadmeAssets(readme, wrongDimensions), /Reduced-motion viewBox mismatch/);
 
   // Unsafe path fails
   const unsafeReadme = readme.replace('assets/grand-line/animated/hero.svg', '../secrets.svg');
   assert.throws(() => validateReadmeAssets(unsafeReadme, svgFiles), /Unsafe or malformed asset path/);
+
+  assert.throws(() => validateReadmeAssets(readme.replace('arsenal-narrow.svg','statistics.svg'), svgFiles), /Invalid narrow layout/);
 
   // Unreferenced generated file fails
   const extraFile = new Map(svgFiles);
@@ -131,6 +115,6 @@ test('generates only the canonical profile README and no obsolete phase SVGs', a
   const [profile, artwork, snapshot] = await inputs;
   const files = generatedFiles(profile, artwork, snapshot);
   assert.deepEqual([...files.keys()].filter(path => /^README.*\.md$/.test(path)), ['README.md']);
-  assert.equal([...files.keys()].filter(path => path.endsWith('.svg')).length, 16);
-  assert.ok([...files.keys()].every(path => !/\/static\/(?:p01|p03)\//.test(path)));
+  assert.equal([...files.keys()].filter(path => path.endsWith('.svg')).length, 13);
+  assert.ok([...files.keys()].every(path => !/\/static\/(?:p01|p02|p03)\//.test(path)));
 });

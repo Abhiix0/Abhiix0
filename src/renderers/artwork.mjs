@@ -1,8 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { svgAttributes } from './svg.mjs';
 
-const artworkRoot = new URL('../../assets/grand-line/artwork/', import.meta.url);
-const inventoryFile = new URL('optimized/inventory.json', artworkRoot);
+const artworkRoot = new URL('../../assets/grand-line/artwork/inventor/', import.meta.url);
+const inventoryFile = new URL('inventory.json', artworkRoot);
 
 export function webpDataUri(buffer) {
   if (
@@ -17,8 +17,7 @@ export function webpDataUri(buffer) {
 }
 
 export async function loadArtwork() {
-  const sources = JSON.parse(await readFile(inventoryFile, 'utf8'));
-  const entries = sources.flatMap((source) => source.exports);
+  const entries = JSON.parse(await readFile(inventoryFile, 'utf8'));
   const assets = await Promise.all(entries.map(async ({ id, file }) => {
     const bytes = await readFile(new URL(file, artworkRoot));
     return [id, webpDataUri(bytes)];

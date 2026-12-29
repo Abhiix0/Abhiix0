@@ -1,0 +1,26 @@
+[
+  {
+    "id": "hero",
+    "enabled": true
+  },
+  {
+    "id": "wanted",
+    "enabled": true
+  },
+  {
+    "id": "voyage",
+    "enabled": true
+  },
+  {
+    "id": "statistics",
+    "enabled": true
+  },
+  {
+    "id": "arsenal",
+    "enabled": true
+  },
+  {
+    "id": "socials",
+    "enabled": true
+  }
+]

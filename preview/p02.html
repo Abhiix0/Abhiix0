@@ -23,6 +23,7 @@
     main[data-width="mobile"] { width: min(calc(100% - 16px), 390px); }
     main[data-width="narrow"] { width: min(calc(100% - 8px), 320px); }
     main p { margin: 0; line-height: 0; }
+    main [hidden] { display: none !important; }
     main img { max-width: 100%; height: auto; vertical-align: top; }
     main a:focus-visible img { outline: 3px solid #e5af39; outline-offset: -3px; }
     @media (max-width: 480px) {
@@ -32,7 +33,10 @@
 </head>
 <body>
   <header class="preview-toolbar" aria-label="Local preview controls">
-    <strong>Grand Line Preview</strong>
+    <strong>Inventor Captain Preview</strong>
+    <label>Module
+      <select id="module-select"><option value="">Full profile</option><option value="hero">hero</option><option value="wanted">wanted</option><option value="voyage">voyage</option><option value="statistics">statistics</option><option value="arsenal">arsenal</option><option value="socials">socials</option></select>
+    </label>
     <label>Viewport
       <select id="viewport-select">
         <option value="desktop" selected>Desktop (860px)</option>
@@ -59,44 +63,54 @@
 <p align="center">
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/grand-line/static/hero.svg">
-  <img src="assets/grand-line/animated/hero.svg" width="100%" align="top" alt="ABHIIX0 — The Grand Line of Code. The navigator watches the ocean from the ship&apos;s deck.">
+  <img src="assets/grand-line/animated/hero.svg" width="100%" align="top" alt="Abhiix0, illustrated in a vermilion coat holding a brass and cyan mechanical compass.">
 </picture>
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/grand-line/static/wanted.svg">
   <img src="assets/grand-line/animated/wanted.svg" width="100%" align="top" alt="Wanted, dead or alive: Abhinav Sai. Fictional contribution-based bounty: ฿ 2,470,000,000.">
 </picture>
-<a href="https://abhiix0.dev"><img src="assets/grand-line/static/p02/navigation/portfolio.svg" width="50%" align="top" alt="Portfolio"></a><a href="https://github.com/Abhiix0?tab=repositories"><img src="assets/grand-line/static/p02/navigation/repositories.svg" width="50%" align="top" alt="Repositories"></a>
-<a href="https://www.linkedin.com/in/abhiinavsaig"><img src="assets/grand-line/static/p02/navigation/linkedin.svg" width="50%" align="top" alt="LinkedIn"></a><a href="mailto:abhinavsai039@gmail.com"><img src="assets/grand-line/static/p02/navigation/email.svg" width="50%" align="top" alt="Email"></a>
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/grand-line/static/contribution-log.svg">
   <img src="assets/grand-line/animated/contribution-log.svg" width="100%" align="top" alt="The Grand Voyage. 2,470 contributions from Dec 23, 2025 through Dec 22, 2026 UTC.">
 </picture>
+<img src="assets/grand-line/static/statistics.svg" width="100%" align="top" alt="Annual contributions: 2,470. Active UTC contribution days: 247. Longest streak in days: 47. Original public repositories: 31. Repository stars: 44. Language distribution by repository bytes: Python 40.9%, TypeScript 32.4%, Jupyter Notebook 13.7%, Rust 6.2%, CSS 2.4%, Other languages 4.4%.">
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/grand-line/static/grand-line-map.svg">
-  <img src="assets/grand-line/animated/grand-line-map.svg" width="100%" align="top" alt="Tech Stack. Languages: Python, Rust, TypeScript, JavaScript, SQL. Frontend: React, Next.js, HTML5, CSS3. Backend &amp; Databases: FastAPI, Node.js, SQLAlchemy, Alembic, PostgreSQL, Supabase. AI &amp; Agents: MCP, LLM APIs, AI agents. Systems &amp; DevOps: Tauri, Docker, Git, GitHub, GitHub Actions, Linux, Cloudflare Pages. Developer Tooling &amp; Testing: Typer, Rich, uv, PyPI, pytest, Ruff, unittest.">
+  <source media="(max-width: 600px)" srcset="assets/grand-line/static/arsenal-narrow.svg">
+  <img src="assets/grand-line/static/arsenal.svg" width="100%" align="top" alt="Arsenal. Python, Rust, TypeScript, JavaScript, SQL, React, Next.js, HTML5, CSS3, FastAPI, Node.js, SQLAlchemy, Alembic, PostgreSQL, Supabase, MCP, LLM APIs, AI agents, Tauri, Docker, Git, GitHub, GitHub Actions, Linux, Cloudflare Pages, Typer, Rich, uv, PyPI, pytest, Ruff, unittest.">
 </picture>
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/grand-line/static/captains-log.svg">
-  <img src="assets/grand-line/animated/captains-log.svg" width="100%" align="top" alt="Captain&apos;s Log. Annual contributions: 2,470. Active contribution days: 247. Longest streak: 47. Original public repositories: 31. Repository stars: 44. Streak and active days use UTC contribution dates. Repository counts and stars cover owned public source repositories. Language distribution by repository bytes: Python 40.9%, TypeScript 32.4%, Jupyter Notebook 13.7%, Rust 6.2%, CSS 2.4%, Other languages 4.4%.">
-</picture>
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/grand-line/static/footer.svg">
-  <img src="assets/grand-line/animated/footer.svg" width="100%" align="top" alt="The journey continues. A calm golden sunset lights the ocean horizon.">
-</picture>
+<a href="https://abhiix0.dev"><img src="assets/grand-line/static/navigation/portfolio.svg" width="50%" align="top" alt="Portfolio"></a><a href="https://github.com/Abhiix0?tab=repositories"><img src="assets/grand-line/static/navigation/repositories.svg" width="50%" align="top" alt="Repositories"></a>
+<a href="https://www.linkedin.com/in/abhiinavsaig"><img src="assets/grand-line/static/navigation/linkedin.svg" width="50%" align="top" alt="LinkedIn"></a><a href="mailto:abhinavsai039@gmail.com"><img src="assets/grand-line/static/navigation/email.svg" width="50%" align="top" alt="Email"></a>
 </p>
   </main>
   <script>
     const root = document.documentElement;
     const main = document.querySelector('main');
+    const modules = ["hero","wanted","voyage","statistics","arsenal","socials","socials","socials","socials"];
+    const moduleSelect = document.getElementById('module-select');
+    const selectModule = (id) => {
+      moduleSelect.value = id;
+      Array.from(main.querySelector('p').children).forEach((image, index) => {
+        image.hidden = Boolean(id) && modules[index] !== id;
+      });
+    };
+    moduleSelect.addEventListener('change', () => {
+      history.replaceState(null, '', '#' + moduleSelect.value);
+      selectModule(moduleSelect.value);
+    });
+    const initial = location.hash.slice(1);
+    if (modules.includes(initial)) selectModule(initial);
+    const narrowArt = main.querySelector('source[media="(max-width: 600px)"]');
+    const motionArt = main.querySelectorAll('source[media="(prefers-reduced-motion: reduce)"]');
     document.getElementById('viewport-select').addEventListener('change', (e) => {
       main.dataset.width = e.target.value;
+      if (narrowArt) narrowArt.media = ['mobile', 'narrow'].includes(e.target.value) ? 'all' : '(max-width: 600px)';
     });
     document.getElementById('theme-select').addEventListener('change', (e) => {
       root.dataset.theme = e.target.value;
     });
     document.getElementById('motion-select').addEventListener('change', (e) => {
       const media = { system: '(prefers-reduced-motion: reduce)', animated: 'not all', static: 'all' };
-      for (const source of main.querySelectorAll('picture source')) {
+      for (const source of motionArt) {
         source.media = media[e.target.value];
       }
     });

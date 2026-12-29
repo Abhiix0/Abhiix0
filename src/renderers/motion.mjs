@@ -1,20 +1,13 @@
-import { escapeXml, svgAttributes } from './svg.mjs';
+import { escapeXml } from './svg.mjs';
 
 export const MOTION_TOKENS = Object.freeze({
-  heroAtmosphere: '16s',
-  heroWave: '14s',
-  shipVoyage: '24s',
+  shipVoyage: '28s',
+  flagFlutter: '2.7s',
   shipRocking: '4s',
   shipWake: '3s',
-  wantedStamp: '1.2s',
-  stackGlint: '18s',
-  languageReveal: '1.25s',
-  footerAtmosphere: '14s',
-  footerGlints: '12s',
-  easing: Object.freeze({
-    gentle: 'cubic-bezier(0.45, 0.05, 0.55, 0.95)',
-    reveal: 'cubic-bezier(0.16, 1, 0.3, 1)',
-  }),
+  paperArrival: '1.45s',
+  paperFloat: '7.2s',
+  compassAccent: '7s',
 });
 
 export function keyframes(name, stops) {
@@ -46,20 +39,6 @@ export function motionStyle({ animated = true, keyframesCss = '', rulesCss = '',
     `}`
   );
   return parts.join('\n\n');
-}
-
-export function motionLayer(name, markup, { attrs = {} } = {}) {
-  const attributes = {
-    class: name,
-    'data-motion': name,
-    ...attrs,
-  };
-  return `<g ${svgAttributes(attributes)}>${markup}</g>`;
-}
-
-export function pivotLayer(name, cx, cy, markup, { attrs = {} } = {}) {
-  const inner = `<g ${svgAttributes({ class: name, 'data-motion': name, ...attrs })}><g transform="translate(${-cx} ${-cy})">${markup}</g></g>`;
-  return `<g transform="translate(${cx} ${cy})">${inner}</g>`;
 }
 
 export function clippedGroup(clipId, markup) {

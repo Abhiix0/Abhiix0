@@ -2,37 +2,15 @@ export const CANVAS_WIDTH = 1000;
 export const TILE_WIDTH = CANVAS_WIDTH / 2;
 
 const colors = Object.freeze({
-  navy: '#102437',
-  deep: '#081623',
-  ocean: '#2179B5',
-  turquoise: '#39BFBE',
-  parchment: '#E9D4A5',
-  cream: '#FFF0CE',
-  gold: '#E5AF39',
-  rust: '#91462A',
-  crimson: '#C72D32',
-  seal: '#792B24',
-  ink: '#241D18',
-  wood: '#633725',
-  woodLight: '#A8693C',
-});
-
-export const NAUTICAL_COLORS = Object.freeze({
-  ...colors,
-  navy: '#102A43',
-  deep: '#0B2234',
-  ocean: '#467D91',
-  lagoon: '#72B8BA',
-  turquoise: '#B5DDD5',
-  cream: '#F1E6D0',
-  gold: '#CFAB75',
-  ink: '#2A231C',
+  neutral: '#0D1117', midnight: '#10151D', slate: '#17212D', ocean: '#0D252F',
+  oceanBlue: '#122D3B', cyan: '#45C9D0', foam: '#B2ECE4', ivory: '#F3E5CC',
+  black: '#171B24', vermilion: '#CF4135', teak: '#885535', brass: '#D5A746',
+  indigo: '#273B67',
 });
 
 const fonts = Object.freeze({
-  display: "Impact, 'Arial Black', 'DejaVu Sans', sans-serif",
-  heading: "Georgia, 'Times New Roman', serif",
-  body: "'Segoe UI', Arial, 'DejaVu Sans', sans-serif",
+  heading: 'Georgia, Times New Roman, serif',
+  body: 'system-ui, Segoe UI, Arial, sans-serif',
 });
 
 export function validateTheme(theme) {

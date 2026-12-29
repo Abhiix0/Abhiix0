@@ -1,8 +1,9 @@
-import { compassRose, woodenSign, woodDefinitions } from './primitives.mjs';
+import paths from '../../assets/grand-line/icons/simple-icons.json' with { type: 'json' };
+import { artworkImage } from './artwork.mjs';
+import { ink, serif } from './inventor.mjs';
+import { TILE_WIDTH } from './theme.mjs';
 import { layer, svgDocument, svgText } from './svg.mjs';
-import { NAUTICAL_COLORS, THEME, TILE_WIDTH } from './theme.mjs';
 
-const { colors: c, fonts } = THEME;
 export const navigation = Object.freeze([
   { id: 'portfolio', label: 'Portfolio' },
   { id: 'repositories', label: 'Repositories' },
@@ -10,31 +11,21 @@ export const navigation = Object.freeze([
   { id: 'email', label: 'Email' },
 ]);
 
-const signIcons = {
-  portfolio: compassRose(77, 74, .76),
-  repositories: `<path d="M61 64h13l5 5h13v19H61Zm0 0v-6h17l5 6h10v5" fill="none" stroke="${c.gold}" stroke-width="3" stroke-linejoin="round"/>`,
-  linkedin: `<path d="M63 82l14-19 15 19H63Z" fill="none" stroke="${c.gold}" stroke-width="2.5"/>
-    <g fill="${c.cream}" stroke="${c.ink}" stroke-width="1.5"><circle cx="77" cy="62" r="5"/><circle cx="63" cy="83" r="5"/><circle cx="92" cy="83" r="5"/></g>`,
-  email: `<path d="M59 61h37v26H59Zm2 2 16 13 17-13" fill="none" stroke="${c.gold}" stroke-width="3" stroke-linejoin="round"/>`,
+const glyphs = {
+  portfolio: '<path d="M5 5h38v23H5zm0 23L1 35h46l-4-7M19 32h11" fill="none" stroke="#B2ECE4" stroke-width="3.3" stroke-linejoin="round"/>',
+  repositories: '<path d="' + paths.github + '" transform="translate(7 -1) scale(1.58)" fill="#F3E5CC"/>',
+  linkedin: '<rect x="5" y="1" width="38" height="37" rx="6" fill="#B2ECE4"/><path d="M14 16v14m0-20v1m10 19V16m0 5q7-8 12 0v9" fill="none" stroke="#171B24" stroke-width="4" stroke-linecap="round"/>',
+  email: '<path d="M4 5h41v29H4zm1 1 20 16L44 6" fill="none" stroke="#F3E5CC" stroke-width="3.3" stroke-linejoin="round"/>',
 };
 
-export function renderNavigationSign({ id, label }) {
+export function renderNavigationSign({ id, label }, plank) {
   return svgDocument({
-    id: `nav-${id}`,
-    title: label,
-    description: `${label} navigation sign on a wooden plank.`,
-    width: TILE_WIDTH,
-    height: 86,
-    defs: woodDefinitions,
+    id: 'nav-' + id, title: label, description: 'Open ' + label + '.', width: TILE_WIDTH, height: 92,
     layers: [
-      layer('deck', `
-        <rect width="500" height="86" fill="${NAUTICAL_COLORS.navy}"/>
-      `),
-      layer('wood', `<g transform="translate(1 -6) scale(.996 .66)">${woodenSign()}</g><g aria-hidden="true" transform="translate(0 -32)">${signIcons[id]}</g>`),
-      layer('typography', svgText(label, {
-        x: 131, y: 55, fill: c.cream, 'font-family': fonts.heading, 'font-weight': 800,
-        'font-size': 38, stroke: c.ink, 'stroke-width': 1.5, 'paint-order': 'stroke fill',
-      })),
+      layer('plank', artworkImage(plank, { x: 6, y: 1, width: 488, height: 84 })),
+      layer('icon', `<g transform="translate(61 23)" aria-hidden="true">${glyphs[id]}</g>`),
+      layer('label', svgText(label, { ...serif, x: 127, y: 59, fill: ink.ivory, 'font-size': 43,
+        stroke:'#472616', 'stroke-width': 2.7, 'paint-order': 'stroke fill' })),
     ],
   });
 }

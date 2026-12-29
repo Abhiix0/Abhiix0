@@ -45,6 +45,35 @@ test('validates the palette and self-contained typography tokens', () => {
   assert.throws(() => validateTheme(invalidFont), /Invalid font token: heading/);
 });
 
+test('preserves the eight canonical Inventor PNGs and verifies six transparent production derivatives', async () => {
+  const inventor = new URL('inventor/', artworkRoot);
+  const read = path => readFile(new URL(path, inventor));
+  const supplied = JSON.parse(await read('source-manifest.json'));
+  const pngs = supplied.files.filter(item => item.path.startsWith('artwork/'));
+  assert.equal(pngs.length, 8);
+  for (const { path, bytes, sha256, width, height } of pngs) {
+    const file = await read('source/' + path.split('/').at(-1));
+    assert.equal(file.length, bytes);
+    assert.equal(createHash('sha256').update(file).digest('hex'), sha256);
+    assert.equal(file.readUInt32BE(16), width);
+    assert.equal(file.readUInt32BE(20), height);
+    assert.equal(file[25], 6);
+  }
+  const derivatives = JSON.parse(await read('inventory.json'));
+  assert.deepEqual(derivatives.map(({ id }) => id), [
+    'hero-character','wanted-portrait','wanted-parchment','voyage-ship','ship-flag','wooden-plank',
+  ]);
+  for (const entry of derivatives) {
+    const file = await read(entry.file);
+    assert.equal(file.length, entry.bytes, entry.file);
+    assert.equal(createHash('sha256').update(file).digest('hex'), entry.sha256, entry.file);
+    assert.equal(file.toString('ascii', 12, 16), 'VP8X', entry.file);
+    assert.equal((file[20] & 0x10) !== 0, true, entry.file);
+    assert.equal(file.readUIntLE(24, 3) + 1, entry.width, entry.file);
+    assert.equal(file.readUIntLE(27, 3) + 1, entry.height, entry.file);
+  }
+});
+
 test('preserves all seven original PNG files and the original and compact inventoried WebP exports', async () => {
   const inventory = JSON.parse(await readFile(new URL('optimized/inventory.json', artworkRoot), 'utf8'));
   assert.equal(inventory.length, 7);

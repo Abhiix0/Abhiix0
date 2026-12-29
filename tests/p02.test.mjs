@@ -5,7 +5,6 @@ import { loadSnapshot, loadProfile } from '../src/config.mjs';
 import { composeProfile } from '../src/profile-composition.mjs';
 import { renderProfilePreview } from '../src/profile-preview.mjs';
 import { loadArtwork } from '../src/renderers/artwork.mjs';
-import { escapeXml } from '../src/renderers/svg.mjs';
 import {
   contributionCalendar, contributionIntensity, languageDistribution, summarizeSnapshot,
 } from '../src/snapshot-view.mjs';
@@ -49,26 +48,25 @@ function exampleSnapshot() {
   };
 }
 
-test('assembles the seven approved sections in order with ten resolving relative image paths', async () => {
+test('assembles the six configurable modules in order with nine resolving relative image paths', async () => {
   const { assets, readme } = await output;
   const items = [...readme.matchAll(/<img src="([^"]+)" width="([^"]+)" align="top" alt="([^"]+)">/g)];
   const paths = items.map(([, path]) => path);
   assert.deepEqual(paths, [
-    'animated/hero.svg', 'animated/wanted.svg',
-    'static/p02/navigation/portfolio.svg', 'static/p02/navigation/repositories.svg',
-    'static/p02/navigation/linkedin.svg', 'static/p02/navigation/email.svg',
-    'animated/contribution-log.svg', 'animated/grand-line-map.svg',
-    'animated/captains-log.svg', 'animated/footer.svg',
+    'animated/hero.svg', 'animated/wanted.svg', 'animated/contribution-log.svg',
+    'static/statistics.svg', 'static/arsenal.svg',
+    'static/navigation/portfolio.svg', 'static/navigation/repositories.svg',
+    'static/navigation/linkedin.svg', 'static/navigation/email.svg',
   ].map((path) => assetRoot + path));
   assert.deepEqual(items.map(([, , width]) => width), [
-    '100%', '100%', '50%', '50%', '50%', '50%', '100%', '100%', '100%', '100%',
+    '100%', '100%', '100%', '100%', '100%', '50%', '50%', '50%', '50%',
   ]);
   const sources = [...readme.matchAll(/<source media="\(prefers-reduced-motion: reduce\)" srcset="([^"]+)">/g)].map(([, path]) => path);
   assert.deepEqual(sources, [
     'static/hero.svg', 'static/wanted.svg',
-    'static/contribution-log.svg', 'static/grand-line-map.svg',
-    'static/captains-log.svg', 'static/footer.svg',
+    'static/contribution-log.svg',
   ].map((path) => assetRoot + path));
+  assert.match(readme, /max-width: 600px[^>]+static\/arsenal-narrow.svg/);
   for (const path of [...paths, ...sources]) {
     assert.ok(assets.has(path.slice(assetRoot.length)), path);
   }
@@ -105,28 +103,27 @@ test('reproduces the checked-in candidate, the exact markup in the preview, and 
   assert.equal(await read('README.md'), version.readme);
   const preview = await read('preview/p02.html');
   assert.ok(preview.includes(version.readme));
-  assert.equal(preview, renderProfilePreview(profile.headline, version.readme));
+  assert.equal(preview, renderProfilePreview(profile.headline, version.readme, version.sections));
   for (const [path, svg] of version.assets) assert.equal(await read(assetRoot + path), svg, path);
 });
 
-test('includes every configured technology and the five original vignette derivatives in the Tech Stack', async () => {
-  const [profile, artwork] = await inputs;
-  const map = (await output).assets.get('animated/grand-line-map.svg');
-  assert.match(map, />TECH STACK</);
-  for (const id of ['east-blue', 'water-7', 'enies-lobby', 'egghead', 'wano']) {
-    assert.ok(map.includes(artwork['profile-' + id]), id);
-  }
-  for (const { domain, technologies } of profile.technologyCategories) {
-    assert.ok(map.includes(escapeXml(domain)), domain);
-    for (const { name } of technologies) assert.ok(map.includes(escapeXml(name)), name);
-  }
+test('can independently enable and reorder modules without adding unrelated images', async () => {
+  const [profile, artwork, snapshot] = await inputs;
+  const { sections, assets } = composeProfile(profile, artwork, snapshot, [
+    { id: 'socials', enabled: true }, { id: 'hero', enabled: false }, { id: 'statistics', enabled: true },
+  ]);
+  assert.deepEqual(sections.map(section => section.id), ['socials','statistics']);
+  assert.equal(assets.size, 5);
+  assert.throws(() => composeProfile(profile, artwork, snapshot, [
+    { id: 'hero', enabled: true }, { id: 'hero', enabled: true },
+  ]), /Invalid section layout/);
 });
 
 test('publishes a visibly pending snapshot with no invented bounty, counts or byte shares', async () => {
   const { assets, readme } = await output;
   const wanted = assets.get('animated/wanted.svg');
   const log = assets.get('animated/contribution-log.svg');
-  const captain = assets.get('animated/captains-log.svg');
+  const captain = assets.get('static/statistics.svg');
   assert.match(wanted, />Pending GitHub data</);
   assert.match(log, />Contribution data pending</);
   assert.deepEqual(texts(log).filter((label) => label === 'Total unavailable'), ['Total unavailable']);
@@ -167,15 +164,15 @@ test('renders calendar metrics and language shares by repository bytes using an 
   const { assets } = composeProfile(profile, artwork, snapshot);
   const calendar = assets.get('animated/contribution-log.svg');
   assert.equal([...calendar.matchAll(/<title>\d{4}-\d{2}-\d{2}:/g)].length, 365);
-  assert.match(calendar, /y="189"[^>]*fill="#72B8BA"[^>]*><title>2024-02-29: 9/);
+  assert.match(calendar, /y="211"[^>]*fill="#34acac"[^>]*><title>2024-02-29: 9/);
   assert.match(calendar, /from Jan 1, 2024 through Dec 30, 2024 UTC/);
   assert.ok(assets.get('animated/wanted.svg').includes('฿ ' + (30n * BigInt(profile.bountyMultiplier)).toLocaleString('en-US')));
-  const captain = assets.get('animated/captains-log.svg');
-  assert.match(captain, /data-language="JavaScript" x="50\.000" y="292" width="450\.000"/);
+  const captain = assets.get('static/statistics.svg');
+  assert.match(captain, /data-language="JavaScript" x="43\.000" y="103" width="457\.000"/);
   assert.match(captain, /data-language="A&lt;&amp;"/);
-  assert.ok(texts(captain).includes('50%'));
-  assert.ok(texts(captain).includes('16.7%'));
-  assert.match(composeProfile(profile, artwork, { ...snapshot, repositories: [] }).assets.get('animated/captains-log.svg'),
+  assert.ok(texts(captain).includes('JavaScript 50%'));
+  assert.ok(texts(captain).some(label => label.endsWith('16.7%')));
+  assert.match(composeProfile(profile, artwork, { ...snapshot, repositories: [] }).assets.get('static/statistics.svg'),
     />No repository language bytes detected</);
 });
 
@@ -195,9 +192,14 @@ test('keeps all candidate SVG markup accessible and free of scripts and external
     assert.ok(svg.includes(`<title id="${header[1]}">`), path);
     assert.ok(svg.includes(`<desc id="${header[2]}">`), path);
     assert.doesNotMatch(svg, /<\s*(?:script|foreignObject|iframe|object|embed|animate\w*|set)\b|<!DOCTYPE|<!ENTITY|\son[a-z]+\s*=/i, path);
-    assert.doesNotMatch(svg.replace(' xmlns="http://www.w3.org/2000/svg"', ''), /https?:\/\/|javascript:|@import|@font-face/i, path);
+    assert.doesNotMatch(svg.replace(' xmlns="http://www.w3.org/2000/svg"', ''), /https?:\/\/|javascript:|@import/i, path);
     for (const [, reference] of svg.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
       assert.match(reference, /^(?:#[a-z\d-]+|data:image\/webp;base64,[a-z\d+/]+=*)$/i, path);
+    }
+    for (const [, reference] of svg.matchAll(/url\(([^)]+)\)/g)) {
+      if (!reference.startsWith('#')) {
+        assert.match(reference, /^data:font\/woff;base64,[a-z\d+/]+=*$/i, path);
+      }
     }
     for (const [, reference] of svg.matchAll(/url\(#([a-z\d-]+)\)/g)) {
       assert.ok(svg.includes(`id="${reference}"`), `${path}: ${reference}`);

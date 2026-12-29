@@ -288,8 +288,8 @@ test('keeps the last successful snapshot and assets if a later API refresh fails
   await run(fixtureRequest().request);
   const snapshot = await readFile(join(root, 'data/github.json'), 'utf8');
   const candidate = await readFile(join(root, 'README.md'), 'utf8');
-  const captainPath = 'assets/grand-line/animated/captains-log.svg';
-  const captainStaticPath = 'assets/grand-line/static/captains-log.svg';
+  const captainPath = 'assets/grand-line/static/statistics.svg';
+  const captainStaticPath = 'assets/grand-line/static/statistics.svg';
   const captain = await readFile(join(root, captainPath), 'utf8');
   const captainStatic = await readFile(join(root, captainStaticPath), 'utf8');
   await assert.rejects(run(fixtureRequest({ days: calendarFixture().slice(1) }).request), /calendar/);
@@ -339,15 +339,16 @@ test('renders and checks a ready snapshot offline, deterministically and with bo
   await writeFile(join(root, 'config/profile.json'), JSON.stringify(profile));
   await writeFile(join(root, 'data/github.json'), JSON.stringify(large));
   assert.match(await runProfileCommand(root, 'render'), /offline/);
-  assert.match(await runProfileCommand(root, 'check'), /Verified 18 generated files/);
+  assert.match(await runProfileCommand(root, 'check'), /Verified 15 generated files/);
   const wanted = await readFile(join(root, 'assets/grand-line/animated/wanted.svg'), 'utf8');
   assert.match(wanted, /฿ 9,007,199,254,740,991,000,000/);
-  assert.match(wanted, /font-size="[23][0-9]"[^>]*>฿ 9,007/);
-  const captain = await readFile(join(root, 'assets/grand-line/animated/captains-log.svg'), 'utf8');
+  const bountySize = Number(wanted.match(/font-size="([\d.]+)"[^>]*>฿ 9,007/)?.[1]);
+  assert.ok(bountySize >= 16 && bountySize < 25, 'large bounty stays within the poster type block');
+  const captain = await readFile(join(root, 'assets/grand-line/static/statistics.svg'), 'utf8');
   assert.match(captain, /18,014,398,509,481,982/);
   assert.doesNotMatch(captain, /Refreshed Jan 6, 2025 UTC/);
   assert.equal((await loadSnapshot(username, join(root, 'data/github.json'))).fetchedAt, now().toISOString());
-  assert.match(captain, /data-language="Python"[^>]*fill="#295C77"/);
+  assert.match(captain, /data-language="Python"[^>]*fill="#49a9dc"/);
 });
 
 test('recovers a durable journal left by an interrupted process', async (t) => {
@@ -391,7 +392,7 @@ test('cutover publishes one canonical README and rolls it back if the snapshot r
   assert.equal(paths.filter(path => /README.*\.md$/.test(path)).length, 1);
   await writeFile(join(root, 'config/profile.json'), JSON.stringify(profile));
   assert.match(await runProfileCommand(root, 'render'), /Updated 0 files/);
-  assert.match(await runProfileCommand(root, 'check'), /Verified 18 generated files/);
+  assert.match(await runProfileCommand(root, 'check'), /Verified 15 generated files/);
 
   await assert.rejects(run(fixtureRequest({ days: calendarFixture(() => 2) }).request, async (from, to) => {
     if (to === join(root, 'data/github.json')) throw new Error('snapshot replacement blocked');

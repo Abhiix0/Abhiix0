@@ -1,7 +1,9 @@
 import { escapeXml } from './renderers/svg.mjs';
 
-export function renderProfilePreview(headline, readme) {
+export function renderProfilePreview(headline, readme, sections) {
   const title = escapeXml(headline);
+  const ids = sections.flatMap(({ id, rows }) => rows.flat().map(() => id));
+  const options = sections.map(({ id }) => `<option value="${escapeXml(id)}">${escapeXml(id)}</option>`).join('');
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -27,6 +29,7 @@ export function renderProfilePreview(headline, readme) {
     main[data-width="mobile"] { width: min(calc(100% - 16px), 390px); }
     main[data-width="narrow"] { width: min(calc(100% - 8px), 320px); }
     main p { margin: 0; line-height: 0; }
+    main [hidden] { display: none !important; }
     main img { max-width: 100%; height: auto; vertical-align: top; }
     main a:focus-visible img { outline: 3px solid #e5af39; outline-offset: -3px; }
     @media (max-width: 480px) {
@@ -36,7 +39,10 @@ export function renderProfilePreview(headline, readme) {
 </head>
 <body>
   <header class="preview-toolbar" aria-label="Local preview controls">
-    <strong>Grand Line Preview</strong>
+    <strong>Inventor Captain Preview</strong>
+    <label>Module
+      <select id="module-select"><option value="">Full profile</option>${options}</select>
+    </label>
     <label>Viewport
       <select id="viewport-select">
         <option value="desktop" selected>Desktop (860px)</option>
@@ -64,15 +70,32 @@ ${readme}  </main>
   <script>
     const root = document.documentElement;
     const main = document.querySelector('main');
+    const modules = ${JSON.stringify(ids)};
+    const moduleSelect = document.getElementById('module-select');
+    const selectModule = (id) => {
+      moduleSelect.value = id;
+      Array.from(main.querySelector('p').children).forEach((image, index) => {
+        image.hidden = Boolean(id) && modules[index] !== id;
+      });
+    };
+    moduleSelect.addEventListener('change', () => {
+      history.replaceState(null, '', '#' + moduleSelect.value);
+      selectModule(moduleSelect.value);
+    });
+    const initial = location.hash.slice(1);
+    if (modules.includes(initial)) selectModule(initial);
+    const narrowArt = main.querySelector('source[media="(max-width: 600px)"]');
+    const motionArt = main.querySelectorAll('source[media="(prefers-reduced-motion: reduce)"]');
     document.getElementById('viewport-select').addEventListener('change', (e) => {
       main.dataset.width = e.target.value;
+      if (narrowArt) narrowArt.media = ['mobile', 'narrow'].includes(e.target.value) ? 'all' : '(max-width: 600px)';
     });
     document.getElementById('theme-select').addEventListener('change', (e) => {
       root.dataset.theme = e.target.value;
     });
     document.getElementById('motion-select').addEventListener('change', (e) => {
       const media = { system: '(prefers-reduced-motion: reduce)', animated: 'not all', static: 'all' };
-      for (const source of main.querySelectorAll('picture source')) {
+      for (const source of motionArt) {
         source.media = media[e.target.value];
       }
     });

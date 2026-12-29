@@ -32,18 +32,26 @@ export function validateReadmeAssets(readme, files) {
 
   for (const [, block] of readme.matchAll(/<picture>([\s\S]*?)<\/picture>/g)) {
     const img = block.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1];
-    const source = block.match(/<source\b[^>]*\bmedia="\(prefers-reduced-motion: reduce\)"[^>]*\bsrcset="([^"]+)"/)?.[1];
-    if (!img || !source) {
-      throw new Error('Every <picture> element must pair an animated image with a reduced-motion static <source>.');
+    const variants = [...block.matchAll(/<source\b[^>]*\bmedia="([^"]+)"[^>]*\bsrcset="([^"]+)"/g)];
+    if (!img || variants.length !== 1) {
+      throw new Error('Every <picture> element must have one supported source and an image.');
     }
+    const [, media, source] = variants[0];
     if (!files.has(source)) {
       throw new Error(`Missing static fallback asset: ${source}`);
     }
-    if (!img.startsWith('assets/grand-line/animated/') ||
+    const viewBox = (path) => files.get(path).match(/<svg\b[^>]*\bviewBox="([^"]+)"/)?.[1];
+    if (media === '(max-width: 600px)') {
+      if (!img.startsWith('assets/grand-line/static/') || source !== img.replace(/\.svg$/, '-narrow.svg') ||
+        viewBox(img)?.split(' ').at(2) !== '1000' || viewBox(source)?.split(' ').at(2) !== '1000') {
+        throw new Error(`Invalid narrow layout source: ${source}`);
+      }
+      continue;
+    }
+    if (media !== '(prefers-reduced-motion: reduce)' || !img.startsWith('assets/grand-line/animated/') ||
         source !== img.replace('/animated/', '/static/')) {
       throw new Error(`Mismatched reduced-motion pair: ${img} and ${source}`);
     }
-    const viewBox = (path) => files.get(path).match(/<svg\b[^>]*\bviewBox="([^"]+)"/)?.[1];
     if (!viewBox(img) || viewBox(img) !== viewBox(source)) {
       throw new Error(`Reduced-motion viewBox mismatch: ${img} and ${source}`);
     }
@@ -62,11 +70,11 @@ export function generatedFiles(profile, artwork, snapshot) {
   if (profile.publishReadme === true && snapshot.status !== 'ready') {
     throw new Error('Production rendering requires a validated ready snapshot.');
   }
-  const { assets, readme } = composeProfile(profile, artwork, snapshot);
+  const { assets, readme, sections } = composeProfile(profile, artwork, snapshot);
   const files = new Map([...assets].map(([path, svg]) => ['assets/grand-line/' + path, svg]));
   validateReadmeAssets(readme, files);
   files.set('README.md', readme);
-  files.set('preview/p02.html', renderProfilePreview(profile.headline, readme));
+  files.set('preview/p02.html', renderProfilePreview(profile.headline, readme, sections));
   return files;
 }
 
