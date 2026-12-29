@@ -1,6 +1,6 @@
 # Grand Voyage maintenance
 
-The profile reads from a validated GitHub snapshot and one SVG and README composition. Edit identity, navigation, bounty multiplier and technology groups in `config/profile.json`. Keep category and technology IDs unique across the profile. Local SVG icon paths and their licenses live under `assets/grand-line/icons/`. The optimized artwork inventory lives under `assets/grand-line/artwork/optimized/`. Refreshing the profile uses the checked-in WebP derivatives.
+The Inventor Captain profile composes six independent SVG modules from the validated GitHub snapshot and the canonical `README.md`. Edit identity, navigation, bounty multiplier and technology groups in `config/profile.json`. Keep category and technology IDs unique across the profile. Local SVG icon paths and their licenses live under `assets/grand-line/icons/`. The approved illustration inventory is `assets/grand-line/artwork/inventor/inventory.json`. Refreshing uses the checked-in WebP derivatives. See the [production cutover record](inventor-captain-release.md).
 
 ## Offline generation
 
@@ -15,11 +15,11 @@ npm run check:generated
 
 Use `npm.cmd` in PowerShell if the npm script shim is blocked. Open `preview/p02.html` for normal and reduced motion. Historical P01 studies are preserved in Git history.
 
-The only generated README is `README.md`. The `publishReadme` flag remains a production credential gate: set it to `true` only after owner-approved credential qualification and before merging into main. Offline rendering on the release branch generates the README and assets; `npm run check:generated` verifies them against the snapshot. The snapshot is replaced last during a refresh.
+The only generated README is `README.md`. Production `main` has `publishReadme` enabled and requires the qualified data credential for a refresh. Offline rendering works from the checked-in snapshot. `npm run check:generated` verifies the README and assets against that snapshot. A refresh replaces the snapshot last.
 
 ## Animation and artwork
 
-Edit timing tokens in `src/renderers/motion.mjs`. Choreography and path geometry for the ship, reveal and encounter live in `src/renderers/contribution.mjs`. The animated voyage gates synchronized effects on motion-path support. The default pose and the dedicated static asset remain available. The poster, hero and footer share `src/renderers/panels.mjs`. Regenerate and check both motion preferences in external-image mode after changes.
+Edit timing tokens in `src/renderers/motion.mjs`. The 28-second Voyage lives in `src/renderers/contribution.mjs` and gates synchronized effects on motion-path support. The 12-second poster roll is in `src/renderers/bounty.mjs`, and the 14-second Email hinge is in `src/renderers/navigation.mjs`. Hero motion lives in `src/renderers/hero.mjs`. The Arsenal uses six primary and seven supporting columns on desktop, and three primary and four supporting columns on narrow screens. Regenerate and check both motion preferences in external-image mode after changes.
 
 ## Data credentials
 
@@ -28,6 +28,8 @@ Set the repository secret `PROFILE_DATA_TOKEN` in **Settings → Secrets and var
 For credential qualification, compare public contribution dates against the signed-out profile view and identify an independent reference credential with the intended visibility. In a trusted process, set the proposed credential as `PROFILE_DATA_TOKEN` and the independent one as `PROFILE_REFERENCE_TOKEN`. Run `npm run data:compare`. It compares all daily counts and public repository, star and language data over the same closed UTC period. It writes no data and prints no counts. A mismatch requires investigating visibility and data changed during the comparison. Use this check for a rotated credential before updating the repository secret. Repository-scoped workflow tokens require the same qualification before being considered for data collection. Production refresh stops if its configured credential is missing, invalid or expired.
 
 For an authorized local refresh on a production checkout, run `npm run data:refresh` with `PROFILE_DATA_TOKEN` injected into that process. On the release branch, qualify and inject `PROFILE_DATA_TOKEN` before refreshing with `npm run data:refresh`, then enable `publishReadme` and review the generated commit. Refreshes end on the last fully closed UTC day. Offline commands use no API credential.
+
+Check the production credential's expiry in the issuing account's GitHub token settings. Actions secret metadata records when the secret was updated. Before expiry, qualify a replacement against the independent public reference, update the repository secret, then dispatch a publishing run on `main` and confirm its result. Revoke the previous credential after the replacement succeeds. A missing, invalid or expired credential stops refresh and leaves the last successful publication in place.
 
 ## GitHub Actions
 
@@ -39,7 +41,7 @@ For a failed run, start with the first failed step. Replace invalid or expired c
 
 ## Rollback
 
-1. Disable **Refresh Grand Voyage** on the Actions page and wait for any current publication to finish. Record the actual `main` tip and compare it with the approved cutover, the latest automated commit and any cleanup commits in the [release log](final-audit.md).
+1. Disable **Refresh Grand Voyage** on the Actions page and wait for any current publication to finish. Record the actual `main` tip and compare it with the approved cutover, the latest automated commit and any cleanup commits in the [production release record](inventor-captain-release.md).
 2. On a fresh integration branch from current `main`, revert cleanup commits first if cleanup landed. This restores files the old README and workflows may need.
 3. Revert automated profile data publications after the cutover in newest-first order as needed to restore coherence. Revert the cutover commit with `git revert -m 1 <cutover-merge-sha>` if it was a merge with the previous default branch as first parent, or `git revert <cutover-sha>` for an ordinary commit. Inspect the resulting README and asset set against the pre-cutover tree. Keep unrelated changes.
 4. Use the repository’s approved merge or PR path to publish the rollback. Restore the legacy workflows from the recorded pre-cutover commit if necessary, then re-enable them only once their files and assets are available. The snake `output` branch is part of the legacy rollback surface.
