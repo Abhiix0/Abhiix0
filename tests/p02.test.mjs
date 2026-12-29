@@ -56,7 +56,7 @@ test('assembles the six configurable modules in order with nine resolving relati
     'animated/hero.svg', 'animated/wanted.svg', 'animated/contribution-log.svg',
     'static/statistics.svg', 'static/arsenal.svg',
     'static/navigation/portfolio.svg', 'static/navigation/repositories.svg',
-    'static/navigation/linkedin.svg', 'static/navigation/email.svg',
+    'static/navigation/linkedin.svg', 'animated/navigation/email.svg',
   ].map((path) => assetRoot + path));
   assert.deepEqual(items.map(([, , width]) => width), [
     '100%', '100%', '100%', '100%', '100%', '50%', '50%', '50%', '50%',
@@ -64,7 +64,7 @@ test('assembles the six configurable modules in order with nine resolving relati
   const sources = [...readme.matchAll(/<source media="\(prefers-reduced-motion: reduce\)" srcset="([^"]+)">/g)].map(([, path]) => path);
   assert.deepEqual(sources, [
     'static/hero.svg', 'static/wanted.svg',
-    'static/contribution-log.svg',
+    'static/contribution-log.svg', 'static/navigation/email.svg',
   ].map((path) => assetRoot + path));
   assert.match(readme, /max-width: 600px[^>]+static\/arsenal-narrow.svg/);
   for (const path of [...paths, ...sources]) {
@@ -86,10 +86,11 @@ test('takes all navigation destinations and introduction text from configuration
   };
   edited.displayName = 'Captain <North> & Crew';
   const { readme, assets } = composeProfile(edited, artwork, snapshot);
-  assert.deepEqual([...readme.matchAll(/<a href="([^"]+)"><img/g)].map(([, href]) => href), [
+  assert.deepEqual([...readme.matchAll(/<a href="([^"]+)">(?:<picture>|<img)/g)].map(([, href]) => href), [
     'https://example.test/portfolio?a=1&amp;b=2',
     edited.links.repositories, edited.links.linkedin, 'mailto:north%2Bcrew@example.test',
   ]);
+  assert.match(readme, /<a href="mailto:north%2Bcrew@example.test"><picture><source[^>]+static\/navigation\/email\.svg"><img[^>]+animated\/navigation\/email\.svg"[^>]+><\/picture><\/a>/);
   assert.ok(readme.includes('Captain &lt;North&gt; &amp; Crew'));
   assert.ok(assets.get('animated/wanted.svg').includes('Captain &lt;North&gt; &amp; Crew'));
   assert.ok(assets.get('static/wanted.svg').includes('Captain &lt;North&gt; &amp; Crew'));
@@ -113,7 +114,7 @@ test('can independently enable and reorder modules without adding unrelated imag
     { id: 'socials', enabled: true }, { id: 'hero', enabled: false }, { id: 'statistics', enabled: true },
   ]);
   assert.deepEqual(sections.map(section => section.id), ['socials','statistics']);
-  assert.equal(assets.size, 5);
+  assert.equal(assets.size, 6);
   assert.throws(() => composeProfile(profile, artwork, snapshot, [
     { id: 'hero', enabled: true }, { id: 'hero', enabled: true },
   ]), /Invalid section layout/);

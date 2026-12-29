@@ -339,7 +339,7 @@ test('renders and checks a ready snapshot offline, deterministically and with bo
   await writeFile(join(root, 'config/profile.json'), JSON.stringify(profile));
   await writeFile(join(root, 'data/github.json'), JSON.stringify(large));
   assert.match(await runProfileCommand(root, 'render'), /offline/);
-  assert.match(await runProfileCommand(root, 'check'), /Verified 15 generated files/);
+  assert.match(await runProfileCommand(root, 'check'), /Verified 16 generated files/);
   const wanted = await readFile(join(root, 'assets/grand-line/animated/wanted.svg'), 'utf8');
   assert.match(wanted, /฿ 9,007,199,254,740,991,000,000/);
   const bountySize = Number(wanted.match(/font-size="([\d.]+)"[^>]*>฿ 9,007/)?.[1]);
@@ -392,7 +392,7 @@ test('cutover publishes one canonical README and rolls it back if the snapshot r
   assert.equal(paths.filter(path => /README.*\.md$/.test(path)).length, 1);
   await writeFile(join(root, 'config/profile.json'), JSON.stringify(profile));
   assert.match(await runProfileCommand(root, 'render'), /Updated 0 files/);
-  assert.match(await runProfileCommand(root, 'check'), /Verified 15 generated files/);
+  assert.match(await runProfileCommand(root, 'check'), /Verified 16 generated files/);
 
   await assert.rejects(run(fixtureRequest({ days: calendarFixture(() => 2) }).request, async (from, to) => {
     if (to === join(root, 'data/github.json')) throw new Error('snapshot replacement blocked');

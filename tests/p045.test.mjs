@@ -74,6 +74,7 @@ test('every curated technology has a unique, locally embedded icon and an access
     [domain, technologies.map(({ name }) => name).join('|')]), approved);
   const ids = profile.technologyCategories.flatMap(({ technologies }) => technologies.map(({ id }) => id));
   assert.equal(new Set(ids).size, ids.length);
+  assert.equal(ids.length, 32);
   const iconIds = svg => [...svg.matchAll(/data-tech-icon="([^"]+)"/g)].map(([, id]) => id);
   assert.deepEqual(iconIds(stack).toSorted(), ids.toSorted());
   assert.deepEqual(iconIds(narrow), iconIds(stack));
@@ -82,9 +83,21 @@ test('every curated technology has a unique, locally embedded icon and an access
   assert.doesNotMatch(readme + stack, /East Blue|Water 7|Enies Lobby|Egghead|Wano/);
   for (const [, names] of approved) {
     for (const name of names.split('|')) {
-      assert.ok(narrow.includes('>' + name + '</text>'), name);
+      assert.ok(narrow.includes('data-tech-label="' + name + '"'), name);
       assert.ok(readme.includes(name), name);
     }
+  }
+  const rowCounts = svg => [...svg.matchAll(/data-tier-row="\d+" data-items="(\d+)"/g)].map(([, count]) => Number(count));
+  assert.deepEqual(rowCounts(stack), [6, 6, 7, 7, 6]);
+  assert.deepEqual(rowCounts(narrow), [3, 3, 3, 3, 4, 4, 4, 4, 4]);
+  for (const svg of [stack, narrow]) {
+    const height = Number(svg.match(/viewBox="0 0 1000 (\d+)"/)[1]);
+    const lastRow = svg.slice(svg.lastIndexOf('data-tier-row='));
+    const labels = [...lastRow.matchAll(/<text[^>]+ x="([\d.]+)" y="(\d+)"/g)];
+    assert.ok(Math.max(...labels.map(([, , y]) => Number(y))) < height - 30);
+    assert.ok(Math.abs(Number(labels[0][1]) + Number(labels.at(-1)[1]) - 1000) < .01);
+    assert.match(svg, />GitHub<\/text><text[^>]+>Actions<\/text>/);
+    assert.match(svg, />Cloudflare<\/text><text[^>]+>Pages<\/text>/);
   }
 });
 
