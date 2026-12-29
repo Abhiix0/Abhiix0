@@ -16,3 +16,7 @@ The [P03 data pipeline](github-data.md) completed an authenticated refresh and i
 ## P05 release status
 
 The [P05 release log](p05-release.md) tracks implementation, local qualification, hosted qualification, deployment, first real automation run and legacy cleanup independently.
+
+## P06 final release
+
+The [final audit](final-audit.md) records canonical README consolidation, hosted qualification, credential status, cutover and deferred cleanup. Follow [maintenance](maintenance.md) for current commands.

@@ -1,5 +1,7 @@
 # P05 release log — The Final Voyage
 
+> Historical phase record. Paths and commands describe that phase. See [current maintenance](maintenance.md) and the [final audit](final-audit.md).
+
 ## Starting audit
 
 - Repository `Abhiix0/Abhiix0`, authenticated GitHub account `Abhiix0`, default branch `main`.

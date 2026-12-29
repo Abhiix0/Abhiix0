@@ -1,5 +1,7 @@
 # Legacy profile audit
 
+> Historical phase record. Paths and commands describe that phase. See [current maintenance](maintenance.md) and the [final audit](final-audit.md).
+
 P00 started from the clean local `Revamp` branch at `6bf40d9` (Banner revamp with new theme). Local `main` and the initial `origin/main` ref pointed to the same commit. A fetch found the published `main` at `e3aa8e6`, with changes to the README and the two generated stats cards. P00 merged those upstream commits into its development branch to preserve the published composition. The fetched `origin/output` at `13a2df5` contains both snake variants and `.nojekyll`.
 
 | Item | Baseline and dependencies | Migration |

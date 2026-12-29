@@ -1,5 +1,7 @@
 # P04 — Motion, Identity & Visual Polish Review
 
+> Historical phase record. Paths and commands describe that phase. See [current maintenance](maintenance.md) and the [final audit](final-audit.md).
+
 ## Animation architecture
 
 P04 introduces a reusable, self-contained SVG/CSS motion system in [`src/renderers/motion.mjs`](../src/renderers/motion.mjs) and safe `<style><![CDATA[...]]></style>` support in [`src/renderers/svg.mjs`](../src/renderers/svg.mjs).

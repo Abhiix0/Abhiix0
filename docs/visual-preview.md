@@ -1,6 +1,8 @@
 # P01 visual review
 
-Open the [local preview](../preview/p01.html) to inspect the generated assets. The preview uses ordinary image tags and the configured destinations for the four navigation signs. It works from a local file. Regenerate it and the SVGs from the repository root.
+> Historical phase record. Paths and commands describe that phase. See [current maintenance](maintenance.md) and the [final audit](final-audit.md).
+
+Open the [local preview](https://github.com/Abhiix0/Abhiix0/blob/c9e3cac914a37eb85b683800fb1b07fc6bb74367/preview/p01.html) to inspect the generated assets. The preview uses ordinary image tags and the configured destinations for the four navigation signs. It works from a local file. Regenerate it and the SVGs from the repository root.
 
 ```powershell
 npm.cmd run render:p01
@@ -11,18 +13,18 @@ Invoke-Item .\preview\p01.html
 
 | Prototype | Asset | Size |
 | --- | --- | ---: |
-| Hero | [`hero.svg`](../assets/grand-line/static/p01/hero.svg) | 618,885 bytes |
-| Wanted poster | [`wanted.svg`](../assets/grand-line/static/p01/wanted.svg) | 659,128 bytes |
-| Navigation | [Portfolio](../assets/grand-line/links/portfolio.svg), [Repositories](../assets/grand-line/links/repositories.svg), [LinkedIn](../assets/grand-line/links/linkedin.svg), [Email](../assets/grand-line/links/email.svg) | 2,678–3,081 bytes each |
-| Island studies | [East Blue](../assets/grand-line/static/p01/islands/east-blue.svg), [Water 7](../assets/grand-line/static/p01/islands/water-7.svg), [Enies Lobby](../assets/grand-line/static/p01/islands/enies-lobby.svg), [Egghead](../assets/grand-line/static/p01/islands/egghead.svg), [Wano](../assets/grand-line/static/p01/islands/wano.svg) | 155,473–196,046 bytes each |
-| Ship and ocean layer study | [`ship-and-ocean.svg`](../assets/grand-line/static/p01/ship-and-ocean.svg) | 444,034 bytes |
-| Footer | [`footer.svg`](../assets/grand-line/static/p01/footer.svg) | 500,566 bytes |
+| Hero | [`hero.svg`](https://github.com/Abhiix0/Abhiix0/blob/c9e3cac914a37eb85b683800fb1b07fc6bb74367/assets/grand-line/static/p01/hero.svg) | 618,885 bytes |
+| Wanted poster | [`wanted.svg`](https://github.com/Abhiix0/Abhiix0/blob/c9e3cac914a37eb85b683800fb1b07fc6bb74367/assets/grand-line/static/p01/wanted.svg) | 659,128 bytes |
+| Navigation | [Portfolio](https://github.com/Abhiix0/Abhiix0/blob/c9e3cac914a37eb85b683800fb1b07fc6bb74367/assets/grand-line/links/portfolio.svg), [Repositories](https://github.com/Abhiix0/Abhiix0/blob/c9e3cac914a37eb85b683800fb1b07fc6bb74367/assets/grand-line/links/repositories.svg), [LinkedIn](https://github.com/Abhiix0/Abhiix0/blob/c9e3cac914a37eb85b683800fb1b07fc6bb74367/assets/grand-line/links/linkedin.svg), [Email](https://github.com/Abhiix0/Abhiix0/blob/c9e3cac914a37eb85b683800fb1b07fc6bb74367/assets/grand-line/links/email.svg) | 2,678–3,081 bytes each |
+| Island studies | [East Blue](https://github.com/Abhiix0/Abhiix0/blob/c9e3cac914a37eb85b683800fb1b07fc6bb74367/assets/grand-line/static/p01/islands/east-blue.svg), [Water 7](https://github.com/Abhiix0/Abhiix0/blob/c9e3cac914a37eb85b683800fb1b07fc6bb74367/assets/grand-line/static/p01/islands/water-7.svg), [Enies Lobby](https://github.com/Abhiix0/Abhiix0/blob/c9e3cac914a37eb85b683800fb1b07fc6bb74367/assets/grand-line/static/p01/islands/enies-lobby.svg), [Egghead](https://github.com/Abhiix0/Abhiix0/blob/c9e3cac914a37eb85b683800fb1b07fc6bb74367/assets/grand-line/static/p01/islands/egghead.svg), [Wano](https://github.com/Abhiix0/Abhiix0/blob/c9e3cac914a37eb85b683800fb1b07fc6bb74367/assets/grand-line/static/p01/islands/wano.svg) | 155,473–196,046 bytes each |
+| Ship and ocean layer study | [`ship-and-ocean.svg`](https://github.com/Abhiix0/Abhiix0/blob/c9e3cac914a37eb85b683800fb1b07fc6bb74367/assets/grand-line/static/p01/ship-and-ocean.svg) | 444,034 bytes |
+| Footer | [`footer.svg`](https://github.com/Abhiix0/Abhiix0/blob/c9e3cac914a37eb85b683800fb1b07fc6bb74367/assets/grand-line/static/p01/footer.svg) | 500,566 bytes |
 
 The hero places the title over the open water to the left of the navigator. The footer keeps the navigator and sunset visible on the left, with the closing text on the right. The wanted poster uses the dedicated original portrait, the configured name and biography, and a pending bounty ribbon. The five island studies pair the original cutouts with chart styling and configured labels. The ship study keeps the ocean, route and sprite in separate SVG groups for later use.
 
 ## Artwork and optimization
 
-The seven supplied originals retain the filenames and PNG bytes recorded in the [artwork manifest](../assets/grand-line/artwork/ARTWORK-MANIFEST.md) and [export inventory](../assets/grand-line/artwork/optimized/inventory.json). Source images live under `assets/grand-line/artwork/` and the WebP derivatives live in its `optimized/` directory.
+The seven supplied originals retain the filenames and PNG bytes recorded in the [artwork manifest](https://github.com/Abhiix0/Abhiix0/blob/c9e3cac914a37eb85b683800fb1b07fc6bb74367/assets/grand-line/artwork/ARTWORK-MANIFEST.md) and [export inventory](https://github.com/Abhiix0/Abhiix0/blob/c9e3cac914a37eb85b683800fb1b07fc6bb74367/assets/grand-line/artwork/optimized/inventory.json). Source images live under `assets/grand-line/artwork/` and the WebP derivatives live in its `optimized/` directory.
 
 | Source PNG | Original bytes | Export dimensions | Optimized bytes |
 | --- | ---: | --- | ---: |

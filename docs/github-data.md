@@ -7,11 +7,11 @@ The generated candidate reads [`data/github.json`](../data/github.json). The liv
 | Command | Effect |
 | --- | --- |
 | `npm.cmd run data:refresh` | Fetch the complete GraphQL dataset, validate it, render the candidate, and publish the snapshot and generated files together. |
-| `npm.cmd run render` | Regenerate from the current validated snapshot offline. The live README is included after the cutover switch is enabled. |
+| `npm.cmd run render` | Regenerate from the current validated snapshot offline. The sole generated README is `README.md`. |
 | `npm.cmd run check:generated` | Compare all generated outputs with an offline render of the current inputs. |
 | `npm.cmd run data:recover` | Restore the previous generation after an interrupted publication. Run after the original process has stopped. |
 
-Before cutover, candidate refresh uses `GITHUB_TOKEN`, then `GH_TOKEN`, then an existing `gh` session for `github.com`. From the repository root, `node --env-file=.env scripts/render-profile.mjs refresh` loads a token from the ignored `.env` file for the refresh process. The process captures the CLI token internally and sends it only as an authorization header to the fixed GitHub GraphQL endpoint. Use a token with the least access needed for the desired public view. Fine-grained personal access tokens include public repository read access. GitHub documents `public_repo` for classic tokens accessing public repositories, and optional `read:user` for private and internal contributions. An account-wide or SSO-authorized credential can see a different aggregate contribution view. [GraphQL authentication](https://docs.github.com/en/graphql/guides/forming-calls-with-graphql) · [User schema](https://docs.github.com/en/graphql/reference/users)
+For local development without `PROFILE_DATA_TOKEN`, refresh uses `GITHUB_TOKEN`, then `GH_TOKEN`, then an existing `gh` session for `github.com`. From the repository root, `node --env-file=.env scripts/render-profile.mjs refresh` loads a token from the ignored `.env` file for the refresh process. The process captures the CLI token internally and sends it only as an authorization header to the fixed GitHub GraphQL endpoint. Use a token with the least access needed for the desired public view. Fine-grained personal access tokens include public repository read access. GitHub documents `public_repo` for classic tokens accessing public repositories, and optional `read:user` for private and internal contributions. An account-wide or SSO-authorized credential can see a different aggregate contribution view. [GraphQL authentication](https://docs.github.com/en/graphql/guides/forming-calls-with-graphql) · [User schema](https://docs.github.com/en/graphql/reference/users)
 
 ## Queries and validation
 

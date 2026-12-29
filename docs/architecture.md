@@ -4,33 +4,30 @@ The repository is the public GitHub profile for `Abhiix0` and will contain the s
 
 | Path | Responsibility |
 | --- | --- |
-| `README.md` | GitHub profile entry point. The legacy README remains live until the explicit `publishReadme` cutover. After cutover it is generated from the same composition as the retained candidate. |
-| `README.grand-line.md` | Generated motion-aware candidate in the approved seven-section order. |
-| `config/profile.json` | Editable identity, optional biography metadata, navigation destinations, bounty multiplier and categorized technology lists. |
+| `README.md` | Canonical generated profile on the release and production branches. The previous public README remains on main through cutover. |
+| `config/profile.json` | Editable identity, navigation destinations, bounty multiplier and categorized technology lists. |
 | `data/github.json` | Versioned GitHub snapshot. The pending or validated ready GitHub snapshot. |
 | `src/config.mjs` | Module-relative JSON loaders and validators for the profile and both snapshot states. |
 | `tests/config.test.mjs` | Native Node tests for the loaders and validation rules. |
-| `tests/p01.test.mjs` | Native Node tests for artwork integrity, SVG metadata and deterministic output. |
+| `tests/svg-artwork.test.mjs` | Native checks for artwork integrity and SVG safety. |
 | `tests/p02.test.mjs` | Candidate ordering and links, repeated output, and isolated calendar and language fixtures. |
 | `assets/grand-line/artwork/` | The seven supplied PNG originals, optimized WebP derivatives and an export inventory. |
-| `assets/grand-line/links/` | The four standalone wooden navigation signs. The surrounding HTML or Markdown supplies each destination. |
-| `assets/grand-line/static/p01/` | Generated hero, poster, island studies, ship and ocean study, and footer for visual review. Current standalone fallback images are in the root of `static/`. |
 | `src/renderers/` | Native ES modules for theme tokens, SVG documents, photo embedding, decorative primitives and prototype composition. |
-| `assets/grand-line/static/p02/` | Historical static panels and the current paired wooden navigation signs. |
+| `assets/grand-line/static/p02/navigation/` | Four current wooden navigation signs. |
 | `assets/grand-line/animated/` and `assets/grand-line/static/` | Current motion and resting variants, with identical viewBoxes per section. |
 | `assets/grand-line/icons/` | Small vendored Simple Icons path inventory, license and disclaimer. |
 | `src/snapshot-view.mjs` | Pure snapshot presentation logic for calendar coordinates, metrics, and language byte shares. |
 | `src/github-client.mjs`, `src/github-data.mjs`, and `src/github-snapshot.mjs` | Authenticated GraphQL requests, paginated data acquisition, and validated snapshot normalization. |
 | `src/profile-pipeline.mjs` and `src/profile-publication.mjs` | Offline generation checks, refresh orchestration, and journaled worktree replacement. |
 | `src/profile-composition.mjs` and `src/profile-preview.mjs` | Candidate HTML assembly and a local preview wrapper around that same markup. |
-| `preview/p01.html` and `preview/p02.html` | The P01 studies and complete P04.5 candidate, using generated SVG files. |
+| `preview/p02.html` | Generated local preview of the canonical composition. |
 | `.github/workflows/` | Existing legacy workflows in P00. `update-voyage.yml` prepares guarded daily and manual production regeneration. |
 
 Create the planned directories when they receive their first real files. SVGs published in the README must contain their own visual resources. Use original supplied art, embedded visual resources where needed, and SVG/CSS for motion. Keep profile links in the README around the image so a browser can open them in GitHub's image presentation. See the [design system](design-system.md), [P01 visual review](visual-preview.md), and [P02 static profile review](p02-review.md).
 
 ## Curated configuration
 
-`githubUsername`, `displayName` and `headline` are required nonempty strings. `biography` is optional metadata. `links.portfolio`, `links.repositories` and `links.linkedin` are absolute HTTPS URLs without credentials. `links.email` is a plain email address used in the `mailto:` link. `bountyMultiplier` is a positive safe integer, initially 1,000,000. `technologyCategories` is an ordered list with at least one category. Each category has an `id`, `domain` and nonempty `technologies` list of `{ id, name }` objects. IDs use lowercase letters or digits with optional hyphen separators. Category IDs are unique among categories. Technology IDs are unique across all categories. The six curated groups are Languages, Frontend, Backend & Databases, AI & Agents, Systems & DevOps, and Developer Tooling & Testing.
+`githubUsername`, `displayName` and `headline` are required nonempty strings. `links.portfolio`, `links.repositories` and `links.linkedin` are absolute HTTPS URLs without credentials. `links.email` is a plain email address used in the `mailto:` link. `bountyMultiplier` is a positive safe integer, initially 1,000,000. `technologyCategories` is an ordered list with at least one category. Each category has an `id`, `domain` and nonempty `technologies` list of `{ id, name }` objects. IDs use lowercase letters or digits with optional hyphen separators. Category IDs are unique among categories. Technology IDs are unique across all categories. The six curated groups are Languages, Frontend, Backend & Databases, AI & Agents, Systems & DevOps, and Developer Tooling & Testing.
 
 Load and validate the config before rendering. Escape curated and GitHub-sourced text at the SVG or README output boundary. The configured repository link opens the public repository tab for the GitHub identity. The portfolio comes from the published GitHub website field, and the email and LinkedIn destinations come from the legacy README.
 
@@ -42,7 +39,7 @@ The `schemaVersion: 1`, `status: "pending"` shape keeps `fetchedAt`, `period`, `
 | --- | --- |
 | `schemaVersion`, `status` | Version 1 and `"ready"`. |
 | `username`, `fetchedAt` | Configured account and ISO 8601 UTC timestamp for the successful retrieval. |
-| `period` | `{ startDate, endDate }` with inclusive dates in `YYYY-MM-DD`. Use the UTC date at fetch start as `endDate` and subtract 364 UTC calendar days for `startDate`. The final day can be partial. |
+| `period` | `{ startDate, endDate }` with inclusive dates in `YYYY-MM-DD`. New refreshes use the last fully closed UTC day as `endDate` and subtract 364 UTC calendar days for `startDate`. Previously validated snapshots with a partial last day remain renderable. |
 | `contributions` | Array of exactly 365 `{ date, count }` entries in ascending date order, including actual zero-count days. Counts come from GitHub's contribution calendar as visible publicly for `Abhiix0`. Use only days inside the defined period. |
 | `repositories` | Array of owned public repositories excluding forks. Keep `{ id, name, archived, stars, languages }` for each, with `languages` an array of `{ name, bytes, color }` from the repository's language connection. Sort repos by ID and languages by name for stable output. |
 | `metrics`, `languageTotals`, `languageDistribution` | Recomputed activity and public-repository metrics, all aggregated nonzero language bytes, and the ranked display shares in tenths of a percent. |

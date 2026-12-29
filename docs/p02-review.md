@@ -1,6 +1,8 @@
 # P02 static profile review
 
-The [candidate README](../README.grand-line.md) presents the hero, wanted poster, navigation, Contribution Log, Grand Line Map, Captain's Log, and sunset footer in order. It reuses the approved hero, wanted poster, and footer SVGs. The same wooden signs sit on a continuous navy deck in two linked rows. Rope edges and a shared ocean palette carry the transitions into the illustrated sections.
+> Historical phase record. Paths and commands describe that phase. See [current maintenance](maintenance.md) and the [final audit](final-audit.md).
+
+The [candidate README](https://github.com/Abhiix0/Abhiix0/blob/c9e3cac914a37eb85b683800fb1b07fc6bb74367/README.grand-line.md) presents the hero, wanted poster, navigation, Contribution Log, Grand Line Map, Captain's Log, and sunset footer in order. It reuses the approved hero, wanted poster, and footer SVGs. The same wooden signs sit on a continuous navy deck in two linked rows. Rope edges and a shared ocean palette carry the transitions into the illustrated sections.
 
 Generate the candidate, its SVG files, and the [full local preview](../preview/p02.html) from the repository root.
 
