@@ -2,7 +2,7 @@ import { copyFile, mkdir, readFile, readdir, rename, rmdir, stat, unlink, writeF
 import { dirname, join } from 'node:path';
 
 const directory = '.grand-line-publication';
-const targetPath = /^(?:data\/github\.json|README(?:\.grand-line)?\.md|preview\/p02\.html|assets\/grand-line\/(?:animated|static)\/(?:[a-z\d-]+\/)*[a-z\d-]+\.svg)$/;
+const targetPath = /^(?:data\/github\.json|README\.md|preview\/p02\.html|assets\/grand-line\/(?:animated|static)\/(?:[a-z\d-]+\/)*[a-z\d-]+\.svg)$/;
 
 async function optionalRead(path) {
   try {

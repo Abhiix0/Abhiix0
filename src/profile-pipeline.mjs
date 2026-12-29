@@ -17,7 +17,7 @@ export function validateReadmeAssets(readme, files) {
   const allRefs = [...imgRefs, ...sourceRefs];
 
   if (!imgRefs.length) {
-    throw new Error('Candidate README must reference generated images.');
+    throw new Error('Profile README must reference generated images.');
   }
 
   for (const ref of allRefs) {
@@ -51,7 +51,7 @@ export function validateReadmeAssets(readme, files) {
   const referencedSet = new Set(allRefs);
   for (const path of files.keys()) {
     if (!referencedSet.has(path)) {
-      throw new Error(`Generated asset is not referenced by candidate README: ${path}`);
+      throw new Error(`Generated asset is not referenced by profile README: ${path}`);
     }
   }
 }
@@ -64,8 +64,7 @@ export function generatedFiles(profile, artwork, snapshot) {
   const { assets, readme } = composeProfile(profile, artwork, snapshot);
   const files = new Map([...assets].map(([path, svg]) => ['assets/grand-line/' + path, svg]));
   validateReadmeAssets(readme, files);
-  files.set('README.grand-line.md', readme);
-  if (profile.publishReadme === true) files.set('README.md', readme);
+  files.set('README.md', readme);
   files.set('preview/p02.html', renderProfilePreview(profile.headline, readme));
   return files;
 }

@@ -102,7 +102,7 @@ test('reproduces the checked-in candidate, the exact markup in the preview, and 
   const expected = await output;
   assert.deepEqual(composeProfile(profile, artwork, snapshot), expected);
   const version = composeProfile(profile, artwork, await loadSnapshot(profile.githubUsername));
-  assert.equal(await read('README.grand-line.md'), version.readme);
+  assert.equal(await read('README.md'), version.readme);
   const preview = await read('preview/p02.html');
   assert.ok(preview.includes(version.readme));
   assert.equal(preview, renderProfilePreview(profile.headline, version.readme));

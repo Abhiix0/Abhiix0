@@ -13,9 +13,9 @@ npm run render
 npm run check:generated
 ```
 
-Use `npm.cmd` in PowerShell if the npm script shim is blocked. Open `preview/p02.html` for normal and reduced motion. The archive-only `npm run render:p01` regenerates the P01 studies.
+Use `npm.cmd` in PowerShell if the npm script shim is blocked. Open `preview/p02.html` for normal and reduced motion. Historical P01 studies are preserved in Git history.
 
-The `publishReadme` flag is the cutover switch. With it set to `false`, offline rendering and refresh update the candidate and generated assets. An approved production cutover changes it to `true`, runs the offline renderer, verifies all outputs and commits the flag, both identical READMEs and their assets together. After that, `npm run render` also regenerates the live README and `npm run check:generated` checks its agreement with the snapshot. The snapshot is replaced last during a refresh.
+The only generated README is `README.md`. The `publishReadme` flag remains a production credential gate: set it to `true` only after owner-approved credential qualification and before merging into main. Offline rendering on the release branch generates the README and assets; `npm run check:generated` verifies them against the snapshot. The snapshot is replaced last during a refresh.
 
 ## Animation and artwork
 

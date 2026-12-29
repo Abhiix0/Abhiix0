@@ -8,7 +8,6 @@
   },
   "scripts": {
     "test": "node --test",
-    "render:p01": "node scripts/render-p01.mjs",
     "data:refresh": "node scripts/render-profile.mjs refresh",
     "data:refresh:production": "node scripts/render-profile.mjs refresh-production",
     "data:compare": "node scripts/compare-profile-data.mjs",

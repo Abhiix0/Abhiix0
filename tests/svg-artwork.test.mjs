@@ -2,21 +2,12 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { loadProfile } from '../src/config.mjs';
-import { emptySnapshot } from '../src/github-snapshot.mjs';
-import { artworkImage, loadArtwork, webpDataUri } from '../src/renderers/artwork.mjs';
-import { renderPrototypes } from '../src/renderers/p01.mjs';
+import { artworkImage, webpDataUri } from '../src/renderers/artwork.mjs';
 import { escapeXml, layer, svgDocument, svgText } from '../src/renderers/svg.mjs';
 import { CANVAS_WIDTH, THEME, TILE_WIDTH, validateTheme } from '../src/renderers/theme.mjs';
 
 const assetRoot = new URL('../assets/grand-line/', import.meta.url);
 const artworkRoot = new URL('artwork/', assetRoot);
-const renderInputs = Promise.all([loadProfile(), loadArtwork(), emptySnapshot]);
-
-async function render() {
-  return renderPrototypes(...await renderInputs);
-}
-
 test('escapes XML text, attributes and invalid code points', () => {
   assert.equal(escapeXml(`<&>"'`), '&lt;&amp;&gt;&quot;&apos;');
   assert.equal(escapeXml('north\u0000south\uD800'), 'north\uFFFDsouth\uFFFD');
@@ -89,61 +80,4 @@ test('embeds exact WebP bytes and rejects external or non-WebP artwork', async (
   assert.throws(() => webpDataUri(Buffer.from('wrong file')), /WebP image data/);
   assert.throws(() => artworkImage('https://example.test/source.webp', { width: 1, height: 1 }), /embedded WebP data URI/);
 
-  const [, artwork] = await renderInputs;
-  const assets = await render();
-  const artworkBySection = new Map([
-    ['static/p01/hero.svg', [artwork.hero]],
-    ['static/p01/wanted.svg', [artwork.parchment, artwork.portrait]],
-    ['static/p01/ship-and-ocean.svg', [artwork.ocean, artwork.ship]],
-    ['static/p01/footer.svg', [artwork.sunset]],
-  ]);
-  for (const id of ['east-blue', 'water-7', 'enies-lobby', 'egghead', 'wano']) {
-    artworkBySection.set(`static/p01/islands/${id}.svg`, [artwork[id]]);
-  }
-
-  for (const [path, svg] of assets) {
-    const images = [...svg.matchAll(/<image [^>]+href="([^"]+)"/g)].map(([, uri]) => uri);
-    assert.deepEqual(images, artworkBySection.get(path) ?? [], path);
-  }
-});
-
-test('renders the same thirteen independent SVGs on disk and in memory', async () => {
-  const assets = await render();
-  assert.equal(assets.size, 13);
-  assert.deepEqual(await render(), assets);
-
-  for (const [path, svg] of assets) {
-    const checkedIn = await readFile(new URL(path, assetRoot), 'utf8');
-    assert.equal(checkedIn.replaceAll('\r\n', '\n'), svg, `Regenerate ${path} with npm run render:p01`);
-  }
-
-  const poster = assets.get('static/p01/wanted.svg');
-  assert.match(poster, /data-layer="bounty"[\s\S]*BOUNTY PENDING/);
-  const [profile, artwork, snapshot] = await renderInputs;
-  const withoutBiography = renderPrototypes({ ...profile, biography: undefined }, artwork, snapshot);
-  assert.doesNotMatch(withoutBiography.get('static/p01/wanted.svg'), /undefined/);
-  assert.match(assets.get('static/p01/ship-and-ocean.svg'), /data-layer="ocean"[\s\S]+data-layer="ship"/);
-});
-
-test('keeps every prototype accessible, static and self-contained', async () => {
-  for (const [path, svg] of await render()) {
-    const title = svg.match(/aria-labelledby="([^"]+)"/)?.[1];
-    const description = svg.match(/aria-describedby="([^"]+)"/)?.[1];
-    assert.ok(title && svg.includes(`<title id="${title}">`), path);
-    assert.ok(description && svg.includes(`<desc id="${description}">`), path);
-    assert.doesNotMatch(svg, /<\s*(?:script|foreignObject|iframe|object|embed|animate\w*|set)\b|<!DOCTYPE|<!ENTITY|\son[a-z]+\s*=/i, path);
-    assert.doesNotMatch(svg, /(?:javascript:|@import|@font-face)/i, path);
-
-    const markup = svg.replace(' xmlns="http://www.w3.org/2000/svg"', '');
-    assert.doesNotMatch(markup, /https?:\/\/|(?:^|\s)(?:href|src)="(?:\/\/|[^#d])/i, path);
-
-    for (const [, reference] of svg.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
-      assert.match(reference, /^(?:#[a-z\d-]+|data:image\/webp;base64,[a-z\d+/]+=*)$/i, path);
-    }
-
-    for (const [, fragment] of svg.matchAll(/url\(([^)]+)\)/g)) {
-      assert.match(fragment, /^#[a-z\d-]+$/i, path);
-      assert.ok(svg.includes(`id="${fragment.slice(1)}"`), `${path}: ${fragment}`);
-    }
-  }
 });

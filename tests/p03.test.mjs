@@ -268,14 +268,14 @@ test('keeps the last successful snapshot and assets if a later API refresh fails
   const run = (request) => withPublication(root, (publish) => refreshProfile({ request, publish, profile, artwork, now }));
   await run(fixtureRequest().request);
   const snapshot = await readFile(join(root, 'data/github.json'), 'utf8');
-  const candidate = await readFile(join(root, 'README.grand-line.md'), 'utf8');
+  const candidate = await readFile(join(root, 'README.md'), 'utf8');
   const captainPath = 'assets/grand-line/animated/captains-log.svg';
   const captainStaticPath = 'assets/grand-line/static/captains-log.svg';
   const captain = await readFile(join(root, captainPath), 'utf8');
   const captainStatic = await readFile(join(root, captainStaticPath), 'utf8');
   await assert.rejects(run(fixtureRequest({ days: calendarFixture().slice(1) }).request), /calendar/);
   assert.equal(await readFile(join(root, 'data/github.json'), 'utf8'), snapshot);
-  assert.equal(await readFile(join(root, 'README.grand-line.md'), 'utf8'), candidate);
+  assert.equal(await readFile(join(root, 'README.md'), 'utf8'), candidate);
   assert.equal(await readFile(join(root, captainPath), 'utf8'), captain);
   assert.equal(await readFile(join(root, captainStaticPath), 'utf8'), captainStatic);
 });
@@ -285,7 +285,7 @@ test('preserves pending data and restores a partial publication after a file rep
   const [profile, artwork] = await inputs;
   await mkdir(join(root, 'data'));
   await writeFile(join(root, 'data/github.json'), JSON.stringify(emptySnapshot));
-  await writeFile(join(root, 'README.grand-line.md'), 'previous');
+  await writeFile(join(root, 'README.md'), 'previous');
   await assert.rejects(withPublication(root, (publish) => refreshProfile({
     profile, artwork, publish, now, request: async () => { throw new Error('fixture API failure'); },
   })), /fixture API failure/);
@@ -296,9 +296,9 @@ test('preserves pending data and restores a partial publication after a file rep
     await rename(from, to);
   };
   await assert.rejects(withPublication(root, (publish) => publish(new Map([
-    ['README.grand-line.md', 'replacement'], ['data/github.json', 'replacement'],
+    ['README.md', 'replacement'], ['data/github.json', 'replacement'],
   ])), { replace }), /fixture replacement failure/);
-  assert.equal(await readFile(join(root, 'README.grand-line.md'), 'utf8'), 'previous');
+  assert.equal(await readFile(join(root, 'README.md'), 'utf8'), 'previous');
   assert.deepEqual(JSON.parse(await readFile(join(root, 'data/github.json'), 'utf8')), emptySnapshot);
   assert.equal(await recoverPublication(root), false);
 });
@@ -336,24 +336,20 @@ test('recovers a durable journal left by an interrupted process', async (t) => {
   const stage = join(root, '.grand-line-publication');
   await mkdir(stage);
   await mkdir(join(root, 'preview'));
-  await writeFile(join(root, 'README.grand-line.md'), 'interrupted candidate');
   await writeFile(join(root, 'README.md'), 'interrupted production');
   await writeFile(join(root, 'preview/p02.html'), 'interrupted preview');
   await writeFile(join(stage, 'owner'), '0');
-  await writeFile(join(stage, 'old-0'), 'last successful candidate');
-  await writeFile(join(stage, 'old-1'), 'last successful production');
+  await writeFile(join(stage, 'old-0'), 'last successful production');
   await writeFile(join(stage, 'journal.json'), JSON.stringify([
-    { path: 'README.grand-line.md', existed: true },
     { path: 'README.md', existed: true },
     { path: 'preview/p02.html', existed: false },
   ]));
   assert.equal(await recoverPublication(root), true);
-  assert.equal(await readFile(join(root, 'README.grand-line.md'), 'utf8'), 'last successful candidate');
   assert.equal(await readFile(join(root, 'README.md'), 'utf8'), 'last successful production');
   await assert.rejects(readFile(join(root, 'preview/p02.html')), { code: 'ENOENT' });
 });
 
-test('cutover enables matching README outputs and rolls them both back if the snapshot replacement fails', async (t) => {
+test('cutover publishes one canonical README and rolls it back if the snapshot replacement fails', async (t) => {
   const root = await workspace(t);
   const [configured, artwork] = await inputs;
   const candidate = { ...configured, publishReadme: false };
@@ -373,10 +369,10 @@ test('cutover enables matching README outputs and rolls them both back if the sn
   const paths = productionManifest(profile, artwork, ready.snapshot);
   assert.equal(paths.at(-1), 'data/github.json');
   const before = await Promise.all(paths.map(path => readFile(join(root, path), 'utf8')));
-  assert.equal(before[paths.indexOf('README.md')], before[paths.indexOf('README.grand-line.md')]);
+  assert.equal(paths.filter(path => /README.*\.md$/.test(path)).length, 1);
   await writeFile(join(root, 'config/profile.json'), JSON.stringify(profile));
   assert.match(await runProfileCommand(root, 'render'), /Updated 0 files/);
-  assert.match(await runProfileCommand(root, 'check'), /Verified 19 generated files/);
+  assert.match(await runProfileCommand(root, 'check'), /Verified 18 generated files/);
 
   await assert.rejects(run(fixtureRequest({ days: calendarFixture(() => 2) }).request, async (from, to) => {
     if (to === join(root, 'data/github.json')) throw new Error('snapshot replacement blocked');

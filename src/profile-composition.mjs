@@ -2,7 +2,7 @@ import { calculateBounty, formatUtcDate, summarizeSnapshot } from './snapshot-vi
 import { captainDescription, renderCaptainLog } from './renderers/captain.mjs';
 import { renderContributionLog } from './renderers/contribution.mjs';
 import { renderGrandLineMap, techDescription } from './renderers/map.mjs';
-import { navigation, renderNavigationSign } from './renderers/p01.mjs';
+import { navigation, renderNavigationSign } from './renderers/navigation.mjs';
 import { renderFooter, renderHero, renderWanted } from './renderers/panels.mjs';
 import { escapeXml } from './renderers/svg.mjs';
 

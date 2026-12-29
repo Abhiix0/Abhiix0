@@ -94,7 +94,7 @@ test('animated and static variants preserve identical dimensions, data, and acce
 test('validateReadmeAssets detects missing static fallbacks, unsafe paths, and unreferenced files', async () => {
   const [profile, artwork, snapshot] = await inputs;
   const files = generatedFiles(profile, artwork, snapshot);
-  const readme = files.get('README.grand-line.md');
+  const readme = files.get('README.md');
   const svgFiles = new Map([...files].filter(([k]) => k.endsWith('.svg')));
 
   // Valid case passes (including intentional duplicate references)
@@ -125,4 +125,12 @@ test('validateReadmeAssets detects missing static fallbacks, unsafe paths, and u
   const extraFile = new Map(svgFiles);
   extraFile.set('assets/grand-line/static/orphan.svg', '<svg/>');
   assert.throws(() => validateReadmeAssets(readme, extraFile), /not referenced/);
+});
+
+test('generates only the canonical profile README and no obsolete phase SVGs', async () => {
+  const [profile, artwork, snapshot] = await inputs;
+  const files = generatedFiles(profile, artwork, snapshot);
+  assert.deepEqual([...files.keys()].filter(path => /^README.*\.md$/.test(path)), ['README.md']);
+  assert.equal([...files.keys()].filter(path => path.endsWith('.svg')).length, 16);
+  assert.ok([...files.keys()].every(path => !/\/static\/(?:p01|p03)\//.test(path)));
 });
