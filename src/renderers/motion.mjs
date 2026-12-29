@@ -5,8 +5,7 @@ export const MOTION_TOKENS = Object.freeze({
   flagFlutter: '2.7s',
   shipRocking: '4s',
   shipWake: '3s',
-  paperArrival: '1.45s',
-  paperFloat: '7.2s',
+  paperCycle: '12s',
   compassAccent: '7s',
 });
 

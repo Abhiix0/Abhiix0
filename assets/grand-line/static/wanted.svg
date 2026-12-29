@@ -2,7 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="358" viewBox="0 0 1000 358" role="img" aria-labelledby="wanted-title" aria-describedby="wanted-description" xml:lang="en">
   <title id="wanted-title">Wanted — Abhinav Sai</title>
   <desc id="wanted-description">Wanted, dead or alive: Abhinav Sai. Fictional contribution-based bounty: ฿ 2,470,000,000.</desc>
-  <defs><clipPath id="card"><rect width="1000" height="344" rx="25"/></clipPath><clipPath id="portrait-frame"><path d="M184 63l223-7 7 225-227 1Z"/></clipPath><linearGradient id="night" x2="100%" y2="90%"><stop offset="0%" stop-color="#192b3f" stop-opacity="1"/><stop offset="100%" stop-color="#10151D" stop-opacity="1"/></linearGradient></defs>
+  <defs><clipPath id="card"><rect width="1000" height="344" rx="25"/></clipPath><clipPath id="portrait-frame"><path d="M184 63l223-7 7 225-227 1Z"/></clipPath><linearGradient id="night" x2="100%" y2="90%"><stop offset="0%" stop-color="#192B3F" stop-opacity="1"/><stop offset="100%" stop-color="#10151D" stop-opacity="1"/></linearGradient></defs>
   <g data-layer="background"><defs><linearGradient id="profile-backdrop" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0%" stop-color="#192B3F" stop-opacity="1"/><stop offset="100%" stop-color="#10151D" stop-opacity="1"/></linearGradient></defs><rect data-backdrop="profile" width="1000" height="358" fill="url(#profile-backdrop)"/><rect width="1000" height="344" rx="25" fill="url(#night)"/></g>
   <g data-layer="wind"><path d="M109 242q-55-21-12-61m-2 26q23-16 38-19m734-68q48-24 67-9m-53 20q25-11 44-6"
         fill="none" stroke="#ecd7a9" opacity=".7" stroke-width="2.6" stroke-linecap="round"/></g>
