@@ -1,5 +1,7 @@
 # Inventor Captain V2
 
+This page records the original V2 baseline. See the [V2.1 review](inventor-captain-v21.md) and [current design system](design-system.md) for the active layout and motion.
+
 ## Art direction and architecture
 
 The approved profile reference governs order, proportion, color and visual hierarchy. The approved character sheet fixes the Inventor Captain’s identity. Both files were verified against the supplied manifest and used for visual review. Neither is embedded in the README. The repository stores the eight original transparent illustration files from the production pack and six optimized WebP derivatives.

@@ -1,38 +1,29 @@
-# Grand Line design system
+# Inventor Captain visual system
 
-P04.5 follows the owner-approved **ABHIIX0’s Grand Voyage of Code** mockup. The candidate uses the original illustrations, live SVG text and the validated GitHub snapshot. The reference’s decorative calendar and example language shares stay in the illustration.
+The six-module Inventor Captain design uses the approved character, parchment, wooden signs and nautical artwork. The reference composition informs spacing and hierarchy. The SVG renderers lay out live text, the validated snapshot and licensed technology icons.
 
 | Token | Color | Use |
 | --- | --- | --- |
-| Deep Ocean | `#102A43` | Main water surfaces, navigation backing and ledger numerals |
-| Sea Blue | `#467D91` | Supporting nautical surfaces and accents |
-| Lagoon | `#72B8BA` | Calendar intensity and cooler highlights |
-| Seafoam | `#B5DDD5` | High-intensity cells, wake and fine nautical details |
-| Ivory | `#F1E6D0` | Text over deep water and the main parchment tone |
-| Sand Gold | `#CFAB75` | Fine rules, borders and compass points |
+| Deep navy | `#192B3F` | Left edge of the shared profile backdrop and wanted panel |
+| Midnight | `#10151D` | Right edge of the shared backdrop |
+| Ocean | `#0D252F` | Grand Voyage surface |
+| Cyan | `#45C9D0` | Technical and metric highlights |
+| Ivory | `#F3E5CC` | Cream panels, labels and text |
+| Vermilion | `#CF4135` | Printed and brush accents |
 
-Use Georgia with local serif fallbacks for display, printed poster and section titles. Segoe UI and Arial carry dense labels. Bounty figures use a single centered line in a local sans-serif with grouped digits and a length-based sizing bound. The approved warm-brown wooden signs keep their original grain and hardware. Crimson accents belong to the wanted seal. The existing source illustrations retain their colors.
+Full-width modules use a 1000-unit viewBox. The opaque backdrop covers each SVG and carries the navy gradient through the rounded card's 14-unit bottom gutter. The half-width socials sample the same gradient in the full canvas coordinate system. Each row uses two 500-unit signs of equal height. The second row reserves 174 units for the Email swing.
 
-## Candidate composition
+| Module | Layout and motion |
+| --- | --- |
+| Hero | Cream 346-unit card with the original character and a stationary `Abhiix0` wordmark. A separate compass-side glint supplies motion. |
+| Wanted | 358-unit navy card with clean serif text and the original printed portrait. A 12-second feed moves a clipping edge and curled paper cylinder together. The open hold spans 18% through 84% of the cycle and has subtle float and shadow movement. |
+| Grand Voyage | 342-unit ocean card with a real Sunday-first contribution calendar. Ship, flag, wake and discovery follow the existing 28-second route. |
+| Statistics | Static 179-unit slate card with cyan counts and a byte-weighted language bar. |
+| Arsenal | Cream card with two primary rows of six, and supporting rows of seven, seven and six. At 600 CSS pixels and below, use four rows of three and five rows of four. Wrap long names and optically size the marks. |
+| Social Links | Two rows of independently linked wooden signs. The 14-second Email sequence briefly lifts the right bolt, rotates the plank 9 degrees about the left bolt, and settles it back in place. |
 
-All full panels use a 1000-unit viewBox. The four navigation signs use matched 500-unit viewBoxes and wrap into two equal rows.
+The embedded brush type carries the Hero and Arsenal wordmarks. Local serif fonts carry the poster and social signs. Readable sans-serif text carries metrics, languages and technologies. Use the locally vendored icon inventory, its license and disclaimer, and the original local glyphs in the Arsenal renderer. [Vendored licenses and inventory](../assets/grand-line/icons/)
 
-| Section | Height | Treatment |
-| --- | ---: | --- |
-| Hero | 334 | Stationary original artwork and text with separate gulls, spray and wave accents |
-| Wanted Poster | 304 | Compact left portrait, centered printed notice and one-time compass seal |
-| Navigation | 172 | Two 86-unit rows of linked wooden signs |
-| The Grand Voyage | 310 | Seven-row ocean calendar with a separately clipped ship, wake and compass |
-| Tech Stack | 599 | Six configured groups in a two-column layout with stationary icons and labels |
-| Captain’s Log | 421 | Muted parchment ledger with genuine metrics, byte-share bar and legend |
-| Footer | 180 | Unstretched horizon crop with a small closing line and reflection highlights |
+Every animated panel has a complete static SVG of identical size and a reduced-motion picture source. SVG motion is restricted to normal motion and falls back to an open poster and horizontal plank when CSS animation is unavailable. Production rendering uses SVG and CSS without a client runtime.
 
-The five contribution levels are `#203E53`, `#345D72`, `#467F91`, `#72B8BA` and `#B5DDD5`. The thresholds remain 0, 1–3, 4–7, 8–11 and 12+. Date entries keep their Sunday-first coordinates, including partial weeks. Use thin strokes, vector grain and light compass ornaments. The hero and footer get their color primarily from the artwork. The poster and ledger share a procedural SVG parchment treatment.
-
-## Self-contained assets and motion
-
-Generate each SVG with a title and description. Keep approved text, the bounty and contribution data as independent SVG content with descriptive README image alternatives. The HTML anchors provide navigation. Every animation has a resting image with equivalent dimensions and meaningful content. A repository-relative `picture` source handles the system reduced-motion preference. Internal CSS provides an additional reduced-motion path, and the voyage includes a resting pose for browsers without CSS motion-path support.
-
-The technology inventory vendors selected SVG path data from Simple Icons 14.15.0. The package’s license and disclaimer travel with the inventory, and relevant brand marks retain their underlying trademark terms. SQL, Alembic, MCP, LLM APIs, AI agents and unittest use original pictograms. Typer and Rich use Simple Icons paths. The renderer sets the icon fills to suit the ocean surface. [Simple Icons release](https://github.com/simple-icons/simple-icons/releases/tag/14.15.0) · [Vendored license](../assets/grand-line/icons/LICENSE.md) · [Vendored disclaimer](../assets/grand-line/icons/DISCLAIMER.md)
-
-See the [P04.5 review](p04.5-review.md) for the browser matrix, asset measurements and recordings. The [P01 studies](visual-preview.md), [P02 static review](p02-review.md) and [P04 motion review](p04-review.md) document their respective historical checkpoints.
+See the [V2.1 visual and performance review](inventor-captain-v21.md) and the [historical V2 artwork inventory and provenance](inventor-captain.md).
