@@ -51,7 +51,9 @@ const registry = new Map([
   ['socials', { datasets: [], render(profile, art) {
     const signs = navigation.map(({ id, label }) => {
       const href = id === 'email' ? 'mailto:' + encodeURIComponent(profile.links.email).replace('%40', '@') : profile.links[id];
-      return { ...staticAsset('navigation/' + id, renderNavigationSign({ id, label }, art['wooden-plank']), label), href };
+      const name = 'navigation/' + id;
+      const render = (opts) => renderNavigationSign({ id, label }, art['wooden-plank'], opts);
+      return { ...(id === 'email' ? animated(name, render, label) : staticAsset(name, render(), label)), href };
     });
     return [signs.slice(0, 2), signs.slice(2)];
   } }],

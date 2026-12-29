@@ -30,6 +30,7 @@ export function validateReadmeAssets(readme, files) {
     }
   }
 
+  const motionPairs = new Set();
   for (const [, block] of readme.matchAll(/<picture>([\s\S]*?)<\/picture>/g)) {
     const img = block.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1];
     const variants = [...block.matchAll(/<source\b[^>]*\bmedia="([^"]+)"[^>]*\bsrcset="([^"]+)"/g)];
@@ -54,6 +55,18 @@ export function validateReadmeAssets(readme, files) {
     }
     if (!viewBox(img) || viewBox(img) !== viewBox(source)) {
       throw new Error(`Reduced-motion viewBox mismatch: ${img} and ${source}`);
+    }
+    motionPairs.add(img);
+  }
+
+  const linkedImages = new Set([...readme.matchAll(/<a href="[^"]+">(?:<picture>\s*<source[^>]+>\s*)?<img\b[^>]*\bsrc="([^"]+)"/g)]
+    .map(([, path]) => path));
+  for (const ref of imgRefs) {
+    if (ref.startsWith('assets/grand-line/animated/') && !motionPairs.has(ref)) {
+      throw new Error(`Missing reduced-motion picture for animated asset: ${ref}`);
+    }
+    if (ref.includes('/navigation/') && !linkedImages.has(ref)) {
+      throw new Error(`Missing outer navigation link for image: ${ref}`);
     }
   }
 

@@ -6,6 +6,7 @@ export const MOTION_TOKENS = Object.freeze({
   shipRocking: '4s',
   shipWake: '3s',
   paperCycle: '12s',
+  plankCycle: '14s',
   compassAccent: '7s',
 });
 

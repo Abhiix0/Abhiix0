@@ -5,12 +5,12 @@ const assetRoot = 'assets/grand-line/';
 
 function image({ path, variants, alt, href }) {
   const tag = `<img src="${assetRoot}${path}" width="${href ? '50%' : '100%'}" align="top" alt="${escapeXml(alt)}">`;
-  if (href) return `<a href="${escapeXml(href)}">${tag}</a>`;
-  if (!variants.length) return tag;
-
   const sources = variants.map(({ media, path: source }) =>
-    `  <source media="${media}" srcset="${assetRoot}${source}">`);
-  return ['<picture>', ...sources, '  ' + tag, '</picture>'].join('\n');
+    `<source media="${media}" srcset="${assetRoot}${source}">`);
+  const markup = variants.length ? (href
+    ? ['<picture>', ...sources, tag, '</picture>'].join('')
+    : ['<picture>', ...sources.map(source => '  ' + source), '  ' + tag, '</picture>'].join('\n')) : tag;
+  return href ? `<a href="${escapeXml(href)}">${markup}</a>` : markup;
 }
 
 export function composeProfile(profile, artwork, snapshot, layout) {
