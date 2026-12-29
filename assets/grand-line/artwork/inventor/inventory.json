@@ -1,0 +1,98 @@
+[
+  {
+    "id": "hero-character",
+    "module": "hero",
+    "file": "optimized/hero-character.webp",
+    "width": 1000,
+    "height": 852,
+    "crop": [
+      152,
+      3,
+      1351,
+      1024
+    ],
+    "alpha": true,
+    "bytes": 264130,
+    "sha256": "c350dfb316b023fd72caa1f2cd18ddf5023e5b443257068816eb959feba593e1"
+  },
+  {
+    "id": "wanted-portrait",
+    "module": "wanted",
+    "file": "optimized/wanted-portrait.webp",
+    "width": 520,
+    "height": 560,
+    "crop": [
+      61,
+      25,
+      1192,
+      1243
+    ],
+    "alpha": true,
+    "bytes": 79094,
+    "sha256": "e6e194ed88fb0dca1552b7a02323736a21b3c06c0926e925b71e5e541ebdb144"
+  },
+  {
+    "id": "wanted-parchment",
+    "module": "wanted",
+    "file": "optimized/wanted-parchment.webp",
+    "width": 1380,
+    "height": 609,
+    "crop": [
+      19,
+      19,
+      1834,
+      820
+    ],
+    "alpha": true,
+    "bytes": 158724,
+    "sha256": "858dc9745abb8610f7fed72e12103555f8109e04385d22bf24e6e5b0361bd299"
+  },
+  {
+    "id": "voyage-ship",
+    "module": "voyage",
+    "file": "optimized/voyage-ship.webp",
+    "width": 360,
+    "height": 320,
+    "crop": [
+      228,
+      13,
+      1343,
+      1005
+    ],
+    "alpha": true,
+    "bytes": 46966,
+    "sha256": "05dc9d2934d07c2eaa1872d48886a2409b07ab143e5d0ec11aa0c608b68c9a71"
+  },
+  {
+    "id": "ship-flag",
+    "module": "voyage",
+    "file": "optimized/ship-flag.webp",
+    "width": 192,
+    "height": 49,
+    "crop": [
+      302,
+      140,
+      1954,
+      559
+    ],
+    "alpha": true,
+    "bytes": 5210,
+    "sha256": "32203ef4c4bbdc63564d2255ce4a2d7eb624ac09115102beac0d21454b06af91"
+  },
+  {
+    "id": "wooden-plank",
+    "module": "socials",
+    "file": "optimized/wooden-plank.webp",
+    "width": 700,
+    "height": 121,
+    "crop": [
+      24,
+      178,
+      2140,
+      545
+    ],
+    "alpha": true,
+    "bytes": 32444,
+    "sha256": "4d5890b5af6d0e75bf4a631d7a257b6a5ad38473b0906a4b8547a5370b803c6e"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "name": "abhiix0-grand-line",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "test": "node --test",
+    "data:refresh": "node scripts/render-profile.mjs refresh",
+    "data:refresh:production": "node scripts/render-profile.mjs refresh-production",
+    "data:compare": "node scripts/compare-profile-data.mjs",
+    "data:recover": "node scripts/render-profile.mjs recover",
+    "render": "node scripts/render-profile.mjs",
+    "check:generated": "node scripts/render-profile.mjs check"
+  }
+}

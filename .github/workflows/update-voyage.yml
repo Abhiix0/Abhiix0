@@ -1,0 +1,75 @@
+name: Refresh Grand Voyage
+
+on:
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Refresh data and publish on main (leave unchecked for offline preflight)"
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  preflight:
+    if: github.event_name == 'workflow_dispatch' && !inputs.publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm test
+      - run: npm run check:generated
+      - run: npm run render
+      - name: Verify no tracked or untracked changes
+        run: test -z "$(git status --porcelain --untracked-files=all)"
+
+  publish:
+    if: >-
+      github.repository == 'Abhiix0/Abhiix0' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.repository.default_branch == 'main' &&
+      (github.event_name == 'schedule' || inputs.publish)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-grand-voyage-main
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm test
+      - run: npm run check:generated
+      - name: Refresh validated GitHub snapshot
+        env:
+          PROFILE_DATA_TOKEN: ${{ secrets.PROFILE_DATA_TOKEN }}
+        run: npm run data:refresh:production
+      - run: npm run render
+      - run: npm run check:generated
+      - run: npm test
+      - name: Commit and push verified generated files
+        run: node scripts/publish-voyage.mjs
+      - name: Report unsuccessful refresh
+        if: failure()
+        run: |
+          printf '%s\n' '### Grand Voyage refresh' '' \
+            'Refresh failed. See the first failed step for the diagnostic and check main for any completed publication.' \
+            >> "$GITHUB_STEP_SUMMARY"

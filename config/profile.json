@@ -1,0 +1,179 @@
+{
+  "githubUsername": "Abhiix0",
+  "displayName": "Abhinav Sai",
+  "headline": "The Grand Line of Code",
+  "publishReadme": true,
+  "links": {
+    "portfolio": "https://abhiix0.dev",
+    "repositories": "https://github.com/Abhiix0?tab=repositories",
+    "linkedin": "https://www.linkedin.com/in/abhiinavsaig",
+    "email": "abhinavsai039@gmail.com"
+  },
+  "bountyMultiplier": 1000000,
+  "technologyCategories": [
+    {
+      "id": "languages",
+      "domain": "Languages",
+      "technologies": [
+        {
+          "id": "python",
+          "name": "Python"
+        },
+        {
+          "id": "rust",
+          "name": "Rust"
+        },
+        {
+          "id": "typescript",
+          "name": "TypeScript"
+        },
+        {
+          "id": "javascript",
+          "name": "JavaScript"
+        },
+        {
+          "id": "sql",
+          "name": "SQL"
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "domain": "Frontend",
+      "technologies": [
+        {
+          "id": "react",
+          "name": "React"
+        },
+        {
+          "id": "next-js",
+          "name": "Next.js"
+        },
+        {
+          "id": "html5",
+          "name": "HTML5"
+        },
+        {
+          "id": "css3",
+          "name": "CSS3"
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "domain": "Backend & Databases",
+      "technologies": [
+        {
+          "id": "fastapi",
+          "name": "FastAPI"
+        },
+        {
+          "id": "node-js",
+          "name": "Node.js"
+        },
+        {
+          "id": "sqlalchemy",
+          "name": "SQLAlchemy"
+        },
+        {
+          "id": "alembic",
+          "name": "Alembic"
+        },
+        {
+          "id": "postgresql",
+          "name": "PostgreSQL"
+        },
+        {
+          "id": "supabase",
+          "name": "Supabase"
+        }
+      ]
+    },
+    {
+      "id": "ai-agents",
+      "domain": "AI & Agents",
+      "technologies": [
+        {
+          "id": "mcp",
+          "name": "MCP"
+        },
+        {
+          "id": "llm-apis",
+          "name": "LLM APIs"
+        },
+        {
+          "id": "ai-agents",
+          "name": "AI agents"
+        }
+      ]
+    },
+    {
+      "id": "systems-devops",
+      "domain": "Systems & DevOps",
+      "technologies": [
+        {
+          "id": "tauri",
+          "name": "Tauri"
+        },
+        {
+          "id": "docker",
+          "name": "Docker"
+        },
+        {
+          "id": "git",
+          "name": "Git"
+        },
+        {
+          "id": "github",
+          "name": "GitHub"
+        },
+        {
+          "id": "github-actions",
+          "name": "GitHub Actions"
+        },
+        {
+          "id": "linux",
+          "name": "Linux"
+        },
+        {
+          "id": "cloudflare-pages",
+          "name": "Cloudflare Pages"
+        }
+      ]
+    },
+    {
+      "id": "tooling-testing",
+      "domain": "Developer Tooling & Testing",
+      "technologies": [
+        {
+          "id": "typer",
+          "name": "Typer"
+        },
+        {
+          "id": "rich",
+          "name": "Rich"
+        },
+        {
+          "id": "uv",
+          "name": "uv"
+        },
+        {
+          "id": "pypi",
+          "name": "PyPI"
+        },
+        {
+          "id": "pytest",
+          "name": "pytest"
+        },
+        {
+          "id": "ruff",
+          "name": "Ruff"
+        },
+        {
+          "id": "unittest",
+          "name": "unittest"
+        }
+      ]
+    }
+  ]
+}

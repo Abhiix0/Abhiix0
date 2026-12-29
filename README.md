@@ -1,114 +1,21 @@
 <p align="center">
-  <img src="./assets/banner.png" alt="Abhinav Sai banner" />
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/grand-line/static/hero.svg">
+  <img src="assets/grand-line/animated/hero.svg" width="100%" align="top" alt="Abhiix0, illustrated in a vermilion coat holding a brass and cyan mechanical compass.">
+</picture>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/grand-line/static/wanted.svg">
+  <img src="assets/grand-line/animated/wanted.svg" width="100%" align="top" alt="Wanted, dead or alive: Abhinav Sai. Fictional contribution-based bounty: ฿ 2,678,000,000.">
+</picture>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/grand-line/static/contribution-log.svg">
+  <img src="assets/grand-line/animated/contribution-log.svg" width="100%" align="top" alt="The Grand Voyage. 2,678 contributions from Dec 29, 2025 through Dec 28, 2026 UTC.">
+</picture>
+<img src="assets/grand-line/static/statistics.svg" width="100%" align="top" alt="Annual contributions: 2,678. Active UTC contribution days: 254. Longest streak in days: 51. Original public repositories: 33. Repository stars: 44. Language distribution by repository bytes: Python 43.3%, TypeScript 31.2%, Jupyter Notebook 11.8%, Rust 7.5%, CSS 2.4%, Other languages 3.8%.">
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/grand-line/static/arsenal-narrow.svg">
+  <img src="assets/grand-line/static/arsenal.svg" width="100%" align="top" alt="Arsenal. Python, Rust, TypeScript, JavaScript, SQL, React, Next.js, HTML5, CSS3, FastAPI, Node.js, SQLAlchemy, Alembic, PostgreSQL, Supabase, MCP, LLM APIs, AI agents, Tauri, Docker, Git, GitHub, GitHub Actions, Linux, Cloudflare Pages, Typer, Rich, uv, PyPI, pytest, Ruff, unittest.">
+</picture>
+<a href="https://abhiix0.dev"><img src="assets/grand-line/static/navigation/portfolio.svg" width="50%" align="top" alt="Portfolio"></a><a href="https://github.com/Abhiix0?tab=repositories"><img src="assets/grand-line/static/navigation/repositories.svg" width="50%" align="top" alt="Repositories"></a>
+<a href="https://www.linkedin.com/in/abhiinavsaig"><img src="assets/grand-line/static/navigation/linkedin.svg" width="50%" align="top" alt="LinkedIn"></a><a href="mailto:abhinavsai039@gmail.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/grand-line/static/navigation/email.svg"><img src="assets/grand-line/animated/navigation/email.svg" width="50%" align="top" alt="Email"></picture></a>
 </p>
-
-## CH. 01 / THE ARSENAL
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,java,js,ts,react,nextjs,nodejs,express,fastapi" alt="Languages and frameworks" />
-</p>
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=postgres,mysql,mongodb,git,github,docker,linux,vscode" alt="Databases and developer tools" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Pandas-Data%20Wrangling-150458?style=flat&logo=pandas&logoColor=white" alt="Pandas"/>
-  <img src="https://img.shields.io/badge/NumPy-Numerical%20Computing-013243?style=flat&logo=numpy&logoColor=white" alt="NumPy"/>
-  <img src="https://img.shields.io/badge/SQL-Data%20Modeling-4479A1?style=flat&logo=mysql&logoColor=white" alt="SQL"/>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Pytest-Testing-0A9EDC?style=flat&logo=pytest&logoColor=white" alt="Pytest"/>
-  <img src="https://img.shields.io/badge/Ruff-Linting%20%26%20Formatting-D7FF64?style=flat&logo=ruff&logoColor=black" alt="Ruff"/>
-  <img src="https://img.shields.io/badge/uv-Python%20Packaging-DE5FE9?style=flat" alt="uv"/>
-  <img src="https://img.shields.io/badge/Postman-API%20Testing-FF6C37?style=flat&logo=postman&logoColor=white" alt="Postman"/>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/n8n-Workflow%20Automation-EA4B71?style=flat&logo=n8n&logoColor=white" alt="n8n"/>
-  <img src="https://img.shields.io/badge/FastAPI-API%20Development-009688?style=flat&logo=fastapi&logoColor=white" alt="FastAPI"/>
-</p>
-
-<p align="center"><i>· · · always expanding · · ·</i></p>
-
-
-## CH. 02 / THE TRAINING ARC
-
-<p align="center">
-  <img
-    src="./profile/stats.svg"
-    width="49%"
-    alt="GitHub Statistics"
-  />
-  <img
-    src="./profile/top-langs.svg"
-    width="49%"
-    alt="Top Languages"
-  />
-</p>
-
-<p align="center">
-  <img
-    src="https://github-readme-streak-stats-two.vercel.app/?user=Abhiix0&hide_border=true&background=0D0D0D&stroke=333333&ring=B91C1C&fire=DC2626&currStreakNum=F2EFE8&sideNums=F2EFE8&currStreakLabel=DC2626&sideLabels=A3A3A3&dates=737373"
-    width="65%"
-    alt="Contribution Streak"
-  />
-</p>
-
-<p align="center">
-  <img
-    src="https://fabianocouto-activity-graph.vercel.app/graph/?username=Abhiix0&bg_color=0D0D0D&color=F2EFE8&line=B91C1C&point=F2EFE8&area=true&area_color=450A0A&title_color=F2EFE8&hide_border=true"
-    width="95%"
-    alt="GitHub Activity Graph"
-  />
-</p>
-
-<p align="center">
-  <picture>
-    <source
-      media="(prefers-color-scheme: dark)"
-      srcset="https://raw.githubusercontent.com/Abhiix0/Abhiix0/output/github-contribution-grid-snake-dark.svg"
-    />
-    <source
-      media="(prefers-color-scheme: light)"
-      srcset="https://raw.githubusercontent.com/Abhiix0/Abhiix0/output/github-contribution-grid-snake.svg"
-    />
-    <img
-      alt="GitHub contribution snake animation"
-      src="https://raw.githubusercontent.com/Abhiix0/Abhiix0/output/github-contribution-grid-snake.svg"
-      width="100%"
-    />
-  </picture>
-</p>
-
-
-## CH. 03 / THE CROSSOVER
-
-<div align="center">
-  <table width="100%">
-    <tr>
-      <td width="42%" align="center" valign="middle">
-          <img src="./assets/builder.gif" alt="Builder GIF" width="100%" />
-      </td>
-      <td width="58%" align="center" valign="middle">
-        <h3>Have something in mind?</h3>
-        <p>
-          <a href="mailto:abhinavsai039@gmail.com">
-            <img src="https://img.shields.io/badge/Email_Me-abhinavsai039%40gmail.com-242424?style=for-the-badge&logo=gmail&logoColor=DC2626&labelColor=0D0D0D" alt="Email" />
-          </a>
-        </p>
-        <p>
-          <a href="https://www.linkedin.com/in/abhinav-sai-g-942bb5333">
-            <img src="https://img.shields.io/badge/LinkedIn-Abhinav_Sai-242424?style=for-the-badge&logo=linkedin&logoColor=DC2626&labelColor=0D0D0D" alt="LinkedIn" />
-          </a>
-        </p>
-        <br />
-        <img
-          src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=14&pause=1000&color=DC2626&center=true&vCenter=true&width=435&lines=Got+an+idea%3F+Let's+build+it.;Open+for+backend+%26+data+collabs.;Drop+a+ping+anytime."
-          alt="Contact messages"
-        />
-      </td>
-    </tr>
-  </table>
-</div>
