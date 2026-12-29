@@ -18,7 +18,7 @@
 }
   ]]></style>
   <defs><linearGradient id="ivory-paper" x2="100%" y2="100%"><stop offset="0%" stop-color="#F6EBD6" stop-opacity="1"/><stop offset="60%" stop-color="#F3E5CC" stop-opacity="1"/><stop offset="100%" stop-color="#EBCCA6" stop-opacity="1"/></linearGradient><clipPath id="card"><rect width="1000" height="332" rx="25"/></clipPath></defs>
-  <g data-layer="background"><rect width="1000" height="332" rx="25" fill="url(#ivory-paper)"/></g>
+  <g data-layer="background"><defs><linearGradient id="profile-backdrop" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0%" stop-color="#192B3F" stop-opacity="1"/><stop offset="100%" stop-color="#10151D" stop-opacity="1"/></linearGradient></defs><rect data-backdrop="profile" width="1000" height="346" fill="url(#profile-backdrop)"/><rect width="1000" height="332" rx="25" fill="url(#ivory-paper)"/></g>
   <g data-layer="hero-art"><g clip-path="url(#card)">
         <g fill="#273B67">
           <path d="M-30 107 8 41 82-5 164-12 102 20 187-4 114 40 70 55 47 73 16 94Z"/>

@@ -1,6 +1,6 @@
 import paths from '../../assets/grand-line/icons/simple-icons.json' with { type: 'json' };
 import { artworkImage } from './artwork.mjs';
-import { ink, serif } from './inventor.mjs';
+import { backdrop, ink, serif } from './inventor.mjs';
 import { TILE_WIDTH } from './theme.mjs';
 import { layer, svgDocument, svgText } from './svg.mjs';
 
@@ -19,9 +19,11 @@ const glyphs = {
 };
 
 export function renderNavigationSign({ id, label }, plank) {
+  const offset = id === 'repositories' || id === 'email' ? TILE_WIDTH : 0;
   return svgDocument({
     id: 'nav-' + id, title: label, description: 'Open ' + label + '.', width: TILE_WIDTH, height: 92,
     layers: [
+      layer('background', backdrop(92, { width: TILE_WIDTH, offset })),
       layer('plank', artworkImage(plank, { x: 6, y: 1, width: 488, height: 84 })),
       layer('icon', `<g transform="translate(61 23)" aria-hidden="true">${glyphs[id]}</g>`),
       layer('label', svgText(label, { ...serif, x: 127, y: 59, fill: ink.ivory, 'font-size': 43,
