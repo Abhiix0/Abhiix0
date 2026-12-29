@@ -22,6 +22,14 @@ const original = {
   unittest: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/>',
 };
 
+const opticalScale = {
+  sqlalchemy: 1.55,
+  'cloudflare-pages': 1.14,
+  postgresql: 1.05,
+  ruff: 1.08,
+  javascript: .91,
+  typescript: .91,
+};
 
 function icon(id, x, y, size) {
   const path = Object.hasOwn(iconPaths, id) ? iconPaths[id] : null;
@@ -31,22 +39,43 @@ function icon(id, x, y, size) {
   const markup = path && /^[Mm][\d.a-zA-Z\s,\-+]+$/.test(path)
     ? `<path d="${path}" fill="${color}"/>`
     : `<g fill="none" stroke="${color}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">${glyph}</g>`;
-  return `<g transform="translate(${x} ${y}) scale(${size / 24})" aria-hidden="true" data-tech-icon="${escapeXml(id)}">${background}${markup}</g>`;
+  const visualSize = size * (opticalScale[id] ?? 1);
+  const centering = (size - visualSize) / 2;
+  return `<g transform="translate(${x + centering} ${y + centering}) scale(${visualSize / 24})" aria-hidden="true" data-tech-icon="${escapeXml(id)}">${background}${markup}</g>`;
 }
 
 export function arsenalDescription(categories) {
   return 'Arsenal. ' + categories.flatMap(category => category.technologies.map(({ name }) => name)).join(', ') + '.';
 }
 
-function tier(items, columns, top, rowHeight, size, font, splitLong) {
+const measure = text => [...text].reduce((width, char) => width +
+  (/[ MW@]/.test(char) ? .82 : /[ilIjt.]/.test(char) ? .37 : .60), 0);
+
+function labelLines(name, maxWidth, font) {
+  const words = name.split(' ');
+  if (words.length < 2 || (name.length < 12 && measure(name) * font <= maxWidth)) return [name];
+  const options = words.slice(1).map((_, index) =>
+    [words.slice(0, index + 1).join(' '), words.slice(index + 1).join(' ')]);
+  return options.sort((a, b) => Math.max(...a.map(measure)) - Math.max(...b.map(measure)))[0];
+}
+
+function tier(items, { columns, top, rowHeight, size, font }) {
   const spacing = 936 / columns;
-  return items.map(({ id, name }, index) => {
-    const cx = 32 + spacing * (index % columns + .5);
-    const y = top + Math.floor(index / columns) * rowHeight;
-    const lines = splitLong && name.length > 10 && name.includes(' ') ? name.split(/ (?=[^ ]+$)/) : [name];
-    return icon(id, cx - size / 2, y, size) + lines.map((line, row) =>
-      svgText(line, { ...sans, ...centered, x: cx, y: y + size + font + 3 + row * font,
-        'font-size': Math.min(font, (spacing - 8) / (line.length * .56)), fill: ink.black })).join('');
+  const rows = Array.from({ length: Math.ceil(items.length / columns) }, (_, row) =>
+    items.slice(row * columns, (row + 1) * columns));
+  return rows.map((row, rowIndex) => {
+    const y = top + rowIndex * rowHeight;
+    const entries = row.map(({ id, name }, column) => {
+      const cx = 500 + (column - (row.length - 1) / 2) * spacing;
+      const lines = labelLines(name, spacing - 10, font);
+      const fontSize = Math.min(font, (spacing - 10) / Math.max(...lines.map(measure)));
+      const label = lines.map((line, lineIndex) => svgText(line, {
+        ...sans, ...centered, x: cx, y: y + size + font + 4 + lineIndex * (font + 2),
+        'font-size': fontSize, fill: ink.black,
+      })).join('');
+      return `<g data-tech-label="${escapeXml(name)}">${icon(id, cx - size / 2, y, size)}${label}</g>`;
+    }).join('');
+    return `<g data-tier-row="${rowIndex + 1}" data-items="${row.length}">${entries}</g>`;
   }).join('');
 }
 
@@ -55,12 +84,12 @@ export function renderArsenal(categories, { narrow = false } = {}) {
   const byId = new Map(all.map(item => [item.id,item]));
   const primary = primaryIds.map(id => byId.get(id)).filter(Boolean);
   const secondary = all.filter(({ id }) => !primaryIds.includes(id));
-  const columns = narrow ? 4 : 6;
-  const secondaryColumns = narrow ? 5 : 10;
-  const primaryRow = narrow ? 106 : 111;
-  const secondaryRow = narrow ? 83 : 74;
+  const columns = narrow ? 3 : 6;
+  const secondaryColumns = narrow ? 4 : 7;
+  const primaryRow = narrow ? 132 : 111;
+  const secondaryRow = narrow ? 145 : 106;
   const separator = 83 + Math.ceil(primary.length / columns) * primaryRow;
-  const height = separator + 20 + Math.ceil(secondary.length / secondaryColumns) * secondaryRow + 14;
+  const height = separator + 22 + Math.ceil(secondary.length / secondaryColumns) * secondaryRow + 29;
   return svgDocument({
     id: narrow ? 'arsenal-narrow' : 'arsenal', title: 'Arsenal', description: arsenalDescription(categories),
     height, defs: paper, style: brushStyle,
@@ -68,10 +97,14 @@ export function renderArsenal(categories, { narrow = false } = {}) {
       layer('background', card(height, 'url(#ivory-paper)')),
       layer('heading', brushText('Arsenal', { x: 39, y: 56, 'font-size': 44, transform: 'rotate(-4 92 43)' }) +
         `<path d="M40 68q85-13 167-10l-34 6-137 11Z" fill="${ink.vermilion}"/>`),
-      layer('primary', tier(primary, columns, 83, primaryRow, 67, narrow ? 29 : 26, false)),
+      layer('primary', tier(primary, {
+        columns, top: 83, rowHeight: primaryRow, size: narrow ? 79 : 67, font: narrow ? 36 : 26,
+      })),
       layer('divider', `<path d="M32 ${separator}H968" stroke="#9a7856" stroke-opacity=".7"/>`),
-      layer('secondary', tier(secondary, secondaryColumns, separator + 16, secondaryRow,
-        narrow ? 39 : 33, narrow ? 27 : 19, !narrow)),
+      layer('secondary', tier(secondary, {
+        columns: secondaryColumns, top: separator + 23, rowHeight: secondaryRow, size: narrow ? 53 : 43,
+        font: narrow ? 36 : 22,
+      })),
     ],
   });
 }
