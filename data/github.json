@@ -2,16 +2,12 @@
   "schemaVersion": 1,
   "status": "ready",
   "username": "Abhiix0",
-  "fetchedAt": "2026-12-29T17:31:05.597Z",
+  "fetchedAt": "2026-12-30T09:27:58.145Z",
   "period": {
-    "startDate": "2025-12-29",
-    "endDate": "2026-12-28"
+    "startDate": "2025-12-30",
+    "endDate": "2026-12-29"
   },
   "contributions": [
-    {
-      "date": "2025-12-29",
-      "count": 0
-    },
     {
       "date": "2025-12-30",
       "count": 0
@@ -1414,7 +1410,7 @@
     },
     {
       "date": "2026-12-15",
-      "count": 23
+      "count": 24
     },
     {
       "date": "2026-12-16",
@@ -1467,6 +1463,10 @@
     {
       "date": "2026-12-28",
       "count": 30
+    },
+    {
+      "date": "2026-12-29",
+      "count": 32
     }
   ],
   "repositories": [
@@ -1505,8 +1505,18 @@
       "stars": 3,
       "languages": [
         {
+          "name": "HTML",
+          "bytes": 7370,
+          "color": "#e34c26"
+        },
+        {
+          "name": "JavaScript",
+          "bytes": 154159,
+          "color": "#f1e05a"
+        },
+        {
           "name": "Python",
-          "bytes": 2733,
+          "bytes": 7907,
           "color": "#3572a5"
         }
       ]
@@ -2079,12 +2089,12 @@
         },
         {
           "name": "Rust",
-          "bytes": 919601,
+          "bytes": 965337,
           "color": "#dea584"
         },
         {
           "name": "TypeScript",
-          "bytes": 300049,
+          "bytes": 301320,
           "color": "#3178c6"
         }
       ]
@@ -2153,7 +2163,7 @@
       "languages": [
         {
           "name": "CSS",
-          "bytes": 33762,
+          "bytes": 41756,
           "color": "#663399"
         },
         {
@@ -2168,7 +2178,7 @@
         },
         {
           "name": "TypeScript",
-          "bytes": 69675,
+          "bytes": 101308,
           "color": "#3178c6"
         }
       ]
@@ -2264,22 +2274,22 @@
     }
   ],
   "metrics": {
-    "totalContributions": "2719",
-    "activeDays": 254,
-    "longestStreak": 51,
+    "totalContributions": "2752",
+    "activeDays": 255,
+    "longestStreak": 52,
     "repositoryCount": 33,
     "stars": "44",
-    "languageBytes": "12483046"
+    "languageBytes": "12736383"
   },
   "languageTotals": [
     {
       "name": "Python",
-      "bytes": "5399150",
+      "bytes": "5404324",
       "color": "#3572a5"
     },
     {
       "name": "TypeScript",
-      "bytes": "3898915",
+      "bytes": "3931819",
       "color": "#3178c6"
     },
     {
@@ -2289,13 +2299,18 @@
     },
     {
       "name": "Rust",
-      "bytes": "928910",
+      "bytes": "974646",
       "color": "#dea584"
     },
     {
       "name": "CSS",
-      "bytes": "299639",
+      "bytes": "307633",
       "color": "#663399"
+    },
+    {
+      "name": "JavaScript",
+      "bytes": "263329",
+      "color": "#f1e05a"
     },
     {
       "name": "Solidity",
@@ -2306,11 +2321,6 @@
       "name": "Java",
       "bytes": "109342",
       "color": "#b07219"
-    },
-    {
-      "name": "JavaScript",
-      "bytes": "109170",
-      "color": "#f1e05a"
     },
     {
       "name": "Shell",
@@ -2324,7 +2334,7 @@
     },
     {
       "name": "HTML",
-      "bytes": "19064",
+      "bytes": "26434",
       "color": "#e34c26"
     },
     {
@@ -2351,39 +2361,39 @@
   "languageDistribution": [
     {
       "name": "Python",
-      "bytes": "5399150",
+      "bytes": "5404324",
       "color": "#3572a5",
-      "percentTenths": 433
+      "percentTenths": 424
     },
     {
       "name": "TypeScript",
-      "bytes": "3898915",
+      "bytes": "3931819",
       "color": "#3178c6",
-      "percentTenths": 312
+      "percentTenths": 309
     },
     {
       "name": "Jupyter Notebook",
       "bytes": "1477017",
       "color": "#da5b0b",
-      "percentTenths": 118
+      "percentTenths": 116
     },
     {
       "name": "Rust",
-      "bytes": "928910",
+      "bytes": "974646",
       "color": "#dea584",
-      "percentTenths": 75
+      "percentTenths": 77
     },
     {
       "name": "CSS",
-      "bytes": "299639",
+      "bytes": "307633",
       "color": "#663399",
       "percentTenths": 24
     },
     {
       "name": "Other languages",
-      "bytes": "479415",
+      "bytes": "640944",
       "color": null,
-      "percentTenths": 38
+      "percentTenths": 50
     }
   ]
 }
