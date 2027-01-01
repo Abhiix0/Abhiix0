@@ -2,16 +2,12 @@
   "schemaVersion": 1,
   "status": "ready",
   "username": "Abhiix0",
-  "fetchedAt": "2026-12-31T09:32:36.993Z",
+  "fetchedAt": "2027-01-01T09:53:46.956Z",
   "period": {
-    "startDate": "2025-12-31",
-    "endDate": "2026-12-30"
+    "startDate": "2026-01-01",
+    "endDate": "2026-12-31"
   },
   "contributions": [
-    {
-      "date": "2025-12-31",
-      "count": 0
-    },
     {
       "date": "2026-01-01",
       "count": 0
@@ -1467,6 +1463,10 @@
     {
       "date": "2026-12-30",
       "count": 99
+    },
+    {
+      "date": "2026-12-31",
+      "count": 23
     }
   ],
   "repositories": [
@@ -1506,7 +1506,7 @@
       "languages": [
         {
           "name": "HTML",
-          "bytes": 7368,
+          "bytes": 7366,
           "color": "#e34c26"
         },
         {
@@ -2069,7 +2069,7 @@
       "languages": [
         {
           "name": "CSS",
-          "bytes": 18351,
+          "bytes": 19140,
           "color": "#663399"
         },
         {
@@ -2089,12 +2089,12 @@
         },
         {
           "name": "Rust",
-          "bytes": 965337,
+          "bytes": 967240,
           "color": "#dea584"
         },
         {
           "name": "TypeScript",
-          "bytes": 301320,
+          "bytes": 324505,
           "color": "#3178c6"
         }
       ]
@@ -2274,12 +2274,12 @@
     }
   ],
   "metrics": {
-    "totalContributions": "2851",
-    "activeDays": 256,
-    "longestStreak": 53,
+    "totalContributions": "2874",
+    "activeDays": 257,
+    "longestStreak": 54,
     "repositoryCount": 33,
     "stars": "44",
-    "languageBytes": "12957636"
+    "languageBytes": "12983511"
   },
   "languageTotals": [
     {
@@ -2289,7 +2289,7 @@
     },
     {
       "name": "TypeScript",
-      "bytes": "4073927",
+      "bytes": "4097112",
       "color": "#3178c6"
     },
     {
@@ -2299,12 +2299,12 @@
     },
     {
       "name": "Rust",
-      "bytes": "974646",
+      "bytes": "976549",
       "color": "#dea584"
     },
     {
       "name": "CSS",
-      "bytes": "386035",
+      "bytes": "386824",
       "color": "#663399"
     },
     {
@@ -2334,7 +2334,7 @@
     },
     {
       "name": "HTML",
-      "bytes": "27177",
+      "bytes": "27175",
       "color": "#e34c26"
     },
     {
@@ -2363,13 +2363,13 @@
       "name": "Python",
       "bytes": "5404324",
       "color": "#3572a5",
-      "percentTenths": 417
+      "percentTenths": 416
     },
     {
       "name": "TypeScript",
-      "bytes": "4073927",
+      "bytes": "4097112",
       "color": "#3178c6",
-      "percentTenths": 314
+      "percentTenths": 316
     },
     {
       "name": "Jupyter Notebook",
@@ -2379,21 +2379,21 @@
     },
     {
       "name": "Rust",
-      "bytes": "974646",
+      "bytes": "976549",
       "color": "#dea584",
       "percentTenths": 75
     },
     {
       "name": "CSS",
-      "bytes": "386035",
+      "bytes": "386824",
       "color": "#663399",
       "percentTenths": 30
     },
     {
       "name": "Other languages",
-      "bytes": "641687",
+      "bytes": "641685",
       "color": null,
-      "percentTenths": 50
+      "percentTenths": 49
     }
   ]
 }
